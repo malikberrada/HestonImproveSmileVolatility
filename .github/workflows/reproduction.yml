@@ -1,5 +1,5 @@
 name: Reproduction TXO
-on:
+"on":
   push:
   pull_request:
   workflow_dispatch:
@@ -27,7 +27,8 @@ jobs:
           python-version: "3.12"
       - run: python Donnees.py telecharger --source depot --depot . --revision HEAD --dossier donnees_telechargees
       - run: python Reproduire.py verifier --donnees donnees_telechargees
-      - run: python -m pip install --only-binary=:all: -r requirements.txt
+      - run: >-
+          python -m pip install --only-binary=:all: -r requirements.txt
       - run: python -m unittest discover -s tests -v
       - run: python Verifier_contrats.py reference_contrats/20241115 --recalculer
       - run: python Verifier_contrats.py reference_gpu/20261124 --recalculer
