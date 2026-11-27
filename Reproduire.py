@@ -1,4 +1,4 @@
-"""Recalibrage TXO et comparaison appariée avec Heston, sur les deux dates publiées."""
+"""Recalibrate the TXO models and compare them with Heston on the same contracts for both published dates."""
 
 import argparse
 import csv
@@ -117,22 +117,22 @@ def fit(args, data, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    verify = commands.add_parser("verifier", help="audit des références ou d’un recalibrage existant")
-    verify.add_argument("--calcul", type=Path, help="dossier créé par 'recalibrer'")
-    compute = commands.add_parser("recalibrer", help="réestime Heston et les variantes, puis contrôle le résultat")
+    verify = commands.add_parser("verifier", help="verify the reference results or a completed recalibration")
+    verify.add_argument("--calcul", type=Path, help="output directory created by 'recalibrer'")
+    compute = commands.add_parser("recalibrer", help="refit Heston and the alternative models, then verify their results")
     compute.add_argument("--backend", choices=("cpu", "cuda"), default="cpu")
-    compute.add_argument("--arch", type=int, help="capacité CUDA minimale, par exemple 86")
+    compute.add_argument("--arch", type=int, help="minimum CUDA compute capability, e.g. 86")
     compute.add_argument("--threads", type=int, default=2)
-    compute.add_argument("--out", type=Path, help="nouveau dossier, horodaté par défaut")
+    compute.add_argument("--out", type=Path, help="new output directory (defaults to a timestamped name)")
     for p in (verify, compute):
-        p.add_argument("--donnees", type=Path, default=DATA, help="quatre captures et deux calendriers")
+        p.add_argument("--donnees", type=Path, default=DATA, help="directory containing the four snapshots and two calendars")
     args = parser.parse_args()
     data = args.donnees.resolve()
     for message in verify_folder(data):
         print(message, flush=True)
     if args.command == "recalibrer":
         if args.threads < 1 or (args.arch is not None and args.backend != "cuda"):
-            parser.error("--threads doit être positif et --arch s’applique au backend cuda")
+            parser.error("--threads must be positive and --arch applies only to the cuda backend")
         timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ")
         output = args.out or ROOT / "runs" / f"reproduction_{timestamp}"
         fit(args, data, output.resolve())

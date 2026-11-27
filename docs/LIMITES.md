@@ -1,17 +1,17 @@
-# Skew à maturité nulle et persistance du facteur rapide
+# The zero-maturity skew limit and persistence of the fast factor
 
-La commande `limites` prolonge la surface TXO sous la première échéance cotée et mesure ce que les prix permettent de dire sur la vitesse rapide. Le calibrage utilise les strikes d’apprentissage. Les strikes réservés servent à l’évaluation. Ces panels historiques avaient déjà servi au développement des versions précédentes. Le moteur s’installe avec pip sous Python 3.12 x64, en NumPy sur CPU ou CuPy sur CUDA 13.
+The `limites` command extends the TXO surface below the first quoted expiry and measures what prices reveal about the fast mean-reversion speed. It fits the training strikes and evaluates the held-out strikes. Earlier versions of the project used these historical panels during development. The engine installs with pip on 64-bit Python 3.12 and uses NumPy on CPU or CuPy on CUDA 13.
 
-## Rejouer sous Windows
+## Replay on Windows
 
-Dans le dossier extrait, la commande suivante rejoue le calibrage réduit à partir de la référence fournie, ajuste le prolongement, calcule deux témoins de persistance et enregistre les résultats dans un nouveau dossier.
+From the extracted directory, run the commands below to reproduce the reduced calibration from the supplied reference, fit the short-maturity extension, calculate two example fits with different persistence and write the results to a new directory.
 
 ```powershell
 py -3.12 .\Lancer.py limites --backend cuda --arch 86 --snapshot .\data\20261124.csv.gz --out .\runs\limites_20261124
 py -3.12 .\Verifier_limites.py .\runs\limites_20261124
 ```
 
-L’option `--backend cpu` utilise NumPy. Pour réutiliser ton propre calibrage réduit, ajoute `--fit .\runs\skew_id\results.json`. Les empreintes des cotations et des calendriers et l’heure de séance doivent correspondre. Le modèle exporté s’appelle `EtenduLimite`. Les appels et puts sous le premier terme s’évaluent à l’instant exact du calibrage. Un scénario peut être utilisé si l’exposition au premier terme concorde.
+Use `--backend cpu` to select NumPy. To reuse your own reduced calibration, add `--fit .\runs\skew_id\results.json`. The quote and calendar hashes and the session timestamp must match. The exported model is `EtenduLimite`. Calls and puts expiring before the first quoted maturity are priced at the exact calibration time. A scenario may be used if its exposure at the first maturity matches.
 
 ```powershell
 py -3.12 .\Lancer.py price --backend cuda --arch 86 --fit .\runs\limites_20261124\results.json --contracts .\examples\limite_courte.csv --out .\runs\prix_courts
@@ -19,112 +19,114 @@ py -3.12 .\Lancer.py limites --backend cpu --snapshot .\data\20241115.csv.gz --o
 py -3.12 .\Lancer.py limites --backend cpu --base .\reference\night --snapshot .\data\20261124.csv.gz --out .\runs\limites_nuit
 ```
 
-L’option `--exposant 0.5` produit le témoin de skew fini. L’exposant par défaut vaut 0,25. La section suivante démontre les propriétés de ces deux constructions. Le dossier `evidence_limites` contient les diagnostics des trois séances et les paramètres des deux témoins de novembre 2026.
+Pass `--exposant 0.5` to construct the finite-skew example. The default exponent is 0.25. The proof below gives the properties of both constructions. The `evidence_limites` directory contains diagnostics for all three sessions and the parameters of the two November 2026 example fits.
 
-## Ce qui est observé sur TXO
+## Observations on TXO
 
-| Séance | Options réservées | RMSE du nouveau modèle (points) | Strikes réservés pour la pente courte | Erreur absolue de pente avec EtenduEcheances | Avec EtenduLimite |
+| Session | Held-out options | New model RMSE (points) | Held-out strikes for the short-dated slope | Absolute slope error, EtenduEcheances | Absolute slope error, EtenduLimite |
 |---|---:|---:|---:|---:|---:|
-| 24 novembre 2026, jour, pente à 0,99 j | 42 | 78,6602 | 6 | 0,83769 | 0,14124 |
-| 15 novembre 2024, jour, pente à 4,99 j | 40 | 26,5621 | 11 | 0,12991 | 0,02208 |
-| 24 novembre 2026, nuit | 24 | 18,6507 | 0 série admissible | — | — |
+| November 24, 2026, regular, slope at 0.99 days | 42 | 78.6602 | 6 | 0.83769 | 0.14124 |
+| November 15, 2024, regular, slope at 4.99 days | 40 | 26.5621 | 11 | 0.12991 | 0.02208 |
+| November 24, 2026, overnight | 24 | 18.6507 | 0 eligible series | — | — |
 
-Les baisses d’erreur de 83,14 % et 83,00 % avaient été obtenues par la version réduite. Les 442 prix calculés sur ces trois panels gardent individuellement le même arrondi au centième que cette version. Le plus grand ajustement numérique de prix vaut 0,000042 point. La séance nocturne permet la comparaison des prix. Elle ne fournit aucune pente de test bilatérale à au moins quatre strikes admissibles. Sur la séance de jour du 24 novembre, les RMSE globales de Heston, d’EtenduEcheances et d’EtenduLimite valent respectivement 114,29, 78,51 et 78,66 points.
+The reduced model had already achieved the slope error reductions of 83.14% and 83.00%. Every one of the 442 prices across the three panels still rounds to the same hundredth of an index point as in that version. The largest numerical price adjustment was 0.000042 point. The overnight session supports price comparisons. It has no held-out expiry with at least four eligible strikes spanning both sides of the forward for a slope estimate. In the November 24 regular session, overall RMSEs for Heston, EtenduEcheances and EtenduLimite were 114.29, 78.51 and 78.66 points, respectively.
 
-## 2. Loi du skew sous la première échéance
+## 2. Skew below the first quoted maturity
 
-Les prix sont normalisés par le forward et le facteur d’actualisation. Le log-strike est $k=\log(K/F)$, le temps $T$ est en années ACT/365 et la volatilité implicite est en décimal. La pente aux échéances observées est la régression des IV sur $k$ pour $|k|\leq 0,025$. La limite ci-dessous concerne la dérivée ponctuelle $S(T)=\partial_k\sigma_{\mathrm{imp}}(0,T)$.
+Prices are normalized by the forward and the discount factor. Forward log-moneyness is $k=\log(K/F)$, time $T$ is in ACT/365 years and implied volatility is expressed as a decimal. At the observed expiries, the slope is the regression slope of implied volatility on $k$ for $|k|\leq 0.025$. The limit below concerns the pointwise derivative $S(T)=\partial_k\sigma_{\mathrm{imp}}(0,T)$.
 
-**Construction.** Au premier terme coté $T_1$, soient $c_A,c_G$ les primes normalisées du call ATM pour le noyau affine et pour la grille auxiliaire. Avec le poids affine $w=0,35$, poser $c_1=wc_A+(1-w)c_G$, $m_0=\min(c_A,c_G)/10$ et $t_0=T_1(m_0/c_1)^2$. La construction suppose deux primes strictement positives. À chaque échéance $0<T\leq t_0$, poser $r=T/t_0$ et
+**Construction.** At the first quoted maturity $T_1$, let $c_A,c_G$ be the normalized ATM call premiums of the affine core and auxiliary grid. With affine weight $w=0.35$, set $c_1=wc_A+(1-w)c_G$, $m_0=\min(c_A,c_G)/10$ and $t_0=T_1(m_0/c_1)^2$. Both premiums must be strictly positive. At every maturity $0<T\leq t_0$, set $r=T/t_0$ and
 
 $$
 m=m_0\sqrt r,\qquad p=(1-m)/2+d r^H,\qquad a=2m/(1-p),\quad b=2m/p .
 $$
 
-La loi terminale normalisée est uniforme sur $[1-a,1]$ avec masse $1-p$ et sur $[1,1+b]$ avec masse $p$. Elle est continue, positive et de moyenne un puisque $(1-p)a/2=pb/2=m$. Le call ATM vaut $m$ et la probabilité stricte de finir au-dessus du forward vaut $p$. L’amplitude $d$ vient de la pente $s_1$ ajustée sur le train du premier terme. On prend $-s_1 T_1^{1/2-H}t_0^H/\sqrt{2\pi}$, borné à $[-0{,}20,\;0{,}20]$. Une échéance qui ne renseigne aucune pente reçoit $d=0$. Cette règle ancre l’amplitude de l’extrapolation à une pente observée sur une bande de strikes. Le choix de $H$ reste une hypothèse.
+The normalized terminal law is uniform on $[1-a,1]$ with mass $1-p$ and uniform on $[1,1+b]$ with mass $p$. It is continuous, positive and has mean one because $(1-p)a/2=pb/2=m$. The ATM call is worth $m$ and the probability of finishing strictly above the forward is $p$. The amplitude $d$ uses the slope $s_1$ fitted to the first maturity’s training strikes. Take $-s_1 T_1^{1/2-H}t_0^H/\sqrt{2\pi}$, clipped to $[-0.20,\;0.20]$. If the expiry supplies no slope estimate, set $d=0$. This rule anchors the extrapolation amplitude to a slope observed over a band of strikes. The choice of $H$ remains an assumption.
 
-**Preuve de la limite.** Écrire $v=\sigma_{\mathrm{ATM}}\sqrt T$. La formule ATM de Black donne $m=2\Phi(v/2)-1$. À la monnaie, le call normalisé a pour dérivée en $k$ la valeur $-p$. La dérivation implicite de la formule de Black donne
+**Proof of the limit.** Write $v=\sigma_{\mathrm{ATM}}\sqrt T$. Black’s ATM formula gives $m=2\Phi(v/2)-1$. At the money the derivative of the normalized call with respect to $k$ is $-p$. Implicit differentiation of Black’s formula gives
 
 $$
 S(T)=\frac{\Phi(-v/2)-p}{\sqrt T\,\phi(v/2)}
 =-\frac{d (T/t_0)^H}{\sqrt T\,\phi(v/2)} .
 $$
 
-Comme $m\to0$, on a $v\to0$. Dès lors,
+Since $m\to0$, we have $v\to0$. Hence
 
 $$
 \lim_{T\downarrow0}T^{1/2-H} S(T)=-\frac{\sqrt{2\pi}\,d}{t_0^H},\qquad
 \lim_{T\downarrow0}\sigma_{\mathrm{ATM}}(T)=\frac{\sqrt{2\pi}\,m_0}{\sqrt{t_0}} .
 $$
 
-Si $d\ne0$ et $H<1/2$, la pente diverge avec le signe de $-d$. Pour $H=1/2$ elle admet une limite finie. Si $d=0$, elle est nulle à chaque $T\leq t_0$. Ici, $H$ est un exposant du prolongement des marginales. Cette construction ne postule aucune régularité de trajectoire de la volatilité. Pour le lien général entre digital et pente, voir [Gerhold, Gülüm et Pinter](https://arxiv.org/abs/1310.3061).
+If $d\ne0$ and $H<1/2$, the slope diverges with the sign of $-d$. For $H=1/2$ it has a finite limit. If $d=0$, it is zero at every $T\leq t_0$. Here $H$ describes the extension of the marginal distributions. The construction makes no assumption about the path regularity of volatility. [Gerhold, Gülüm and Pinter on digital prices and implied volatility slopes](https://arxiv.org/abs/1310.3061)
 
-**Convexité et calendrier.** En posant $x=K/F$, la valeur temps des deux côtés est $m(1-|x-1|/h)_+^2$, avec $h=a$ pour les puts OTM et $h=b$ pour les calls OTM. Les dérivées de $b$ et $a$ ont les signes de $p-2Tp'=1/2+(1-2H)d r^H$ et de $(1-p)+2Tp'=1/2-(1-2H)d r^H$. Les deux sont strictement positives pour $0<H\leq1/2$. Les valeurs temps croissent donc à tout strike normalisé. La convexité en strike et la parité suivent de la loi positive de moyenne un.
+**Convexity and calendar ordering.** Write $x=K/F$. The time value on either side is $m(1-|x-1|/h)_+^2$, where $h=a$ for OTM puts and $h=b$ for OTM calls. The derivatives of $b$ and $a$ have the signs of $p-2Tp'=1/2+(1-2H)d r^H$ and $(1-p)+2Tp'=1/2-(1-2H)d r^H$, respectively. Both are strictly positive for $0<H\leq1/2$. Time values therefore increase at every normalized strike. Strike convexity and put–call parity follow from the positive mean-one law.
 
-**Raccord aux prix existants.** Les deux branches terminales dominent la petite loi à $t_0$ en ordre convexe. En effet $m_0\leq0,1$, donc $p,1-p\geq1/4$ et le support à $t_0$ reste à distance au plus $8m_0$ du forward. Sur ce support la valeur temps de chaque branche terminale est au moins $c_i-|x-1|\geq 2m_0$ par la borne de Lipschitz des calls et puts. Celle de la petite loi reste au plus $m_0$. En dehors du support cette dernière vaut zéro.
+**Joining the extension to existing prices.** Both terminal components dominate the short-maturity law at $t_0$ in convex order. Indeed $m_0\leq0.1$, hence $p,1-p\geq1/4$, and the support at $t_0$ stays within $8m_0$ of the forward. On this support the Lipschitz bound for calls and puts gives a time value of at least $c_i-|x-1|\geq 2m_0$ for each terminal component. The short-maturity law has time value at most $m_0$ on the support and zero outside it.
 
-Pour $t_0<T<T_1$, la branche affine mélange les deux lois de $t_0$ et du premier terme affine avec poids $1-\lambda,\lambda$. Dans la branche auxiliaire on interpole les quantiles $Q_\lambda=(1-\lambda)Q_0+\lambda Q_G$. Les intégrales de queue des quantiles croissent avec $\lambda$ à moyenne constante, ce qui donne l’ordre convexe. Pour $\lambda<1$, la composante $Q_0$ strictement croissante évite l’atome à la monnaie dans cette branche. La composante affine est continue au forward sous le noyau non dégénéré de ces calibrages. Le call ATM complet est strictement croissant en $\lambda$ car la branche affine a un poids positif et $c_A>m_0$. Le programme résout cette équation monotone pour que sa prime vaille $c_1\sqrt{T/T_1}$. Cela assure aussi la continuité du niveau ATM au raccord, sans creux mécanique créé par une interpolation en temps calendaire. [Ordre convexe et quantiles intégrés, théorème 5](https://www.vmsta.org/journal/VMSTA/article/99/read)
+For $t_0<T<T_1$, the affine component mixes the law at $t_0$ and the first affine maturity’s law with weights $1-\lambda,\lambda$. The auxiliary component interpolates quantiles as $Q_\lambda=(1-\lambda)Q_0+\lambda Q_G$. The upper-tail integrals of the quantiles increase with $\lambda$ while the mean stays fixed, establishing convex order. For $\lambda<1$, the strictly increasing $Q_0$ component prevents an atom at the money in this component. The affine component is continuous at the forward for the nondegenerate cores in these calibrations. The full ATM call premium increases strictly with $\lambda$ because the affine weight is positive and $c_A>m_0$. The program solves this monotone equation so that the premium equals $c_1\sqrt{T/T_1}$. This also makes the ATM level continuous at the join and avoids a dip induced by interpolating in calendar time. [Convex order and integrated quantiles, Theorem 5](https://www.vmsta.org/journal/VMSTA/article/99/read)
 
-Au premier terme, on retrouve la grille ajustée et la loi affine complète. Sous les maturités cotées, ce raccord est une spécification de prix de vanilles normalisés. Il n’attribue aucune trajectoire particulière aux facteurs cachés. Aux nœuds cotés, une grille linéaire par morceaux peut toujours avoir des dérivées unilatérales distinctes. Avant le raccord, le code élimine les masses négatives de l’ordre de la tolérance du solveur par enveloppe convexe rationnelle, restaure l’ordre calendaire et contrôle exactement la masse totale et le premier moment avant conversion en flottants.
+At the first quoted maturity the construction recovers the fitted grid and the full affine law. Below the quoted maturities, the extension specifies normalized vanilla prices. It leaves the paths of the latent factors unspecified. At quoted nodes a piecewise linear grid can still have distinct one-sided derivatives. Before joining the components, the code uses a rational convex envelope to remove negative masses on the order of solver tolerance, restores calendar ordering and checks the total mass and first moment exactly before converting to floating point.
 
-**Témoin numérique.** Le 24 novembre en séance de jour, $t_0=814,75$ secondes. Pour $H=0,25$ le coefficient vaut $-0,11468912$. En réinversant indépendamment les prix de puts et de calls à $0,199$ seconde, on obtient $T^{1/4}S(T)=-0,11468641$. Le même programme évalue aussi $H=0,5$. Les prix des deux extrapolations coïncident sur chaque contrat coté pour toute échéance $T\ge T_1$. L’expérience démontre à la fois la limite du modèle choisi et l’impossibilité de sélectionner l’exposant sur ces seuls panels.
+**Numerical example.** In the November 24 regular session, $t_0=814.75$ seconds. For $H=0.25$ the limiting coefficient is $-0.11468912$. Independent inversion of put and call prices at $0.199$ seconds gives $T^{1/4}S(T)=-0.11468641$. The same program also evaluates $H=0.5$. Both extrapolations give identical prices for every quoted contract at every maturity $T\ge T_1$. The experiment establishes the limit for the chosen model and shows why these panels alone cannot select the exponent.
 
-## 5. Ce que disent les vanilles sur les deux vitesses
+## 5. What vanillas reveal about the two speeds
 
-Pour chacune des vitesses 104,8 et 120 par an, les autres paramètres précédemment actifs sont ajustés sur les prix affines d’apprentissage du modèle de référence. Un premier programme linéaire minimise la plus grande différence de prix hybrides avec cette référence, mesurée en demi-fourchettes individuelles. Un second choisit, parmi les solutions à la tolérance numérique près, la grille la plus proche en somme des écarts absolus. Les contraintes sont la convexité des calls, la positivité des valeurs temps, les bornes aux extrémités et l’ordre calendaire. Le test ne participe à aucun de ces choix. Les prix comparés sont ceux des deux témoins après nettoyage numérique. La borne de 120 du calibrage historique n’intervient pas dans l’inversion des mesures de variance.
+For each fast speed, 104.8 and 120 per year, the other previously active parameters are fitted to the reference model’s affine training prices. A first linear program minimizes the largest hybrid price difference from that reference in units of the individual half-spreads. A second program selects, among solutions within numerical tolerance, the grid closest in total absolute deviation. Constraints enforce call convexity, nonnegative time value, endpoint bounds and calendar ordering. All choices exclude test data. The comparison uses the two resulting fits after numerical cleanup. The upper bound of 120 in the historical calibration plays no role when inverting variance measurements.
 
-| 24 novembre 2026, séance de jour | Apprentissage | Test réservé |
+| November 24, 2026, regular session | Training | Held-out test |
 |---|---:|---:|
 | Options | 134 | 42 |
-| Plus grand écart entre témoins, en demi-fourchettes | 0,0211 | 0,3756 |
-| Options où les deux prix sont dans le carnet effectivement observé | 98 | 25 |
-| RMSE en points, vitesse 104,8 | 35,59 | 77,57 |
-| RMSE en points, vitesse 120 | 35,65 | 78,66 |
+| Largest difference between the two fits, in half-spreads | 0.0211 | 0.3756 |
+| Options with both prices inside the observed spread | 98 | 25 |
+| RMSE in points, speed 104.8 | 35.59 | 77.57 |
+| RMSE in points, speed 120 | 35.65 | 78.66 |
 
-Les deux demi-vies sont 2,414 et 2,108 jours. Leur différence est voisine de 7 h 20. L’écart entre les deux prédictions reste inférieur à une demi-fourchette sur les 176 contrats. Les colonnes « dans le carnet » mesurent séparément l’accord avec les prix réels. Ces deux témoins ne constituent pas les bornes d’un intervalle d’identification exhaustif et ces cotations peuvent être asynchrones.
+The two half-lives are 2.414 and 2.108 days, about 7 hours and 20 minutes apart. The two predictions differ by less than half a spread on all 176 contracts. The counts of prices inside the spread measure agreement with actual quotes separately. These two example fits do not delimit the entire identified set, and the quotes may be asynchronous.
 
-## Mesure supplémentaire qui identifie la persistance sous hypothèses
+## An additional measurement that identifies persistence under stated assumptions
 
-Les entrées supplémentaires sont quatre cotations synchrones de variation quadratique forward du log-indice, en variance annualisée décimale, sur quatre fenêtres adjacentes de même durée partant du calibrage. Les cours doivent utiliser le même sous-jacent et la même mesure de valorisation, avec suivi continu et sans exposition aux annonces du calendrier fourni. Le fichier d’exemple est simulé et porte la mention `kind: synthetic`. Pour une observation de marché, mettre l’origine vérifiable dans `source` et déclarer explicitement son indépendance. Le logiciel vérifie dates, sous-jacent, conventions et fourchettes. Le déclarant reste responsable de la provenance. Le VIX taiwanais est calculé à partir des prix d’options TAIEX et vise 30 jours. [Description officielle de TAIFEX](https://www.taifex.com.tw/enl/eng9/tradersQAProducts)
+The additional inputs are four synchronous quotes on forward quadratic variation of the log index, in decimal annualized variance units, over four consecutive equal-length windows starting at calibration. They must use the same underlying and pricing measure, with continuous monitoring and no exposure to announcements on the supplied calendar. The example file is simulated and labeled `kind: synthetic`. For a market observation, give a verifiable origin in `source` and explicitly declare its independence. The software checks dates, underlying, conventions and spreads. The person supplying the data is responsible for provenance. Taiwan’s VIX is calculated from TAIEX option prices and targets a 30-day horizon. [TAIFEX description](https://www.taifex.com.tw/enl/eng9/tradersQAProducts)
 
-**Équation de mesure.** On suppose que les cotations de variance mesurent le noyau affine, sous portage déterministe. Le raccord marginal des prix de vanilles ne détermine pas à lui seul la variation quadratique d’une trajectoire. Une application aux swaps effectivement négociés demanderait de vérifier le lien économique, l’échantillonnage du contrat et la valorisation des sauts. Les résultats qui suivent sont conditionnels à cette hypothèse et à la vitesse lente connue. Les cotations d’options et les futures fournis dans l’archive n’apportent aucune cote de ce type.
+**Measurement equation.** Assume that the variance quotes measure the affine core under deterministic carry. Extending the vanilla marginals alone does not determine the quadratic variation of an underlying path. Applying the method to traded swaps would require checking the economic link, contract sampling and treatment of jumps in pricing. The following results are conditional on this measurement assumption and a known slow speed. The supplied option and futures data contain no such variance quotes.
 
-Soit $h$ la durée de chaque fenêtre en années, $r=e^{-\kappa_s h}$, $q=e^{-\kappa_f h}$, avec $0<q<r<1$. Pour le noyau du projet,
+Let $h$ be each window’s length in years, $r=e^{-\kappa_s h}$ and $q=e^{-\kappa_f h}$, with $0<q<r<1$. For this project’s affine core,
 
 $$z_j=B+A_s r^j+A_f q^j,\qquad j=0,1,2,3.$$
 
-En effet $A_s=(v_s-\theta_s)(1-r)/(\kappa_s h)$ et $A_f=(1+2\ell/\eta^2)(v_f-\theta_f)(1-q)/(\kappa_f h)$. Le facteur $2/\eta^2$ est le second moment d’un saut exponentiel négatif. L’ordonnée $B=\theta_s+(1+2\ell/\eta^2)\theta_f+C\Gamma(2-Y)G^{Y-2}$ inclut la variation quadratique des petits sauts compensés. Une variance réalisée historique relèverait d’une autre mesure et d’une autre fenêtre d’observation.
+Indeed, $A_s=(v_s-\theta_s)(1-r)/(\kappa_s h)$ and $A_f=(1+2\ell/\eta^2)(v_f-\theta_f)(1-q)/(\kappa_f h)$. The factor $2/\eta^2$ is the second moment of a negative exponential jump. The intercept $B=\theta_s+(1+2\ell/\eta^2)\theta_f+C\Gamma(2-Y)G^{Y-2}$ includes the quadratic variation of compensated small jumps. Historical realized variance would correspond to a different measure and observation window.
 
-**Identification avec prix exacts.** Pour $D_j=z_{j+2}-(1+r)z_{j+1}+rz_j$, on a $D_j=A_f(q-1)(q-r)q^j$. Ainsi $q=D_1/D_0$ si $D_0\ne0$ et si le rapport appartient à $(0,r)$. Si $D_0=D_1=0$, toutes les vitesses du facteur sans amplitude sont compatibles avec ces quatre nombres. Si $D_0=0$ mais $D_1\ne0$, le modèle de mesure est réfuté.
+**Identification with exact prices.** For $D_j=z_{j+2}-(1+r)z_{j+1}+rz_j$, we have $D_j=A_f(q-1)(q-r)q^j$. Thus $q=D_1/D_0$ if $D_0\ne0$ and the ratio lies in $(0,r)$. If $D_0=D_1=0$, every speed for the zero-amplitude factor is compatible with the four numbers. If $D_0=0$ but $D_1\ne0$, the measurement model is rejected.
 
-**Identification avec bid et ask.** À $q$ fixé, le vecteur
+**Identification with bid and ask prices.** At fixed $q$, the vector
+
 $$c(q)=(-rq,\; r+(1+r)q,\; -(1+r+q),\;1)$$
-engendre l’orthogonal des trois colonnes indépendantes $1,r^j,q^j$. Il existe des amplitudes réelles compatibles avec les quatre fourchettes exactement si $\min_z c(q)z\le0\le\max_z c(q)z$ sur leur boîte. Les signes des quatre coefficients sont fixes. Les extrema sont donc obtenus sur deux sommets et sont affines en $q$. L’intersection des deux demi-droites avec $(0,r)$ donne l’ensemble entier, qui peut être vide, illimité en vitesse, ou réduit à un point. La demi-vie est $\log(2)/\kappa_f$ années. Les fourchettes donnent un ensemble de compatibilité déterministe, sans niveau de confiance statistique.
 
-L’arithmétique des inégalités est rationnelle pour les fourchettes et le multiplicateur lent enregistré à 55 chiffres. Les vitesses et demi-vies affichées sont arrondies en flottants. L’intervalle est exact pour les trois amplitudes réelles libres, conditionnel au multiplicateur enregistré. Il est une borne extérieure pour un noyau avec contraintes de positivité et autres limites économiques. Avec des observations fournies, le programme cherche aussi un jeu de paramètres physique positif, vérifie les quatre prix obtenus puis réajuste la surface sur les strikes d’apprentissage. Une recherche infructueuse de ce témoin ne prouve pas l’absence de tout noyau physique. Un représentant ponctuel est exporté uniquement avec un témoin et son intervalle.
+spans the orthogonal complement of the three independent columns $1,r^j,q^j$. Real amplitudes compatible with all four spreads exist exactly when $\min_z c(q)z\le0\le\max_z c(q)z$ on the box defined by those spreads. The four coefficients have fixed signs. The extrema are therefore attained at two vertices and are affine in $q$. Intersecting the two half-lines with $(0,r)$ gives the entire compatible set. It may be empty, unbounded in speed or a single point. The half-life is $\log(2)/\kappa_f$ years. The quotes define a deterministic compatibility set with no statistical confidence level.
 
-**Choix des fenêtres.** Pour la courbe pilote $z$ d’une vitesse et l’autre vitesse $q'$, la distance minimale en norme maximale à l’hyperplan concurrent est $|c(q')z|/\|c(q')\|_1$ par dualité des normes, atteinte en déplaçant les quatre coordonnées suivant les signes de $c$. Pour des cotations de demi-largeur uniforme $e$ dont chaque milieu peut s’éloigner de la vérité de $e$, $2e$ inférieur à cette distance exclut l’autre vitesse. On maximise le pire des deux seuils directionnels parmi des durées de 0,25 à 7 jours par pas de 0,25, entièrement hors annonce selon le calendrier du projet. Sur le pilote du 24 novembre, le maximum est atteint à 3,25 jours par fenêtre, avec un seuil strict de 0,00065076 en variance annualisée. Le seuil dépend des amplitudes du pilote.
+The inequalities are evaluated in rational arithmetic for the quoted bounds and the slow multiplier recorded to 55 digits. Displayed speeds and half-lives are rounded floating-point values. The interval is exact for three unrestricted real amplitudes, conditional on the recorded multiplier. It is an outer bound for a core subject to positivity and other economic restrictions. When observations are supplied, the program also searches for a positive physical parameter vector, checks that all four prices lie in their intervals and refits the surface to the training strikes. An unsuccessful search does not establish that every physical core is infeasible. The program exports a point estimate only alongside a feasible example and its interval.
 
-| Test simulé sur quatre fenêtres de 3,25 jours | Demi-largeur de chaque cotation | Ensemble de vitesses compatibles, par an |
+**Window selection.** For the pilot curve $z$ at one speed and the competing multiplier $q'$, the minimum distance in the maximum norm to the competing hyperplane is $|c(q')z|/\|c(q')\|_1$ by norm duality. The minimum is attained by moving the four coordinates along the signs of $c$. For quotes of uniform half-width $e$ whose midpoint can differ from the true value by $e$, the competing speed is excluded when $2e$ is strictly below that distance. The program maximizes the smaller of the two directional thresholds over windows from 0.25 to 7 days in increments of 0.25 days, entirely outside announcement periods on the project calendar. For the November 24 pilot, the optimum is 3.25 days per window, with a strict half-width threshold of 0.00065076 in annualized variance. The threshold depends on the pilot amplitudes.
+
+| Simulation with four 3.25-day windows | Half-width of each quote | Compatible speeds per year |
 |---|---:|---:|
-| Vérité 104,8 | 0,0001 | [103,67 ; 105,94] |
-| Vérité 120 | 0,0001 | [118,87 ; 121,13] |
-| Vérité 104,8 | 0,01 | [6,01 ; 277,48] |
+| True speed 104.8 | 0.0001 | [103.67, 105.94] |
+| True speed 120 | 0.0001 | [118.87, 121.13] |
+| True speed 104.8 | 0.01 | [6.01, 277.48] |
 
-Pour rejouer la première expérience avec réajustement du modèle, ou fournir quatre cotations réelles de même convention, utiliser le format de l’exemple. Le premier passage ci-dessus écrit `calibrage_reduit\results.json`. Avec `--fit` fourni au premier passage, donner le même fichier au second.
+To replay the first simulation with a model refit, or to supply four real quotes under the same convention, use the example file format. The initial run above writes `calibrage_reduit\results.json`. If you supplied `--fit` on the first run, pass the same file on the second.
 
 ```powershell
 py -3.12 .\Lancer.py limites --backend cuda --arch 86 --snapshot .\data\20261124.csv.gz --fit .\runs\limites_20261124\calibrage_reduit\results.json --variances .\examples\variances_simulees.json --out .\runs\limites_mesure
 py -3.12 .\Verifier_limites.py .\runs\limites_mesure
 ```
 
-Le scénario simulé à 104,8 donne un représentant à 104,8025/an dont les quatre valeurs sont dans leurs fourchettes. Après réajustement, sa RMSE en prix sur les 42 options réservées est de 83,45 points. Le modèle sur vanilles seules reste consultable sous `EtenduLimite` et le scénario sous `EtenduVarianceSimulee`. Avec des cotations déclarées de marché, le second modèle s’appelle `EtenduVarianceConditionnelle`. La commande `price --model` permet de choisir entre eux.
+The simulation at 104.8 gives a representative speed of 104.8025 per year whose four values lie inside their respective spreads. After refitting, its price RMSE on the 42 held-out options is 83.45 points. The vanilla-only model is available as `EtenduLimite` and the simulated scenario as `EtenduVarianceSimulee`. With inputs declared as market quotes, the second model is named `EtenduVarianceConditionnelle`. Use `price --model` to select one.
 
-## Fichiers et vérification
+## Files and verification
 
-`diagnostic_limites.json` contient la limite, sa vérification par inversion de Black, les différences de prix entre exposants, les écarts de prix entre vitesses et le calcul des fenêtres. `temoins_vanilles.json` permet de revaloriser chaque témoin sur le panel observé. `Verifier_limites.py` recalcule les RMSE par échéance et les pentes sur les strikes réservés à partir des CSV. Il contrôle l’ensemble en $q$ sur tous les sommets de la boîte de cotations et sur chaque segment entre leurs racines. Les tests automatisés exercent aussi la parité, les raccords, le calendrier, les deux signes du skew, le facteur rapide sans amplitude et une comparaison avec un solveur de programmation linéaire indépendant.
+`diagnostic_limites.json` contains the limit, its check by Black inversion, price differences between exponents and between speeds, and the window calculation. `temoins_vanilles.json` can be used to reprice each example fit on the observed panel. `Verifier_limites.py` recalculates RMSEs by expiry and held-out strike slopes from the CSVs. It checks the set in $q$ at every vertex of the quote box and on every segment between their roots. Automated tests also cover parity, the joins, calendar ordering, both skew signs, a fast factor with zero amplitude, and a comparison with an independent linear programming solver.
 
-Depuis le dossier extrait, la commande suivante régénère l’archive à l’identique dans un fichier de sortie neuf.
+From the extracted directory, the following command regenerates the same archive in a new output file.
 
 ```powershell
 py -3.12 .\Generer_archive.py --out ..\HestonImproveSmileVolatility-source.zip

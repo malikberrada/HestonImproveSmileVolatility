@@ -1,4 +1,4 @@
-"""Télécharger et vérifier les entrées historiques des deux expériences TXO (Python standard)."""
+"""Download and verify the historical inputs for both TXO experiments using the Python standard library."""
 
 import argparse
 import csv
@@ -91,7 +91,7 @@ def from_repo(names, repository, revision):
     if repository.startswith("-") or revision.startswith("-") or ":" in revision:
         raise ValueError("URL ou révision Git invalide")
     with tempfile.TemporaryDirectory(prefix="txo-git-") as tmp:
-        # Un dépôt vierge force le transfert, y compris si data/ existe déjà.
+        # Fetch into an empty repository even when data/ already exists.
         git(tmp, "init", "--bare", "--quiet")
         git(tmp, "fetch", "--quiet", "--no-tags", "--update-shallow", repository, revision)
         commit = git(tmp, "rev-parse", "FETCH_HEAD^{commit}").decode().strip()
@@ -180,7 +180,7 @@ def from_provider(specs):
         verify_capture(raw, spec)
         payload[name] = gzip.compress(raw, mtime=0)
         print(f"{name} | {url}")
-    # Ces deux petites tables ont été compilées à partir des calendriers institutionnels.
+    # These two tables were compiled from the official calendars.
     payload.update({name: (DATA / name).read_bytes() for name in CALENDARS})
     return payload
 
@@ -202,21 +202,25 @@ def download(folder, dates, source, repository=None, revision=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
-    for cmd in ("telecharger", "verifier"):
-        p = sub.add_parser(cmd)
-        p.add_argument("--date", choices=DATES, action="append", help="répétable, les deux par défaut")
-        p.add_argument("--dossier", type=Path, default=DATA)
+    for cmd, summary in (
+        ("telecharger", "Download and verify historical market data."),
+        ("verifier", "Verify snapshots and calendars already on disk."),
+    ):
+        p = sub.add_parser(cmd, help=summary, description=summary)
+        p.add_argument("--date", choices=DATES, action="append", help="trading date to include (repeatable, defaults to both dates)")
+        p.add_argument("--dossier", type=Path, default=DATA, help="data directory (defaults to data/)")
         if cmd == "telecharger":
-            p.add_argument("--source", choices=("depot", "fournisseur"), default="fournisseur")
-            p.add_argument("--depot", help="URL Git, dépôt local ou bundle (origin par défaut)")
-            p.add_argument("--revision", help="commit, branche ou étiquette à télécharger")
+            p.add_argument("--source", choices=("depot", "fournisseur"), default="fournisseur",
+                           help="fournisseur downloads from the historical providers (default), depot retrieves the same files from Git")
+            p.add_argument("--depot", help="Git URL, local repository or Git bundle (defaults to origin)")
+            p.add_argument("--revision", help="commit, branch or tag to fetch")
     args = parser.parse_args()
     dates = tuple(dict.fromkeys(args.date or DATES))
     if args.command == "verifier":
         result = verify_folder(args.dossier, dates)
     else:
         if args.source == "fournisseur" and (args.depot or args.revision):
-            parser.error("--depot et --revision s’appliquent à --source depot")
+            parser.error("--depot and --revision apply only to --source depot")
         result = download(args.dossier, dates, args.source, args.depot, args.revision)
     print("\n".join(result))
 

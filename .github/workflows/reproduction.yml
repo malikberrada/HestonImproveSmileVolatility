@@ -1,11 +1,11 @@
-name: Reproduction TXO
+name: TXO replication
 "on":
   push:
   pull_request:
   workflow_dispatch:
     inputs:
       recalibrer:
-        description: Refaire aussi le calibrage complet sur CPU
+        description: Also run the full CPU recalibration
         type: boolean
         default: true
 permissions:

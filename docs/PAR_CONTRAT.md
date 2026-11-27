@@ -1,66 +1,66 @@
-# Recalibrage TXO par contrat
+# Contract-level recalibration on TXO
 
-Les deux vitesses rapides de retour à la moyenne sont 104,8/an (A, demi-vie de 2,4141 jours calendaires) et 120/an (B, 2,1083 jours). Le 24 novembre 2026, deux des 42 fourchettes réservées admettent seulement B. Dans les deux cas, un autre calibrage admissible fait disparaître cette exclusivité.
+The two fast mean-reversion speeds are 104.8 per year (A, a half-life of 2.4141 calendar days) and 120 per year (B, 2.1083 days). On November 24, 2026, only B fell inside the held-out spread on two of the 42 contracts. In both cases, another admissible calibration removed that exclusivity.
 
-| Contrat du 16 décembre 2026 | Bid | Ask | Prix A | Prix B | Marge nette | Marge visée | Même verdict après omission d’un pli de validation |
+| Contract expiring December 16, 2026 | Bid | Ask | Price A | Price B | Net margin | Target margin | Same outcome after omitting one validation fold |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Put 37 000 | 530 | 535 | 545,5793 | 534,7388 | 0,2612 | 0,50 | 1 sur 3 |
-| Call 49 200 | 107 | 135 | 135,3261 | 133,9468 | 0,3261 | 0,25 | 3 sur 3 |
+| 37,000 put | 530 | 535 | 545.5793 | 534.7388 | 0.2612 | 0.50 | 1 of 3 |
+| 49,200 call | 107 | 135 | 135.3261 | 133.9468 | 0.3261 | 0.25 | 3 of 3 |
 
-La marge nette est la plus petite des deux distances suivantes, celle du prix intérieur au bord le plus proche et celle du prix extérieur à la fourchette. L’exclusivité brute compte dès qu’un seul prix appartient à l’intervalle fermé. Les seuils de validation s’appliquent aux prix prévus. Les bid et ask proviennent du relevé d’origine.
+The net margin is the smaller of two distances, measured from the inside price to the nearer edge and from the outside price to the interval. A raw exclusive outcome requires exactly one prediction inside the closed bid–ask interval. The validation thresholds apply to predicted prices. The bids and asks come from the original records.
 
-| Calibrage du 24 novembre | Les deux dans le carnet | A seul | B seul | Aucun | RMSE A au milieu, points | RMSE B au milieu, points |
+| November 24 calibration | Both inside | Only A | Only B | Neither | Midpoint RMSE for A, points | Midpoint RMSE for B, points |
 |---|---:|---:|---:|---:|---:|---:|
-| Témoins initiaux à l’origine du compte de 25 | 25 | 0 | 0 | 17 | — | — |
-| Noyaux profilés et correction commune, poids du noyau de 35 % | 34 | 0 | 0 | 8 | 78,55 | 79,55 |
-| Poids communs à tous les contrats choisis sur validation interne | 33 | 0 | 3 | 6 | 81,20 | 77,16 |
-| **Recalibrage local** | **33** | **0** | **2** | **7** | **79,66** | **78,49** |
+| Original example fits that gave the count of 25 | 25 | 0 | 0 | 17 | — | — |
+| Profiled cores and common adjustment, 35% core weight | 34 | 0 | 0 | 8 | 78.55 | 79.55 |
+| Weights shared across contracts and selected by inner validation | 33 | 0 | 3 | 6 | 81.20 | 77.16 |
+| **Local recalibration** | **33** | **0** | **2** | **7** | **79.66** | **78.49** |
 
-Parmi les 25 doubles acceptations initiales, 23 restent doubles. Le call 49 200 admet uniquement B. Sur le call 44 000 du 27 novembre, les deux cours dépassent l’ask. Le put 37 000 appartenait aux 17 contrats où les deux estimations initiales sortaient du carnet. Les poids globaux donnent aussi B seul sur le call 46 000 de décembre. Dans son voisinage de validation, leur erreur de carnet augmente de 9,77 % pour A et de 7,50 % pour B, au-delà du plafond local de 5 %.
+Of the 25 contracts that initially admitted both prices, 23 still admitted both. The 49,200 call admitted only B. Both prices exceeded the ask on the November 27 call at 44,000. The 37,000 put was among the 17 contracts where both initial estimates fell outside the spread. The global weights also put only B inside on the December 46,000 call. In that contract’s validation neighborhood, those weights raised the distance-to-spread loss by 9.77% for A and 7.50% for B, exceeding the local 5% cap.
 
-## Préférence pour tout prix de marché admissible
+## Preference over all admissible market prices
 
-Quand le prix de marché est inconnu dans une fourchette, le classement de deux estimations par distance change en leur milieu. Les fourchettes des autres strikes de la même échéance peuvent restreindre les prix admissibles d’un contrat par les bornes de prix, les spreads verticaux et la convexité des calls. Chaque borne employée dispose d’un certificat dual rationnel. Un vecteur de prix rationnel réalisable est joint pour chaque échéance. Cette lecture conjointe suppose que les fourchettes sont compatibles avec une même surface. Le fichier quotidien ne donne pas l’heure individuelle de chaque bid et ask.
+If the market price is unknown within a spread, the ranking of two predictions by distance switches at their midpoint. Other quotes at the same expiry can narrow a contract’s admissible price interval through price bounds, vertical spreads and call convexity. A rational dual certificate supports every bound used. A feasible rational price vector is supplied for each expiry. This joint interpretation assumes the quotes are compatible with a single surface. The daily file does not give the individual timestamps of the bids and asks.
 
-Pour la paire de prévisions choisie, un prix est systématiquement plus proche sur 9 contrats, dont 8 pour B et 1 pour A. En autorisant tous les poids continus des cinq variantes respectant les budgets, cette préférence tient sur les six contrats suivants. Les bornes sur les pondérations sont numériques. La dernière colonne compare aussi les six paires archivées de cette séance, y compris les témoins initiaux.
+For the selected prediction pair, one price was closer for every admissible market price on nine contracts, eight favoring B and one favoring A. When all continuous mixtures of the five variants within the loss budgets were allowed, the preference held on the six contracts below. The bounds over mixture weights are numerical. The final column compares the six archived prediction pairs for the session, including the original fits.
 
-| Échéance | Option | Préférence uniforme pour les pondérations admissibles | Accord des six paires archivées |
+| Expiry | Option | Uniform preference over admissible weights | Agreement across the six archived pairs |
 |---|---|---|---|
-| 27/11/2026 | Call 44 000 | B | Non |
-| 16/12/2026 | Put 32 000 | A | Non |
-| 16/12/2026 | Put 37 000 | B | Non |
-| 16/12/2026 | Call 41 400 | B | Oui |
-| 16/12/2026 | Call 41 500 | B | Oui |
-| 20/01/2027 | Call 50 000 | B | Non |
+| 2026-11-27 | 44,000 call | B | No |
+| 2026-12-16 | 32,000 put | A | No |
+| 2026-12-16 | 37,000 put | B | No |
+| 2026-12-16 | 41,400 call | B | Yes |
+| 2026-12-16 | 41,500 call | B | Yes |
+| 2027-01-20 | 50,000 call | B | No |
 
-Pour le call 41 500, les autres strikes limitent le prix compatible à environ 1 549 au plus, dans un carnet brut allant de 1 380 à 1 790. B à 1 553,77 est alors systématiquement plus proche que A à 1 561,52. Les deux cours entrent dans le carnet brut. Pour le call 41 400, les deux dépassent l’ask de 1 580. Sur le call 49 200, un prix compatible très voisin de 135 peut être plus proche de A malgré son dépassement de l’ask.
+For the 41,500 call, the other strikes capped the compatible price at about 1,549 within a raw bid–ask interval of 1,380 to 1,790. B at 1,553.77 was therefore always closer than A at 1,561.52, even though both fell inside the raw spread. Both prices exceeded the 1,580 ask on the 41,400 call. For the 49,200 call, an admissible price very close to 135 could be closer to A even though A exceeded the ask.
 
-Une recherche a posteriori autorise ensuite chaque contrat à choisir librement sa pondération continue parmi les mélanges admissibles, en connaissant le carnet cible et en relâchant le raccord en strike. Une exclusivité avec la marge visée est accessible pour au plus 3 des 42 contrats dans cette famille, dont un seul des 25 doubles acceptations initiales. Les trois sont le put 37 000 et le call 49 200 de décembre, et le call 50 000 de janvier. Sur chacun des 42 contrats, les poids admissibles empêchent de conclure à une exclusivité invariante. Les cours du noyau profilé fournis dans le JSON donnent un témoin explicite pour les deux exclusivités nominales.
+A hindsight search then allowed each contract to choose any continuous mixture of admissible weights, with access to its target quote and with the cross-strike consistency constraint relaxed. Within this family, an exclusive outcome at the target margin was attainable for at most 3 of the 42 contracts, including only one of the original 25 that admitted both prices. The three contracts were the December 37,000 put and 49,200 call and the January 50,000 call. For every one of the 42 contracts, some admissible weights precluded an invariant exclusive outcome. The profiled core prices in the JSON provide explicit counterexamples for the two nominally exclusive outcomes.
 
-Sur la séance du 15 novembre 2024, la même procédure donne 23 doubles acceptations, 1 contrat pour B seul et 16 doubles rejets sur 40. Le call 24 500 du 18 décembre 2024 donne 71,6723 et 72,1000 pour un carnet de 72 à 80. Les deux séances avaient déjà été étudiées dans le projet. L’évaluation est rétrospective.
+On November 15, 2024, the same procedure placed both prices inside on 23 contracts, only B inside on one and both outside on 16, out of 40. For the December 18, 2024 call at 24,500, the two predictions were 71.6723 and 72.1000 against a bid of 72 and an ask of 80. Both sessions had already been studied in the project. The evaluation is retrospective.
 
-## Choix des poids et contrôle de sensibilité
+## Weight selection and sensitivity
 
-1. Le partage historique réserve les strikes par série, ensemble pour call, put, jour et nuit. Les forwards de parité, le noyau et les corrections s’estiment sur les strikes autorisés. Le 24 novembre, l’apprentissage final compte 140 options de jour et 79 de la séance de nuit antérieure. Les trois plis internes donnent 133 prévisions de jour hors pli. Avant le gel, les contrats cibles interviennent par leur éligibilité selon la règle d’origine et leur géométrie.
-2. Chaque vitesse admet cinq bases. Les deux premières utilisent un noyau dont les paramètres auxiliaires sont réestimés à cette vitesse, avec ou sans correction commune. Les deux suivantes utilisent les paramètres du pilote calibré à la moyenne géométrique des vitesses, avec ou sans cette correction. La cinquième réestime le noyau sous la contrainte que la somme des variances instantanées lente et rapide de chaque séance reste celle du pilote. La correction commune donne 35 % au noyau et 65 % à la loi marginale auxiliaire.
-3. Pour chaque contrat, les options de validation sont pondérées par proximité en logarithme de maturité (largeur d’un doublement) et en log-moneyness standardisée par 0,35 fois la racine de la maturité (largeur de 0,75 unité). Le noyau gaussien reçoit 90 % du poids et la pondération initiale par échéance 10 %. Une seule pondération des cinq bases s’applique aux deux hypothèses pour ce contrat. Les 1 001 combinaisons au pas de 0,1 sont énumérées. Le critère maximise la fréquence locale pondérée d’options de validation où un seul prix entre avec marge, quel que soit le sens. La marge visée est le minimum entre le dixième du spread entier et le quart du pas de cotation applicable au milieu.
-4. Pour chaque vitesse, l’écart absolu au milieu et la distance au carnet, rapportés à l’échelle de chaque contrat, sont moyennés sur la validation entière et sur le voisinage. Chaque plafond vaut 105 % de la perte correspondante de la référence profilée. À fréquence égale, la somme des pertes locales départage les candidats. Un programme linéaire conserve autant que possible les poids locaux en les rapprochant individuellement de la référence pour satisfaire les bornes de prix, les spreads verticaux et la convexité par échéance sur tous les strikes cotés des deux surfaces. La portée du contrôle est cette grille finie.
-5. Après le gel des prévisions, des programmes linéaires calculent les prix extrêmes sur tout le simplexe continu sous les mêmes plafonds. Pour la préférence uniforme, ils calculent aussi les extrêmes de la différence des prix et du milieu des deux prévisions sous une pondération commune aux deux vitesses. La relaxation autorise les pondérations contrat par contrat et omet le raccord, ce qui rend le test de robustesse conservateur. L’omission d’un pli à la fois refait la sélection des poids et le raccord avec les bases finales maintenues.
+1. The historical split holds out strikes by series, jointly for calls, puts and both the regular and overnight sessions. Parity forwards, the core and the adjustments are estimated on eligible training strikes. The November 24 final training set contained 140 regular-session options and 79 options from the preceding overnight session. The three inner folds produced 133 out-of-fold regular-session predictions. Before predictions are frozen, target contracts enter through their eligibility under the original rule and through their strike and maturity.
+2. Each speed has five base fits. The first two use a core whose nuisance parameters are re-estimated at that speed, with and without the common adjustment. The next two use the parameters of the pilot fitted at the geometric mean of the speeds, with and without the adjustment. The fifth refits the core while holding the sum of the slow and fast instantaneous variances in each session at the pilot’s value. The common adjustment assigns 35% to the core and 65% to the auxiliary marginal distribution.
+3. For each contract, validation options receive weights based on proximity in log maturity (bandwidth of one doubling) and log-moneyness standardized by 0.35 times the square root of time to expiry (bandwidth of 0.75 standardized units). The Gaussian kernel receives 90% of the weight and the original expiry weighting receives 10%. The same five mixture weights apply to both speed hypotheses for that contract. The procedure enumerates all 1,001 combinations on a grid with step 0.1. It maximizes the local weighted frequency of validation options for which exactly one price lies inside by the required margin, whichever speed that favors. The target margin is the smaller of one tenth of the full spread and one quarter of the tick applicable at the midpoint.
+4. For each speed, the absolute midpoint error and the distance to the spread, each divided by the contract’s price scale, are averaged over both the full validation set and the local neighborhood. Each cap is 105% of the corresponding profiled reference loss. Ties in frequency are broken using the sum of local losses. A linear program retains as much of each contract’s local weighting as possible, moving its weights toward the reference as needed to respect price bounds, vertical spreads and expiry-level convexity at all quoted strikes on both surfaces. The checks cover this finite grid.
+5. Once predictions have been frozen, linear programs find the extreme prices over the full continuous weight simplex subject to the same caps. To test uniform preference, they also find extrema of the price difference and the midpoint of the predictions under weights shared by both speeds. The relaxation allows weights to vary by contract and omits the cross-strike consistency constraint, giving a conservative robustness test. Leaving out one validation fold at a time repeats weight selection and the cross-strike adjustment with the final base fits held fixed.
 
-L’objectif de la procédure est la persistance. Sur le premier tenor où le skew des strikes réservés peut être estimé, l’erreur absolue passe de 0,4261 à 0,4482 pour A et de 0,4272 à 0,4262 pour B face à la référence profilée. La commande `limites` reproduit l’étude spécifique du skew à maturité tendant vers zéro.
+The procedure targets persistence. At the first maturity where a held-out slope could be estimated, absolute skew error moved from 0.4261 to 0.4482 for A and from 0.4272 to 0.4262 for B relative to the profiled reference. The `limites` command reproduces the separate study of skew as maturity tends to zero.
 
-## Exécution sous Windows
+## Run on Windows
 
-Extraire le ZIP et ouvrir PowerShell dans le dossier de `Lancer.py`. Le lanceur utilise Python 3.12 x64 et des wheels pip. CUDA utilise le moteur CuPy. La livraison a été recalculée avec NumPy sur CPU. Chaque recalibrage demande un dossier de sortie neuf.
+Extract the ZIP and open PowerShell in the directory containing `Lancer.py`. The launcher uses 64-bit Python 3.12 and pip wheels. CUDA mode uses the CuPy engine. The distributed results were recalculated with NumPy on CPU. Choose a new output directory for each recalibration.
 
 ```powershell
 py -3.12 .\Lancer.py par-contrat --backend cuda --arch 86 --snapshot .\data\20261124.csv.gz --out .\runs\contrats_20261124
 py -3.12 .\Verifier_contrats.py .\runs\contrats_20261124
 ```
 
-Pour le mode CPU, remplacer `--backend cuda --arch 86` par `--backend cpu`. Pour la seconde séance, remplacer `20261124` par `20241115` dans le nom de la capture et celui de la sortie. L’option `--vitesses 104.8 120` permet de spécifier la paire. La première colonne de prix correspond à la plus petite vitesse.
+For CPU mode, replace `--backend cuda --arch 86` with `--backend cpu`. For the other session, replace `20261124` with `20241115` in the snapshot and output names. Use `--vitesses 104.8 120` to specify the pair. The first price column corresponds to the lower speed.
 
-Le vérificateur ci-dessous utilise la bibliothèque standard pour relire les fichiers TAIFEX, les strikes, les prévisions gelées et les certificats rationnels. L’option `--recalculer` revalorise aussi les bases, refait la sélection et résout à nouveau les programmes linéaires. Pour cette option, utiliser le Python dont le lanceur affiche le chemin.
+The verifier below uses the standard library to read the TAIFEX files and check the strikes, frozen predictions and rational certificates. The `--recalculer` option also reprices the base fits, repeats the selection and solves the linear programs again. For that option, use the Python interpreter printed by the launcher.
 
 ```powershell
 py -3.12 .\Verifier_contrats.py .\reference_contrats\20261124
@@ -68,12 +68,11 @@ py -3.12 .\Verifier_contrats.py .\reference_contrats\20261124
 py -3.12 .\Generer_archive.py --out ..\HestonImproveSmileVolatility-source.zip
 ```
 
+## Output files
 
-## Fichiers du résultat
+- `Contrats_TXO.csv` gives both predictions, bid, ask, outcomes and intervals for each option. It uses UTF-8 with a byte order mark, semicolon delimiters and decimal commas.
+- `calibrage.json` contains the parameters of the base fits, convergence diagnostics and out-of-fold predictions.
+- `previsions_gelees.json` records prices and weights before evaluation. `bilan.json` contains hashes, aggregate statistics and skew measures.
+- `contrats.json` gives numerical bounds, leave-one-fold-out results and the other archived pairs available. `certificats_prix.json` supports verification of contract-level market price bounds in rational arithmetic.
 
-- `Contrats_TXO.csv` fournit les deux cours, le bid, l’ask, les verdicts et les intervalles de chaque option. Encodage UTF-8 avec BOM, séparateur point-virgule, décimales françaises.
-- `calibrage.json` contient les paramètres des bases, les diagnostics de convergence et les prévisions hors pli.
-- `previsions_gelees.json` enregistre les prix et les pondérations avant l’évaluation. `bilan.json` contient les empreintes, les agrégats et les mesures de skew.
-- `contrats.json` donne les bornes numériques, les omissions de plis et les autres paires archivées disponibles. `certificats_prix.json` permet de vérifier les bornes par contrat sur le prix de marché en arithmétique rationnelle.
-
-Données quotidiennes de la Taiwan Futures Exchange, Securities and Futures Bureau, Financial Supervisory Commission. Les captures, leur licence et leurs empreintes sont fournies. [Cotations officielles](https://data.gov.tw/en/datasets/11320) · [Attribution et provenance](../data/ATTRIBUTION.md)
+Daily market data from the Taiwan Futures Exchange, Securities and Futures Bureau, Financial Supervisory Commission. The snapshots, license and hashes are included. [Official quotes](https://data.gov.tw/en/datasets/11320) · [Attribution and provenance](../data/ATTRIBUTION.md)

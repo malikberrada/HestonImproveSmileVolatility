@@ -1,4 +1,4 @@
-"""Vérifier un recalibrage à partir de ses prix par contrat (Python standard)."""
+"""Verify a recalibration from its contract-level prices using the Python standard library."""
 
 import argparse
 import csv
@@ -105,7 +105,7 @@ def check(run, date, evidence, expected):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("run", type=Path, help="dossier contenant results.json")
+    parser.add_argument("run", type=Path, help="directory containing results.json")
     args = parser.parse_args()
     evidence = load(args.run / "results.json")
     cases = load(ROOT / "Temoins_optimisation.json")

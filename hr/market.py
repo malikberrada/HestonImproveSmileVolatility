@@ -274,7 +274,7 @@ def make_panel(
             continue
         count[session + "_txo"] += 1
         key = r[SERIES].strip()
-        groups[key]  # garder aussi les séries illiquides dans l'audit
+        groups[key]  # Keep illiquid series in the audit as well.
         b, a = num(r[BID]), num(r[ASK])
         if not book(b, a):
             count["invalid_book"] += 1

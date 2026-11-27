@@ -1,4 +1,4 @@
-"""Prix européens de Heston-régime par inversion de Fourier en FP64."""
+"""Price European options under Heston-regime dynamics using double-precision Fourier inversion."""
 
 import math
 from threading import Lock

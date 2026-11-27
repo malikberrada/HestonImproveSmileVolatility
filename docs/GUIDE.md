@@ -1,54 +1,54 @@
-# HestonRegime — options TXO avec CuPy et NumPy
+# HestonRegime — TXO options with CuPy and NumPy
 
-La commande `par-contrat` recalibre les demi-vies près de chaque strike, puis vérifie les prix contre les fourchettes TXO et chiffre leur sensibilité au choix du calibrage. [Résultats des 42 contrats et commandes PowerShell](PAR_CONTRAT.md)
+The `par-contrat` command recalibrates each half-life using observations near the target strike, checks the resulting prices against the TXO bid–ask spreads and measures their sensitivity to the calibration choice. [Results for the 42 contracts and PowerShell commands](PAR_CONTRAT.md)
 
-La commande `discriminer` compare deux vitesses rapides sur les mêmes options réservées. Elle publie les prix contrat par contrat et deux certificats vérifiables sur les fourchettes TAIFEX. [Résultats, hypothèses et commandes Windows](DISCRIMINATION.md)
+The `discriminer` command compares two fast mean-reversion speeds on the same held-out options. It reports contract-level prices and two verifiable certificates based on TAIFEX spreads. [Results, assumptions and Windows commands](DISCRIMINATION.md)
 
-La commande `limites` prolonge le skew jusqu’à maturité nulle et compare les vitesses rapides sur les mêmes cotations. `LIMITES.md` contient la preuve, les résultats TXO, la procédure d’identification par quatre fourchettes de variance et les commandes Windows. [Lancer et vérifier la nouvelle optimisation](LIMITES.md)
+The `limites` command extends the skew analysis to zero maturity and compares the fast speeds on the same quotes. The guide includes the proof, TXO results, an identification procedure using four variance intervals and Windows commands. [Run and verify the optimization](LIMITES.md)
 
-La commande `optimise` réestime le noyau réduit et ajuste le skew à très court terme. Les instructions PowerShell, les mesures sur les strikes réservés et les diagnostics des paramètres figurent dans [OPTIMISATION.md](OPTIMISATION.md).
+The `optimise` command re-estimates the reduced pricing model and adjusts the very short-dated skew. [PowerShell instructions, held-out strike results and parameter diagnostics](OPTIMISATION.md)
 
-Ce paquet valorise et calibre des vanilles européennes. Le modèle complet combine deux facteurs de variance, des sauts baissiers de deux types et un calendrier d’annonces. `EtenduReg` ajuste la même dynamique et choisit les poids de régularisation sur trois plis internes. Le programme compare chaque variante à Heston et au modèle à deux facteurs seul.
+This package prices and calibrates European vanilla options. The full model combines two variance factors, two types of downward jumps and a calendar of announcements. `EtenduReg` fits the same dynamics and selects regularization weights on three inner folds. The program compares each variant with Heston and with the two-factor diffusion on its own.
 
-**Sur les quatre échéances de test du 24 novembre 2026, `EtenduEcheances` devance Heston.** La RMSE globale sur les 42 cotations TXO est de 78,51 points pour `EtenduEcheances`, de 79,12 pour la version entièrement affine `EtenduHorloges` et de 114,29 pour Heston. Le modèle précédent `EtenduReg` reste accessible avec sa RMSE de 81,48. La conception de cette révision a utilisé le diagnostic d’un premier essai sur cette même séance. [Résultats, ablations et contrôle nocturne](RESULTATS.md) · [Modèle, calcul numérique et sélection](MODELE.md)
+**On November 24, 2026, `EtenduEcheances` achieved lower RMSE than Heston at all four test expiries.** Overall RMSE on the 42 held-out TXO quotes was 78.51 points for `EtenduEcheances`, 79.12 for the fully affine `EtenduHorloges` and 114.29 for Heston. The earlier `EtenduReg` model remains available and had an RMSE of 81.48. The design of this revision drew on the diagnostics of an initial experiment on the same session. [Results, ablation studies and overnight check](RESULTATS.md) · [Model, numerical methods and selection](MODELE.md)
 
-## Exécution sur Windows et RTX 3090
+## Run on Windows with an RTX 3090
 
-Extraire entièrement le ZIP. Ouvrir PowerShell dans le dossier contenant `Lancer.py`. Il faut Python 3.12 x64, pip et un pilote NVIDIA compatible CUDA 13.0. Le lanceur affiche le chemin et la version du Python qui exécutera pip et le calcul. Il réutilise `.venv` si son interpréteur est CPython 3.12 64 bits avec pip. Sinon, il crée ou réutilise `.venv-heston-py312` dans le dossier du projet. Si ce nom est déjà occupé par un environnement incompatible, il choisit un suffixe numérique. On peut conserver la session PowerShell active. Le lanceur installe la wheel locale du moteur et les dépendances binaires de CuPy 14.2 pour CUDA 13.0.2. Au premier lancement, NVRTC prépare les deux noyaux FP64 pour le GPU détecté. CuPy met ensuite les noyaux en cache. La valeur 86 de l’option `--arch` demande au moins la capacité de calcul 8.6. Le premier lancement utilise Internet pour les dépendances. Les cotations sont fournies. [Installation de CuPy](https://docs.cupy.dev/en/stable/install.html)
+Extract the entire ZIP and open PowerShell in the directory containing `Lancer.py`. You need 64-bit Python 3.12, pip and an NVIDIA driver compatible with CUDA 13.0. The launcher displays the path and version of the Python interpreter that will run pip and the calculation. It reuses `.venv` if that environment contains 64-bit CPython 3.12 and pip. Otherwise it creates or reuses `.venv-heston-py312` in the project directory. If an incompatible environment already has that name, the launcher chooses a numeric suffix. You can keep your current PowerShell session open. The launcher installs the local engine wheel and the CuPy 14.2 binary dependencies for CUDA 13.0.2. On first use, NVRTC prepares the two FP64 kernels for the detected GPU. CuPy then caches them. Passing `--arch 86` requires compute capability 8.6 or higher. The first run needs internet access for the dependencies. The quotes are included. [CuPy installation](https://docs.cupy.dev/en/stable/install.html)
 
 ```powershell
 py -3.12 .\Lancer.py run --backend cuda --arch 86 --objective market --snapshot .\data\20261124.csv.gz --out .\runs\rtx3090
 ```
 
-Chaque dossier de résultats est nouveau. Sans `--out`, le programme crée automatiquement un dossier horodaté. La commande ci-dessus calibre le panel du 24 novembre 2026. Le résultat `EtenduEcheances` est affiché avec chaque date d’échéance, son effectif, les deux RMSE et le nombre de victoires. Retirer `--snapshot` pour reproduire les deux séances et le transfert de 2024 à 2026. Le critère `market` équilibre les échéances et ajuste les écarts rapportés aux spreads. Pour le modèle complet régularisé, la validation interne choisit les poids des pénalités par la RMSE globale en points. `--objective market --market-regularization legacy` reproduit la version précédente. `--objective points` calibre directement sur les écarts quadratiques en points.
+Each run uses a new output directory. If you omit `--out`, the program creates a timestamped directory. The command above calibrates the November 24, 2026 panel. For `EtenduEcheances`, the report displays each expiry, its contract count, both RMSEs and the number of expiries won. Omit `--snapshot` to reproduce both sessions and the transfer from 2024 to 2026. The `market` objective balances the expiries and scales errors by the spreads. For the regularized full model, inner validation selects the penalty weights by overall RMSE in points. Use `--objective market --market-regularization legacy` to reproduce the earlier method. Use `--objective points` to fit squared price errors in points directly.
 
-Pour un affichage indépendant, ouvrir un deuxième PowerShell dans le même dossier. La commande `status` utilise uniquement la bibliothèque standard Python et peut attendre la création du premier fichier de suivi.
+To monitor progress separately, open a second PowerShell window in the same directory. The `status` command needs only the Python standard library and can wait for the first progress file to appear.
 
 ```powershell
 py -3.12 .\run.py status --out .\runs\rtx3090 --follow
 ```
 
-La barre suit aussi les deux familles de calibrage, les plis internes, les pénalités et les règlements.
+The progress display covers both calibration families, the inner folds, penalties and settlement prices.
 
-Le terminal affiche le total des étapes achevées, la date, le modèle, le départ, le pli interne, le couple de poids des pénalités et la coordonnée profilée selon l’étape en cours. Chaque barre indique le compteur courant, son unité et le temps écoulé. L’ETA est estimée à partir du débit. Pour le solveur, elle vise le plafond d’appels à la fonction objectif. Chaque Jacobienne groupe plusieurs jeux de paramètres supplémentaires. Un arrêt anticipé affiche son motif et le décompte réel. Un signal d’activité est émis toutes les trois secondes pendant les calculs, l’initialisation CUDA ou les attentes réseau.
+Depending on the current step, the terminal shows the number of completed stages, date, model, starting point, inner fold, pair of penalty weights and parameter being profiled. Each bar shows the current count, unit and elapsed time. The remaining-time estimate uses observed throughput. For the solver, it estimates the time to the maximum number of objective evaluations. Each Jacobian evaluation batches several additional parameter vectors. If the solver stops early, it reports the reason and the actual count. The program emits a progress update every three seconds during calculations, CUDA initialization and network waits.
 
-Le choix `--skip-expiry` reproduit la procédure de la version précédente. Le mode `--objective points` continue de produire les quatre estimations antérieures. Le contrôle nocturne fourni utilise un panel distinct de la même date.
+Pass `--skip-expiry` to reproduce the previous procedure. The `--objective points` mode still produces the four earlier estimates. The supplied overnight check uses a separate panel from the same date.
 
 ```powershell
 py -3.12 .\Lancer.py run --backend cuda --arch 86 --objective market --session night --snapshot .\data\20261124.csv.gz --out .\runs\nuit
 ```
 
-## Reproduire les chiffres du 24 novembre 2026
+## Reproduce the November 24, 2026 results
 
-La commande suivante reconstruit le panel depuis la capture et les futures, puis valorise les 176 contrats avec les paramètres et les courbes archivés de chacun des huit modèles directs. Le rapport vérifie chaque prix et chaque borne d’enveloppe à 0,0000001 point et recalcule les RMSE à partir des cotations appariées. Le tableau publié porte sur les 42 options réservées.
+The following command rebuilds the panel from the snapshot and futures data, then prices all 176 contracts with the archived parameters and curves for each of the eight directly calibrated models. It checks every price and envelope bound to within 0.0000001 index point and recalculates RMSEs from the matched quotes. The published table covers the 42 held-out options.
 
 ```powershell
 py -3.12 .\Lancer.py replay --backend cuda --arch 86
 ```
 
-Pour réestimer les paramètres depuis les données, ajouter `--compare-reference table` à la commande `run` de la séance régulière. Le programme compare les sorties après l’optimisation. `table` demande les mêmes RMSE au centième, les baisses publiées et les quatre victoires. `prices` contrôle aussi les huit modèles contrat par contrat et leurs enveloppes. `bytes` exige en plus les mêmes octets pour les huit tables de prix et les mêmes paramètres et courbes. Le choix du niveau et tous les écarts figurent dans `comparaison_reference.json`.
+To re-estimate the parameters from the data, add `--compare-reference table` to the regular-session `run` command. The program compares the outputs after optimization. The `table` level requires matching RMSEs to two decimal places, the published reductions and wins at all four expiries. The `prices` level also checks all eight models and their envelopes contract by contract. The `bytes` level additionally requires identical bytes for all eight price tables and identical parameters and curves. `comparaison_reference.json` records the comparison level and all discrepancies.
 
-## Contrôles et performance
+## Checks and performance
 
 ```powershell
 py -3.12 .\Lancer.py doctor --backend cuda --arch 86
@@ -57,46 +57,46 @@ py -3.12 .\Lancer.py verify
 py -3.12 .\Lancer.py bench --backend cuda --arch 86 --threads 8 --repeat 30
 ```
 
-La commande `verify` recalcule les RMSE à partir des carnets appariés, vérifie les paramètres du calibrage de référence sur données masquées et vérifie 40 prix par une inversion de Fourier indépendante et une reconstruction des lois discrètes. Le test CUDA compare les deux moteurs sur les mêmes contrats et paramètres. Le benchmark mesure le rapport des temps CPU/GPU sur la machine utilisée. Le moteur NumPy est accessible avec `--backend cpu`. Sous Linux, employer `python3.12 Lancer.py` avec les mêmes arguments.
+The `verify` command recalculates RMSEs from the matched bid–ask quotes, checks the reference calibration parameters after masking held-out data, and verifies 40 prices using independent Fourier inversion and reconstruction of the discrete distributions. The CUDA test compares both engines on identical contracts and parameters. The benchmark measures the CPU/GPU timing ratio on the machine running it. Select the NumPy engine with `--backend cpu`. On Linux, use `python3.12 Lancer.py` with the same arguments.
 
-Les résultats de référence fournis proviennent de la version C++ sous Linux. Le relevé de compilation CUDA joint décrit cette version historique. Avec le moteur CuPy, `doctor` charge les noyaux et `test` les exécute sur des prix comparés à NumPy et à l’inversion indépendante. [Détails des vérifications](../reference/validation_environnement.json)
+The original pricing reference results came from the C++ version on Linux. The included CUDA compilation record describes that historical version. With the CuPy engine, `doctor` loads the kernels and `test` runs them, comparing prices against NumPy and the independent inversion. [Verification details](../reference/validation_environnement.json)
 
-## Valoriser ses contrats
+## Price your own contracts
 
-Le modèle par défaut pour les nouveaux fits est `EtenduEcheances`. `--model EtenduHorloges` sélectionne la dynamique affine à deux horloges. Le fit inclus permet de valoriser deux contrats d’exemple sans refaire le calibrage.
+The default model for new fits is `EtenduEcheances`. Select the affine two-clock dynamics with `--model EtenduHorloges`. The supplied fit can price the two example contracts without recalibration.
 
 ```powershell
 py -3.12 .\Lancer.py price --backend cuda --arch 86 --fit .\reference\market\results.json --fit-date 2026-11-24 --model EtenduEcheances --contracts .\examples\contrats.csv
 ```
 
-Le fichier d’entrée contient `asof,expiry,forward,strike,side` et, en option, `discount,id`. Les horodatages ISO doivent inclure leur décalage UTC. La date de valorisation à Taipei correspond aux états initiaux calibrés. Le fichier `valuation.csv` donne le prix en points, la volatilité implicite et l’exposition événementielle. `--events` permet de tester explicitement un autre calendrier.
+The input CSV requires `asof,expiry,forward,strike,side` and accepts the optional fields `discount,id`. ISO timestamps must include their UTC offsets. The valuation date in Taipei must match the date of the calibrated initial states. The output file `valuation.csv` reports the price in index points, implied volatility and event exposure. Use `--events` to test an alternative calendar explicitly.
 
-## Ajouter une nouvelle séance
+## Add a trading session
 
 ```powershell
 py -3.12 .\Lancer.py collect --dir .\captures
 ```
 
-La collecte affiche les octets reçus, vérifie le schéma, conserve la date fournie par TAIFEX et les empreintes SHA-256. Les fichiers corrigés par le fournisseur sont conservés sous un nom distinct. Remplacer la date dans l’exemple suivant par celle affichée. Répéter `--snapshot` pour inclure plusieurs séances. Le moteur trie les dates et teste le transfert depuis la séance précédente de la série fournie.
+The download reports the bytes received, checks the schema and retains the TAIFEX trading date and SHA-256 hashes. If TAIFEX revises a file, the program stores it under a distinct name. Replace the date in the following example with the date printed by the downloader. Repeat `--snapshot` to include multiple sessions. The engine sorts the dates and tests transfer from the preceding session in the supplied series.
 
 ```powershell
 py -3.12 .\Lancer.py run --backend cuda --objective market --snapshot .\captures\20261124.csv.gz
 ```
 
-Le fichier futures `AAAAMMJJ_futures.csv.gz` de même date est reconnu automatiquement. `--futures` accepte un chemin explicite par snapshot. Vérifier les échéances et annonces des nouvelles dates, puis fournir si nécessaire `--calendar expiries.csv --events events.csv`. Les nouveaux modèles utilisent les règlements optionnels des seuls strikes d’apprentissage couverts. Une série dont le calendrier est absent est signalée dans `data_audit.json`. Les ressources sources sont quotidiennes et leur licence autorise la redistribution avec attribution. [Sources, droits et conventions](../data/ATTRIBUTION.md)
+The engine automatically detects a futures file named `YYYYMMDD_futures.csv.gz` for the same date. Use one explicit `--futures` path per snapshot if needed. Check the expiries and announcements for any new dates, then supply `--calendar expiries.csv --events events.csv` if necessary. The new models use option settlement prices only within the covered training-strike range. Series missing from the calendar appear in `data_audit.json`. The sources update daily and their license permits redistribution with attribution. [Sources, rights and conventions](../data/ATTRIBUTION.md)
 
-## Fichiers de résultats
+## Output files
 
-| Fichier | Contenu |
+| File | Contents |
 |---|---|
-| `progress.json` et `progress.log` | État courant atomique et journal horodaté du run |
-| `results.json` et `metrics.csv` | Paramètres, métriques train/test, critères, contrôles numériques et poids de régularisation |
-| `DATE/data_audit.json` et `DATE/contracts.csv` | Empreintes, exclusions, nombre de paires, forward et partition par contrat |
-| `DATE/*_prices.csv` | Prix observés et théoriques, spread, IV, résidus et témoins de sensibilité |
-| `DATE/*_identification.json` | Valeurs singulières, bornes atteintes et profils avec réoptimisation |
-| `DATE/calibrage_echeances.json` | Paires retenues pour les forwards, erreurs des plis, règlements, surfaces et paramètres des variantes |
-| `tests.json` | Tests analytiques, intégration indépendante et cas structurels |
+| `progress.json` and `progress.log` | Atomically updated current status and timestamped run log |
+| `results.json` and `metrics.csv` | Parameters, training and test metrics, objectives, numerical checks and regularization weights |
+| `DATE/data_audit.json` and `DATE/contracts.csv` | Hashes, exclusions, pair counts, forwards and training/test assignment for each contract |
+| `DATE/*_prices.csv` | Market and model prices, spreads, implied volatilities, residuals and sensitivity scenarios |
+| `DATE/*_identification.json` | Singular values, parameter bounds reached and profiles with re-optimization |
+| `DATE/calibrage_echeances.json` | Pairs used for forwards, fold errors, settlements, surfaces and parameters for each variant |
+| `tests.json` | Analytical tests, independent integration and structural test cases |
 
-`reference/comparaison_rmse.json` donne la RMSE globale, par échéance et après retrait successif de chaque échéance. `reference/market/selection_figee.json` contient la calibration réalisée après masquage des carnets externes. Les fichiers `reference/market_legacy` conservent les prix de test antérieurs pour le calcul apparié.
+`reference/comparaison_rmse.json` reports RMSE overall, by expiry and after omitting each expiry in turn. `reference/market/selection_figee.json` contains the calibration obtained after masking the outer test quotes. The files in `reference/market_legacy` retain earlier test prices for paired comparisons.
 
-Les dossiers `reference/points`, `reference/market` et `reference/night` contiennent le calibrage direct en points, la séance régulière par spreads et le contrôle nocturne. Les valorisations affines utilisent CuPy sur GPU ou NumPy sur CPU. La projection quadratique creuse et la sélection tournent sur CPU. Les paramètres contrôlables comprennent `--threads`, `--starts`, `--max-nfev`, `--order`, `--profile-grid`, `--profile-budget`, `--rate`, `--window-days` et `--jump-share`. La commande `python run.py run --help` décrit leurs valeurs. Pour exécuter les tests de données depuis un environnement installé, utiliser `python -m unittest discover -s tests -v`.
+The `reference/points`, `reference/market` and `reference/night` directories hold the direct fit in points, the regular-session spread-based fit and the overnight check. Affine pricing uses CuPy on GPU or NumPy on CPU. Sparse quadratic projection and model selection run on CPU. Adjustable parameters include `--threads`, `--starts`, `--max-nfev`, `--order`, `--profile-grid`, `--profile-budget`, `--rate`, `--window-days` and `--jump-share`. Run `python run.py run --help` for their settings. From an environment with the dependencies installed, run the data tests with `python -m unittest discover -s tests -v`.

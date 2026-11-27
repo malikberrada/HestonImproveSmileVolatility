@@ -1,85 +1,84 @@
-# Ce que les vanilles TXO disent des deux demi-vies
+# What TXO vanillas reveal about the two half-lives
 
-La séance du 24 novembre 2026 fournit 42 options réservées. Les prix bid et ask et les clés de réservation sont ceux de la distribution précédente. Les vitesses rapides comparées sont 104,8 et 120 par an, soit des demi-vies de 2,414 et 2,108 jours. Une option discrimine individuellement dans ce rapport si une seule des deux prévisions tombe entre son bid et son ask, bornes comprises.
+The November 24, 2026 session provides 42 held-out options. The bid and ask prices and the keys used to hold out strikes are those of the previous distribution. The two fast mean-reversion speeds are 104.8 and 120 per year, corresponding to half-lives of 2.414 and 2.108 days. In this report an individual option distinguishes the two predictions if exactly one price lies between its bid and ask, endpoints included.
 
-## Résultat sur les 42 options
+## Results for the 42 options
 
-| Comparaison | Les deux dedans | 104,8 seul | 120 seul | Les deux dehors | RMSE 104,8 et 120, en points |
+| Comparison | Both inside | Only 104.8 inside | Only 120 inside | Both outside | RMSE for 104.8 and 120, in points |
 |---|---:|---:|---:|---:|---:|
-| Témoins distribués précédemment | 25 | 0 | 0 | 17 | 77,57 et 78,66 |
-| Profils réestimés, correction de surface commune | 34 | 0 | 0 | 8 | 78,55 et 79,55 |
-| Profils réestimés, prix de quatre paniers préservés | 30 | 0 | 0 | 12 | 82,14 et 82,68 |
-| Autres paramètres figés au même niveau pour les deux vitesses | 33 | 0 | 3 | 6 | 81,20 et 77,16 |
+| Previously distributed example fits | 25 | 0 | 0 | 17 | 77.57 and 78.66 |
+| Refitted profiles, common surface adjustment | 34 | 0 | 0 | 8 | 78.55 and 79.55 |
+| Refitted profiles, prices of four baskets preserved | 30 | 0 | 0 | 12 | 82.14 and 82.68 |
+| Remaining parameters fixed at the same levels for both speeds | 33 | 0 | 3 | 6 | 81.20 and 77.16 |
 
-Sur les 25 contrats initialement dans les deux carnets, 24 y restent avec la correction commune et un passe dans la catégorie « les deux dehors ». Dix des 17 contrats initialement manqués sont désormais dans le carnet pour les deux prix. Avec la contrainte de paniers, 22 des 25 y restent et trois sortent pour les deux vitesses. Les trois classements exclusifs qui apparaissent dans la dernière ligne dépendent de l’hypothèse que les autres paramètres sont figés.
+Of the 25 contracts that originally had both predictions inside their spread, 24 still did after the common adjustment. The remaining contract had both outside. Ten of the 17 contracts that both models originally missed then had both prices inside. With the basket constraint, 22 of the original 25 retained both prices inside and three had both outside. The three exclusive outcomes in the last row depend on fixing the other parameters.
 
-Un classement collectif devient possible avec la contrainte de paniers. L’écart de score quadratique pondéré, calculé comme la perte à 104,8 moins la perte à 120, appartient à **[0,008046801 ; 0,152412751]** pour tout vecteur de prix respectant les fourchettes et la forme des calls à chaque échéance. Les 42 observations interviennent dans le score. Le score donne plus d’importance aux erreurs grandes par rapport à la fourchette. La RMSE en points et ce score posent donc des questions différentes. Avec une correction commune sans contrainte de paniers, les bornes deviennent **[−0,029926454 ; 0,106248242]**, et les certificats donnent deux vecteurs de prix admissibles qui inversent effectivement le classement.
+The basket constraint allows a ranking over the full panel. The difference in weighted squared loss, computed as loss at 104.8 minus loss at 120, lies in **[0.008046801, 0.152412751]** for every price vector that respects the bid–ask spreads and call-price shape constraints at each expiry. All 42 observations enter the score. It gives greater weight to errors that are large relative to the spread. RMSE in index points and the weighted score therefore answer different questions. With a common adjustment and no basket constraint, the bounds become **[−0.029926454, 0.106248242]**. The certificates provide two admissible price vectors that give opposite rankings.
 
-Cette préférence est conditionnelle aux deux calibrages et aux portefeuilles de vanilles que la correction préserve. Le 15 novembre 2024, avec 40 autres options réservées et un nouveau calibrage, l’intervalle de la variante à paniers contient zéro. Les deux sens de classement y sont possibles. Les deux panels historiques ont déjà servi à des études antérieures de ce projet. La variante à paniers constitue une vérification exploratoire ajoutée après examen de la comparaison principale.
+This preference is conditional on the two calibrations and the vanilla portfolios whose prices the adjustment preserves. On November 15, 2024, with 40 different held-out options and a new calibration, the basket variant’s interval contained zero. Both rankings were possible. Earlier project studies used both historical panels. The basket variant was an exploratory check added after examining the primary comparison.
 
-## Exécution et vérification
+## Run and verify
 
-Le ZIP contient le projet complet, le patch depuis `Heston_Limites_Persistance.zip`, les deux captures brutes, les résultats prêts à vérifier et le tableau des 42 options du 24 novembre. Depuis le dossier extrait, le premier contrôle utilise uniquement la bibliothèque standard de Python.
+The project includes the two raw snapshots, results ready for verification and the table of 42 options from November 24. The original distribution also included an upgrade patch for `Heston_Limites_Persistance.zip`. From the extracted project directory, the first checks use only the Python standard library.
 
 ```powershell
 py -3.12 .\Verifier_vanilles.py .\reference_vanilles\20261124
 py -3.12 .\Verifier_vanilles.py .\reference_vanilles\20241115
 ```
 
-Pour recalibrer avec CuPy et le backend CUDA, choisir un répertoire de sortie neuf. Le lanceur utilise pip et Python 3.12 x64. Le mode CPU utilise les mêmes équations avec NumPy.
+To recalibrate with CuPy on CUDA, choose a new output directory. The launcher uses pip and 64-bit Python 3.12. CPU mode evaluates the same equations with NumPy.
 
 ```powershell
 py -3.12 .\Lancer.py discriminer --backend cuda --arch 86 --snapshot .\data\20261124.csv.gz --out .\runs\demi_vies
 py -3.12 .\Verifier_vanilles.py .\runs\demi_vies
 ```
 
-L’option `--repricer` du vérificateur recalcule les quatre modèles et les deux témoins de proximité avec NumPy. Elle s’exécute avec le Python dont le lanceur affiche le chemin. Dans un environnement virtuel dédié nommé `.venv-heston-py312`, la commande est
+The verifier’s `--repricer` option recalculates all four models and the two example fits constructed to have close prices, using NumPy. Use the Python interpreter path printed by the launcher. For a dedicated environment named `.venv-heston-py312`, run
 
 ```powershell
 .\.venv-heston-py312\Scripts\python.exe .\Verifier_vanilles.py .\runs\demi_vies --repricer
 ```
 
-Pour valoriser un fichier de contrats avec le calibrage conditionnel retenu à 120/an, utiliser le nom de modèle suivant. La commande `limites` de la version précédente reste disponible pour le calibrage consacré au skew.
+To price a file of contracts using the selected conditional fit at 120 per year, use the following model name. The earlier `limites` command remains available for the calibration focused on skew.
 
 ```powershell
 py -3.12 .\Lancer.py price --backend cuda --arch 86 --fit .\runs\demi_vies\results.json --model VanillesPaniers_120 --contracts .\examples\limite_courte.csv --out .\runs\prix_paniers
 py -3.12 .\Generer_archive.py --out ..\HestonImproveSmileVolatility-source.zip
 ```
 
+## Training and selection
 
-## Apprentissage et sélection
+1. The original hash holds out series–strike pairs before prices are used. The same split applies to calls and puts and to both trading sessions. The 42 test contracts are priced using their original forwards. The verifier checks their spreads in the raw CSV and confirms that the contracts match the previous distribution’s manifest.
+2. The model fits the 13:45 Taipei quotes and those of the preceding overnight session at 05:00. The current slow and fast variances are session-specific. The slow factor’s volatility of variance, its correlation and the jump intensity are shared. The slow speed is 1.4 per year. The reduced core switches off the small Lévy jumps. The long-run levels and other conventions are identical under both speed hypotheses.
+3. In the training set, in-the-money (ITM) quotes are converted by put–call parity when at least three pairs support the forward. An allowance based on the dispersion of training parity forwards accounts for forward uncertainty. Overlapping intervals are intersected. If intervals conflict, the program retains the direct OTM quote and counts the conflict. It keeps at most one observation per session, series and strike. November 24 provided 140 regular-session observations, including six additional strikes, and 79 overnight observations. TAIFEX publishes the best bid and ask for the session. The distributed data omit individual row timestamps. [Official data and attribution](../data/ATTRIBUTION.md)
+4. An initial optimization at the geometric mean of the two speeds gives price sensitivities to the speed and the nuisance parameters. Within each session and expiry, weights can range from half to twice their initial values, at fixed total weight. The procedure locally maximizes the information remaining after projecting out sensitivities to the other parameters. On the final training set the criterion rose from 0.02305 to 0.04265. This 85% increase measures local sensitivity of the core under the model assumptions. The table for the 42 contracts reports the discrimination achieved on observed quotes. [Atkinson and Fedorov on discrimination designs](https://doi.org/10.1093/biomet/62.1.57)
+5. Three inner folds re-estimate the forwards, both cores and their marginal adjustment with the same degrees of freedom and three starting points per speed. Two weighting schemes and three affine weights (0.35, 0.65 and 0.90) are compared. Among candidates within 5% of the lowest mean robust loss, selection maximizes the excess of exclusive outcomes favoring the speed selected in those folds. The choice can be reproduced from `validation_interne.csv`. The folds favored 120 per year, an affine weight of 0.35 and the optimized weighting scheme. Each primary prediction is saved before comparison with its held-out quote.
+6. The common adjustment is a mean-one discrete marginal distribution fitted subject to convexity and calendar ordering. It adjusts the two profiles symmetrically. A separate check allows each speed to use a different grid. The basket variant also requires the core and the hybrid surface to give the same prices for the portfolios listed in the report.
 
-1. Le hash historique réserve le couple série–strike avant d’utiliser les prix. Il s’applique aux deux côtés du marché et aux deux séances. Les 42 contrats du test restent valorisés avec leurs forwards d’origine. L’audit du vérificateur retrouve leurs fourchettes dans le CSV brut et les mêmes contrats dans le manifeste de la version précédente.
-2. Le modèle ajuste les carnets de 13 h 45 à Taipei et de la séance antérieure de 5 h. Les niveaux courants de variance lente et rapide sont propres à chaque séance. La volatilité de la variance lente, sa corrélation et l’intensité de saut sont communes. La vitesse lente vaut 1,4/an. Le noyau réduit éteint les petits sauts de Lévy. Les niveaux de long terme et les autres conventions sont les mêmes pour les deux hypothèses.
-3. Sur le train, les cotations ITM sont converties par parité quand le forward est documenté par au moins trois paires. Une marge fondée sur la dispersion des forwards de parité de l’apprentissage tient compte de leur imprécision. Les intervalles concordants sont intersectés. En cas de conflit, on garde la cotation OTM directe et on compte le conflit. On retient au plus une observation par séance, série et strike. Au total, le 24 novembre fournit 140 observations de jour, dont six strikes supplémentaires, et 79 de nuit. TAIFEX publie les meilleurs bid et ask de la séance. Les données distribuées ne donnent pas l’horodatage propre à chaque ligne. [Données officielles et attribution](../data/ATTRIBUTION.md)
-4. Une première optimisation à la moyenne géométrique des deux vitesses donne les sensibilités du prix à la vitesse et aux paramètres concurrents. Dans chaque séance et échéance, les poids peuvent varier de la moitié au double de leurs valeurs initiales, à masse totale constante. On maximise localement l’information restante après projection sur les sensibilités des autres paramètres. Sur le train final, le critère passe de 0,02305 à 0,04265. Ce gain de 85 % mesure la sensibilité locale du noyau sous les hypothèses du modèle. La discrimination obtenue sur les cotations se lit dans le tableau des 42 contrats. [Atkinson et Fedorov, plans de discrimination](https://doi.org/10.1093/biomet/62.1.57)
-5. Trois plis internes réestiment les forwards, les deux noyaux et leur correction marginale avec les mêmes degrés de liberté et trois initialisations par vitesse. On compare deux pondérations et trois parts du noyau affine, 0,35, 0,65 et 0,90. Après un filtre à 5 % de la meilleure perte robuste moyenne, on maximise l’excédent de classements exclusifs en faveur de la vitesse sélectionnée dans ces plis. Le fichier `validation_interne.csv` permet de refaire le choix. Les plis préfèrent 120/an, une part de 0,35 et la pondération optimisée. Chaque prévision principale est enregistrée avant la confrontation avec son carnet réservé.
-6. La correction commune est une loi marginale discrète de moyenne un, calibrée en conservant la convexité et l’ordre calendaire. Elle ajuste les deux profils de façon symétrique. Une vérification autorise une grille différente pour chaque vitesse. La variante à paniers impose en plus une égalité de prix entre le noyau et la surface hybride pour des portefeuilles précisément énumérés dans le rapport.
+The primary selection gave mean distances to the bid–ask interval of **3.10 and 2.73 points**, compared with **4.34 and 3.99 points** for the earlier example fits. The discrimination calibrations involve trade-offs. At one day, the absolute skew error of `VanillesPaniers_120` was **0.410**, compared with **0.141** for `EtenduLimite`. Below the first expiry, the discrimination models retain the asymptotic construction with exponent 0.25. Each model’s own training slope determines its amplitude.
 
-La sélection principale obtient une distance moyenne au carnet de **3,10 et 2,73 points**, contre **4,34 et 3,99 points** pour les témoins antérieurs. Les calibrages de discrimination ont des compromis propres. À un jour, l’erreur absolue de skew du modèle `VanillesPaniers_120` est de **0,410**, contre **0,141** pour `EtenduLimite`. Les modèles de discrimination conservent la construction asymptotique à exposant 0,25 sous la première échéance. L’amplitude s’appuie sur leur propre pente d’apprentissage.
+## Baskets and exact certificate
 
-## Paniers et certificat exact
+For each expiry with at least four training strikes spanning both sides of the forward, use the available OTM options in the band $|\log(K/F)|\leq0.10$. Positive weights are proportional to $\Delta K/K^2$, with trapezoidal quadrature at the boundaries, and normalized to sum to one. Weighted sums of bids and asks bound each finite portfolio of vanilla options. The four November baskets contain 84, 8, 5 and 17 strikes for the November 25, November 27, December 2 and December 16 expiries, respectively. The calculation uses vanilla prices alone and requires no variance swap quote. Both cores price all four training baskets within their bounds. The constraint specifies which basket prices the smile adjustment must preserve. [Strike weighting of premiums in the Cboe methodology](https://cdn.cboe.com/resources/vix/VIX_Methodology.pdf)
 
-Pour chaque échéance possédant au moins quatre strikes d’apprentissage des deux côtés du forward, on prend les options OTM disponibles dans la bande $|\log(K/F)|\leq0,10$. Les poids positifs sont proportionnels à $\Delta K/K^2$ avec quadrature trapézoïdale aux bornes et sont normalisés pour sommer à un. Ces portefeuilles finis de vanilles ont des bornes calculables par somme pondérée des bids et des asks. Les quatre paniers de novembre contiennent respectivement 84, 8, 5 et 17 strikes pour les échéances des 25 et 27 novembre et des 2 et 16 décembre. On n’introduit aucun prix de swap de variance. Les deux noyaux placent le prix de chacun des quatre paniers d’apprentissage à l’intérieur de ses bornes. La contrainte porte sur les prix préservés par l’ajustement des smiles. [Pondération des primes par strike dans la méthodologie de Cboe](https://cdn.cboe.com/resources/vix/VIX_Methodology.pdf)
-
-Pour les prévisions $P_{104,i}$ et $P_{120,i}$, un vecteur latent de prix $z$ reçoit le score différentiel
+For forecasts $P_{104,i}$ and $P_{120,i}$, the difference in scores for a latent price vector $z$ is
 
 $$D(z)=\sum_i w_i\frac{(P_{104,i}-z_i)^2-(P_{120,i}-z_i)^2}{s_i^2}.$$
 
-Le signe positif favorise 120/an. Le protocole utilise $s_i=\max((ask_i-bid_i)/2,\text{tick}_i,10^{-4}F_i)$. Pour $n_g$ contrats réservés à l’échéance $g$, chaque contrat a le poids $w_i=\min(8,n_g)/(n_g\sum_h\min(8,n_h))$. Sur une autre séance, l’export oriente la différence comme « rival moins vitesse retenue sur l’apprentissage ». $D$ est affine en $z$. Sur la seule boîte bid–ask, les extrêmes s’obtiennent aux sommets. Les quatre paniers donnent alors [−0,001202 ; 0,156025] sur le test. L’information de forme est déterminante pour conclure au signe positif du score sur le panel du 24 novembre.
+A positive value favors 120 per year. The protocol uses $s_i=\max((ask_i-bid_i)/2,\text{tick}_i,10^{-4}F_i)$. For $n_g$ held-out contracts at expiry $g$, each contract has weight $w_i=\min(8,n_g)/(n_g\sum_h\min(8,n_h))$. For another session, the export orients the difference as the rival’s loss minus the loss of the speed selected in training. $D$ is affine in $z$. On the bid–ask box alone, its extrema occur at vertices. With the four baskets, the resulting test interval is [−0.001202, 0.156025]. The shape constraints are essential to establish a positive score on the November 24 panel.
 
-Les prix des puts sont ramenés aux calls par parité aux forwards et facteurs d’actualisation du protocole. On impose les bornes de prix, la décroissance, les spreads verticaux admissibles et la convexité dans chaque échéance, en incluant le call de strike zéro. Ces contraintes valent sur la grille des strikes observés. Elles ne supposent ni synchronisation individuelle des cotations ni indépendance statistique des strikes. L’interprétation comme valeurs simultanées est conditionnelle à ces quotes de fin de séance et aux forwards utilisés.
+Put prices are converted to call prices by parity using the protocol’s forwards and discount factors. Each expiry imposes price bounds, decreasing calls, admissible vertical spreads and call convexity, including the zero-strike call. These constraints apply to the grid of observed strikes. They assume neither synchronized quote timestamps nor statistical independence between strikes. Interpreting the prices as simultaneous values is conditional on the end-of-session quotes and the forwards used.
 
-Pour certifier le calcul, soit $x$ le vecteur des calls normalisés, $l\leq x\leq u$ leurs bornes, $Ax\leq b$ la forme et $D(x)=c_0+c^\top x$. Pour tout multiplicateur $\lambda\geq0$, poser $r=c+A^\top\lambda$. Une borne inférieure est
+For the certificate, let $x$ be the normalized call-price vector, $l\leq x\leq u$ its bounds, $Ax\leq b$ the shape constraints and $D(x)=c_0+c^\top x$. For any multipliers $\lambda\geq0$, set $r=c+A^\top\lambda$. A lower bound is
 
 $$c_0-\lambda^\top b+\sum_i\min(r_i l_i,r_i u_i).$$
 
-La même formule appliquée à $-D$ borne le maximum. Le vérificateur utilise des fractions exactes pour les décimaux des prix et paramètres enregistrés, les multiplicateurs rationnels et les contraintes. Il contrôle deux vecteurs rationnels admissibles, puis arrondit les bornes vers l’extérieur. L’intervalle ainsi construit est déterministe. Il décrit la sensibilité du classement à l’intérieur des fourchettes. Il n’a pas d’interprétation fréquentiste.
+Applying the same formula to $-D$ bounds the maximum. The verifier uses exact fractions for recorded decimal prices and parameters, rational multipliers and constraints. It checks two feasible rational vectors, then rounds the bounds outward. This deterministic interval describes the sensitivity of the ranking within the spreads. It has no frequentist interpretation.
 
-## Combien d’ambiguïté les surfaces peuvent-elles absorber ?
+## How much ambiguity can the surfaces absorb?
 
-On laisse varier, pour chaque vitesse et à paramètres physiques ajustés, les 275 ordonnées de sa grille sous les contraintes de forme. La perte d’apprentissage est la moyenne pondérée des distances aux fourchettes divisées par $s_i$. Ses minima sont 0,02831 et 0,02897. Les témoins de cette section acceptent une marge de **0,05** au-dessus du plus élevé de ces minima. Leurs pertes obtenues sont 0,03876 et 0,03881. Ce budget est un choix de sensibilité explicite.
+For each speed, hold the fitted physical parameters fixed and allow its 275 grid values to vary subject to the shape constraints. The training loss is the weighted average distance to the bid–ask intervals scaled by $s_i$. Its minima are 0.02831 and 0.02897. The two example fits in this section allow a margin of **0.05** above the higher minimum. Their achieved losses are 0.03876 and 0.03881. This budget is an explicit sensitivity assumption.
 
-En optimisant la proximité des modèles sur **505 strikes et échéances théoriques décidés sans les carnets de test**, on trouve deux jeux cohérents de marginales. Les prix de ces deux témoins sur les **42 vrais contrats** diffèrent d’au plus **0,00720 point**, soit au maximum **0,02855 demi-fourchette**. Pour chaque contrat pris séparément, 41 carnets sur 42 admettent même un prix commun aux deux enveloppes calculées avec ce budget. Les choix de grilles qui atteignent un prix commun peuvent varier d’un contrat à l’autre. Le double témoin sur 505 nœuds établit séparément une proximité simultanée sur les 42.
+Minimizing the distance between models on **505 hypothetical strike–expiry combinations specified without using test quotes** yields two consistent sets of marginal distributions. On the **42 actual contracts**, their prices differ by at most **0.00720 index point**, or **0.02855 half-spreads** at most. For each contract considered separately, 41 of the 42 observed spreads even admit a price common to both envelopes at this budget. The grid choices attaining that price can differ across contracts. The pair of fits constructed on 505 nodes separately establishes simultaneous closeness on all 42.
 
-Les résultats complets des deux séances sont dans `reference_vanilles`. Le CSV autonome `TXO_42_options_demi_vies.csv` est en UTF-8 avec séparateur point-virgule et virgule décimale. Il conserve bid, ask, prix des deux vitesses et catégories par contrat pour la comparaison précédente et les deux nouvelles spécifications.
+Full results for both sessions are in `reference_vanilles`. The standalone `TXO_42_options_demi_vies.csv` uses UTF-8, semicolon delimiters and decimal commas. It records the bid, ask, both speeds’ prices and the contract-level classifications for the earlier comparison and both new specifications.

@@ -1,4 +1,4 @@
-"""Vérifier les prix, la limite de skew et les intervalles forward d’un rejeu distribué."""
+"""Verify prices, the skew limit and the forward variance intervals from a replay of the distributed results."""
 
 import argparse
 import csv

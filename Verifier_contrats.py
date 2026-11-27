@@ -1,4 +1,4 @@
-"""Vérifier les carnets, les calculs par contrat et les certificats rationnels."""
+"""Verify observed bid–ask quotes, contract-level calculations and rational certificates."""
 import argparse
 import csv
 import gzip
@@ -157,7 +157,7 @@ def main():
     p.add_argument("run",type=Path)
     p.add_argument("--snapshot",type=Path)
     p.add_argument("--futures",type=Path)
-    p.add_argument("--recalculer",action="store_true",help="revaloriser les cinq bases et résoudre les programmes linéaires avec NumPy et SciPy")
+    p.add_argument("--recalculer",action="store_true",help="reprice the five base fits and solve the linear programs again using NumPy and SciPy")
     args=p.parse_args()
     check(args.run,args.snapshot,args.recalculer,args.futures)
 

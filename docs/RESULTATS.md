@@ -1,45 +1,45 @@
-# Résultats sur les options TXO
+# TXO option pricing results
 
-Le 24 novembre 2026, le modèle choisi sur les plis internes, **EtenduEcheances**, obtient une RMSE inférieure à Heston sur **les quatre échéances** de la séance régulière. La RMSE par rapport au milieu des fourchettes est de **78,51 points** sur les 42 cotations réservées, contre **114,29** pour Heston et **81,48** pour le modèle régularisé précédent. Les trois calculs portent sur les mêmes cotations et les mêmes forwards. Le gain sur Heston est de 35,78 points, soit 31,30 %.
+On November 24, 2026, **EtenduEcheances**, the model selected on the inner folds, had lower RMSE than Heston at **all four expiries** in the regular session. RMSE against the bid–ask midpoint was **78.51 index points** on the 42 held-out quotes, compared with **114.29** for Heston and **81.48** for the previous regularized model. All three use the same quotes and forwards. The reduction relative to Heston was 35.78 points, or 31.30%.
 
-## Séance régulière du 24 novembre 2026
+## Regular session on November 24, 2026
 
-| Échéance | Options de test | Heston | Complet précédent | Complet à horloges | Modèle sélectionné | Baisse face à Heston |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2026-11-25 | 17 | 36,12 | 23,82 | 21,24 | 18,58 | 48,6 % |
-| 2026-11-27 | 5 | 44,80 | 63,81 | 35,30 | 30,28 | 32,4 % |
-| 2026-12-16 | 16 | 93,86 | 74,39 | 82,79 | 74,19 | 21,0 % |
-| 2027-01-20 | 4 | 306,35 | 200,18 | 186,67 | 200,22 | 34,6 % |
+| Expiry | Test options | Heston | Previous full model | Full model with factor clocks | Selected model | Reduction relative to Heston |
+|---|---:|---:|---:|---:|---:|---:|
+| 2026-11-25 | 17 | 36.12 | 23.82 | 21.24 | 18.58 | 48.6% |
+| 2026-11-27 | 5 | 44.80 | 63.81 | 35.30 | 30.28 | 32.4% |
+| 2026-12-16 | 16 | 93.86 | 74.39 | 82.79 | 74.19 | 21.0% |
+| 2027-01-20 | 4 | 306.35 | 200.18 | 186.67 | 200.22 | 34.6% |
 
-La version à horloges des facteurs conserve une dynamique affine et donne **79,12 points**, avec quatre victoires. La version sélectionnée par validation interne associe le complet affine à une grille convexe de prix d’options. Son erreur absolue moyenne est de 36,87 points. Elle place 32 prix sur 42 dans les fourchettes, contre 22 pour Heston. Les 25 novembre et 16 décembre comptent 33 des 42 contrats. Les échéances du 27 novembre et du 20 janvier ne comptent que cinq et quatre observations.
+The factor-clock model retains affine dynamics and achieved **79.12 points**, beating Heston at all four expiries. The model selected by inner validation combines the full affine model with a convex option-price grid. Its mean absolute error was 36.87 points. It placed 32 of 42 prices inside the spread, compared with 22 for Heston. The November 25 and December 16 expiries accounted for 33 of the 42 contracts. The November 27 and January 20 expiries had only five and four observations, respectively.
 
-## Rôle des règlements et du choix de modèle
+## Effect of settlement prices and model selection
 
-| Modèle | RMSE globale | RMSE du 27 novembre | Échéances gagnées face au Heston initial |
-| --- | ---: | ---: | ---: |
-| Heston initial | 114,29 | 44,80 | référence |
-| Heston avec les mêmes règlements | 122,07 | 53,84 | 2/4 |
-| Complet régularisé précédent | 81,48 | 63,81 | 3/4 |
-| Nouvelle sélection limitée aux cotations | 78,67 | 65,95 | 3/4 |
-| Complet à deux horloges | 79,12 | 35,30 | 4/4 |
-| Modèle sélectionné | 78,51 | 30,28 | 4/4 |
+| Model | Overall RMSE | November 27 RMSE | Expiries with lower RMSE than baseline Heston |
+|---|---:|---:|---:|
+| Baseline Heston | 114.29 | 44.80 | baseline |
+| Heston with the same settlements | 122.07 | 53.84 | 2/4 |
+| Previous regularized full model | 81.48 | 63.81 | 3/4 |
+| New selection using quotes alone | 78.67 | 65.95 | 3/4 |
+| Full two-clock model | 79.12 | 35.30 | 4/4 |
+| Selected model | 78.51 | 30.28 | 4/4 |
 
-La version sélectionnée utilise **164 règlements officiels** sur des strikes d’apprentissage. Chaque règlement est compris dans la plage des strikes couverts par les carnets du pli courant. L’unique strike coté de janvier ne permet pas d’en délimiter une. Le poids des règlements est 4 et la pénalité de la projection vaut 0,3. En retirant les règlements de l’estimation et de la sélection, l’erreur globale reste de 78,67 points, mais l’échéance du 27 novembre remonte à 65,95 points. Les règlements contribuent donc au résultat sur cette échéance peu liquide. Les méthodes internes de l’exchange pour établir ces règlements ne sont pas observées.
+The selected model used **164 official settlements** at training strikes. Each settlement lay within the strike range covered by the quotes in its training fold. January had only one quoted training strike, too few to define a range. The settlement weight was 4 and the projection penalty was 0.3. Removing settlements from both estimation and selection gave an overall RMSE of 78.67 points, but raised RMSE at the November 27 expiry to 65.95 points. Settlements therefore contributed to the result at this thinly traded expiry. The exchange’s internal method for determining them was unobserved.
 
-Les 134 cotations d’apprentissage et le découpage externe proviennent de la version précédente. Trois paires call-put qui déterminent le forward du 27 novembre restent disponibles dans chaque pli interne. Sept des huit strikes d’apprentissage admissibles de cette série ont ainsi fourni des résidus de validation. La règle choisit une seule variante pour toute la date. Les fichiers par contrat permettent de vérifier les comparaisons. [RMSE appariées](../reference/comparaison_rmse.json) · [Sélection par plis](../reference/market/2026-11-24/calibrage_echeances.json)
+The 134 training quotes and the outer split came from the previous version. The three call–put pairs needed to estimate the November 27 forward remained available in each inner fold. Seven of the eight eligible training strikes for that series thus contributed validation residuals. The rule selected one variant for the entire date. The contract-level files allow the comparisons to be checked. [Paired RMSEs](../reference/comparaison_rmse.json) · [Selection by fold](../reference/market/2026-11-24/calibrage_echeances.json)
 
-## Portée du résultat et contrôles supplémentaires
+## Scope and additional checks
 
-Ce développement a réutilisé les résultats du 24 novembre. Le premier essai, dont tous les paramètres avaient été figés avant le calcul des prix de test, donnait 32,45 points le 27 novembre et 503,15 le 20 janvier. Ce diagnostic a motivé la restriction des règlements à la plage de strikes d’apprentissage. Les pénalités, les paramètres et la famille retenue de la seconde version ont été réestimés sur les seuls plis d’apprentissage. Le **4/4 du 24 novembre** est une comparaison exploratoire sur une séance déjà examinée. [Premier essai](../reference/premier_essai.json) · [Paramètres et surfaces figés](../reference/market/selection_echeances.json)
+Development drew on earlier November 24 results. In the first experiment, all parameters had been frozen before pricing the test contracts. It gave 32.45 points for November 27 and 503.15 for January 20. That result motivated restricting settlements to the training-strike range. The second version re-estimated the penalties, parameters and choice of model family using only the training folds. The **four wins on November 24** are an exploratory comparison on a previously examined session. [Initial experiment](../reference/premier_essai.json) · [Frozen parameters and surfaces](../reference/market/selection_echeances.json)
 
-Le contrôle sur la **séance nocturne du 24 novembre**, effectué après fixation de la méthode, utilise d’autres carnets du même jour. Les 79 cotations d’apprentissage servent au calibrage, les 24 autres au test. À 05 h à Taipei, les règlements de la séance régulière à venir sont écartés. La méthode sélectionne les horloges et donne **9,26 contre 15,49 points** pour Heston. Les deux échéances évaluables comptent respectivement 23 contrats et un seul. Ce contrôle complète l’expérience du marché ordinaire. Une validation sur une date ultérieure reste à faire. [Contrats et résultats nocturnes](../reference/night/results.json)
+The **November 24 overnight check** used different quotes from the same day after the method had been fixed. Calibration used 79 quotes and testing used the other 24. At 05:00 Taipei time, the upcoming regular session’s settlements were excluded. The method selected the factor clocks and achieved **9.26 points against Heston’s 15.49**. The two eligible expiries had 23 test contracts and one test contract, respectively. This check complements the regular-session experiment. Validation on a later date remains open. [Overnight contracts and results](../reference/night/results.json)
 
-Sur la séance régulière du **15 novembre 2024**, la méthode obtient également quatre victoires en RMSE, 26,17 points sur 40 observations contre 35,16 pour Heston. Une des quatre échéances n’a qu’un contrat de test. Cette séance faisait partie des données du projet.
+In the regular session on **November 15, 2024**, the method also had lower RMSE at all four expiries, with 26.17 points over 40 observations against 35.16 for Heston. One of the four expiries had a single test contract. This session was already part of the project dataset.
 
-## Autres critères et transfert
+## Other objectives and transfer across dates
 
-En calibrant directement sur les écarts quadratiques en points, le modèle régularisé antérieur donne 78,04 contre 88,26 pour Heston sur le panel de 2026. Le modèle diffusif à deux facteurs calibré en points obtient 65,94. Ces objectifs sont distincts du classement par échéance ci-dessus. Les études de transfert structurel de 2024 à 2026 continuent à porter sur Heston, DeuxFacteurs, Etendu et EtenduReg. Chaque surface de la nouvelle procédure est estimée à partir du train de la séance considérée. [Calibration en points](../reference/points/metrics.csv) · [Calibration par spreads et transfert](../reference/market/metrics.csv)
+With calibration directly on squared price errors in points, the earlier regularized model achieved 78.04 points against 88.26 for Heston on the 2026 panel. The two-factor diffusion calibrated in points achieved 65.94. These fits use a different objective from the expiry-by-expiry comparison above. The 2024-to-2026 structural transfer experiments cover Heston, DeuxFacteurs, Etendu and EtenduReg. Each surface in the new procedure is estimated on the training data from its own session. [Calibration in points](../reference/points/metrics.csv) · [Spread-based calibration and transfer](../reference/market/metrics.csv)
 
-## Contrôles numériques
+## Numerical checks
 
-Le recalcul indépendant compare 40 prix aux tables de référence. Il intègre les équations de Riccati par DOP853, applique une deuxième inversion de Fourier et, pour la grille convexe, valorise le payoff à partir des probabilités extraites des différences de pente. L’écart maximal est inférieur à 5,1 × 10⁻⁸ point. Les contrôles de bornes, convexité et spreads verticaux passent sur les grilles publiées. Le test de masquage remplace bid, ask, volume et règlement de chaque strike externe et vérifie toutes les entrées d’apprentissage. [Contrôles de prix](../reference/validation_prix_ode.json) · [Données et licence](../data/ATTRIBUTION.md) · [Modèle](MODELE.md)
+An independent calculation compared 40 prices with the reference tables. It integrated the Riccati equations with DOP853, used a second Fourier inversion and, for the convex grid, priced the payoff using the probabilities recovered from differences in slope. The largest discrepancy was below 5.1 × 10⁻⁸ index point. The published grids passed the price-bound, convexity and vertical-spread checks. The masking test replaced the bid, ask, volume and settlement at every outer test strike and checked all training inputs. [Price checks](../reference/validation_prix_ode.json) · [Data and license](../data/ATTRIBUTION.md) · [Model](MODELE.md)

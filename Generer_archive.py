@@ -1,4 +1,4 @@
-"""Recréer l’archive portable depuis le dossier extrait avec la bibliothèque standard."""
+"""Rebuild the portable archive from the extracted directory using the Python standard library."""
 
 import argparse
 import hashlib

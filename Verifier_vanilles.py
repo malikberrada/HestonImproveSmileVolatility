@@ -1,4 +1,4 @@
-"""Recalculer la sélection, les comptes et les certificats sur les cotations TAIFEX d’origine."""
+"""Recalculate model selection, outcome counts and certificates from the original TAIFEX quotes."""
 
 import argparse
 import csv
@@ -70,7 +70,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run",type=Path)
     parser.add_argument("--snapshot",type=Path)
-    parser.add_argument("--repricer",action="store_true",help="revaloriser les surfaces avec le moteur NumPy installé")
+    parser.add_argument("--repricer",action="store_true",help="reprice the surfaces with the installed NumPy engine")
     args=parser.parse_args()
     d=read(args.run/"discrimination.json")
     check_training_selection(args.run/"validation_interne.csv",d)

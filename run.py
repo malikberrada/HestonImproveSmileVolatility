@@ -1,4 +1,4 @@
-"""Calibrage, validation et supervision des modèles de volatilité TXO."""
+"""Calibrate, validate and monitor TXO volatility models."""
 
 import argparse
 import json
@@ -28,16 +28,27 @@ MODELS = ("Heston", "DeuxFacteurs", "Etendu", "EtenduReg")
 def cli():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="cmd", required=True)
-    for name in ("run", "test", "bench", "doctor", "price", "replay", "optimise", "limites", "discriminer", "par-contrat"):
-        q = sub.add_parser(name)
+    for name, summary in (
+        ("run", "Calibrate the models and compare prices on held-out strikes."),
+        ("test", "Run the numerical pricing checks for the selected backend."),
+        ("bench", "Benchmark pricing on the selected backend."),
+        ("doctor", "Inspect the runtime and pricing backend."),
+        ("price", "Price a CSV of contracts using a saved fit."),
+        ("replay", "Reprice the November 24, 2026 panel using the reference fits."),
+        ("optimise", "Fit the reduced core and adjust short-dated skew."),
+        ("limites", "Extend skew below the first expiry and test fast-factor persistence."),
+        ("discriminer", "Compare two fast mean-reversion speeds on held-out vanilla options."),
+        ("par-contrat", "Recalibrate and compare the two speeds contract by contract."),
+    ):
+        q = sub.add_parser(name, help=summary, description=summary)
         q.add_argument("--backend", choices=("cpu", "cuda"), default="cuda")
-        q.add_argument("--arch", type=int, default=None, help="capacité CUDA minimale (86 pour RTX 3090), détection automatique")
+        q.add_argument("--arch", type=int, default=None, help="minimum CUDA compute capability (86 for an RTX 3090, automatically detected by default)")
         q.add_argument("--threads", type=int, default=min(8, os.cpu_count() or 1))
-        q.add_argument("--out", type=Path, help="nouveau répertoire de résultats")
+        q.add_argument("--out", type=Path, help="new output directory")
         if name in ("optimise", "limites", "discriminer", "par-contrat"):
             if name not in ("discriminer","par-contrat"):
                 q.add_argument("--base", type=Path, default=ROOT / "reference" / "market",
-                               help="répertoire d’un calibrage market complet sur les mêmes entrées")
+                               help="directory containing a full market calibration on the same inputs")
             q.add_argument("--snapshot", type=Path, required=True)
             q.add_argument("--futures", type=Path)
             q.add_argument("--calendar", type=Path, default=DATA / "expiries.csv")
@@ -45,39 +56,39 @@ def cli():
         if name in ("discriminer","par-contrat"):
             q.add_argument("--vitesses", type=float, nargs=2, default=[104.8,120.], metavar=("K1","K2"))
         if name == "limites":
-            q.add_argument("--fit", type=Path, help="results.json d’une optimisation précédente sur la même capture")
-            q.add_argument("--exposant", "--hurst", dest="hurst", type=float, default=0.25, help="exposant du prolongement court, 0 < H <= 0.5")
-            q.add_argument("--variances", type=Path, help="quatre cotations indépendantes de variance forward au format JSON")
+            q.add_argument("--fit", type=Path, help="results.json from an earlier optimization on the same snapshot")
+            q.add_argument("--exposant", "--hurst", dest="hurst", type=float, default=0.25, help="exponent of the short-maturity extension, 0 < H <= 0.5")
+            q.add_argument("--variances", type=Path, help="four independent forward variance quotes in JSON format")
             q.add_argument("--vitesses", type=float, nargs=2, default=[104.8, 120.0], metavar=("K1","K2"))
         if name == "replay":
-            q.add_argument("--snapshot", type=Path, help="capture TXO du 24 novembre 2026")
-            q.add_argument("--futures", type=Path, help="futures TAIFEX du même jour")
+            q.add_argument("--snapshot", type=Path, help="TXO snapshot for November 24, 2026")
+            q.add_argument("--futures", type=Path, help="TAIFEX futures from the same trading date")
         if name == "run":
             q.add_argument("--skew-id", action="store_true",
-                           help="ajouter le noyau réduit et le calibrage du skew court au mode market")
+                           help="include the reduced core and short-dated skew calibration in market mode")
             q.add_argument(
                 "--compare-reference", nargs="?", const="prices", choices=("table", "prices", "bytes"),
-                help="contrôler le 24 novembre : tableau publié, prix individuels, ou CSV et paramètres exacts",
+                help="check November 24 against the published table, individual prices, or exact CSV bytes and parameters",
             )
             q.add_argument(
-                "--snapshot", type=Path, action="append", help="CSV TAIFEX ou .csv.gz, répétable"
+                "--snapshot", type=Path, action="append", help="TAIFEX CSV or .csv.gz snapshot (repeatable)"
             )
             q.add_argument(
                 "--futures",
                 type=Path,
                 action="append",
-                help="même ordre que --snapshot ; sinon détection par nom",
+                help="provide in the same order as --snapshot (otherwise detected by filename)",
             )
             q.add_argument(
                 "--session",
                 choices=("regular", "night"),
                 default="regular",
-                help="séance ordinaire ou nocturne terminée à 05 h à Taipei",
+                help="regular session or overnight session ending at 05:00 Taipei time",
             )
             q.add_argument("--calendar", type=Path, default=DATA / "expiries.csv")
             q.add_argument("--events", type=Path, default=DATA / "events.csv")
             q.add_argument(
-                "--rate", type=float, default=0.02, help="taux d'actualisation continu annualisé"
+                "--rate", type=float, default=0.02, help="annualized continuously compounded discount rate"
             )
             q.add_argument("--window-days", type=float, default=2.0)
             q.add_argument("--jump-share", type=float, default=0.75)
@@ -85,18 +96,18 @@ def cli():
                 "--objective",
                 choices=("market", "points"),
                 default="market",
-                help="Huber avec spreads et poids par échéance, ou MSE en points",
+                help="spread-scaled pseudo-Huber loss with expiry weights, or mean squared price error in points",
             )
             q.add_argument(
                 "--market-regularization",
                 choices=("price", "legacy"),
                 default="price",
-                help="pour market : pénalité de prix et de structure, ou version structurelle initiale",
+                help="in market mode, use price and structural penalties or the original structural-only penalty",
             )
             q.add_argument(
                 "--skip-expiry",
                 action="store_true",
-                help="omet les modèles supplémentaires par échéance",
+                help="skip the additional expiry-specific models",
             )
             q.add_argument("--starts", type=int, default=6)
             q.add_argument("--max-nfev", type=int, default=160)
@@ -104,39 +115,39 @@ def cli():
                 "--profile-grid",
                 type=int,
                 default=5,
-                help="0 désactive les profils ; sinon au moins 3",
+                help="number of profile grid points (0 to disable, otherwise at least 3)",
             )
             q.add_argument("--profile-budget", type=int, default=65)
             q.add_argument("--order", type=int, default=24)
             q.add_argument("--seed", type=int, default=20261125)
         if name == "price":
             q.add_argument(
-                "--fit", type=Path, required=True, help="fichier results.json d'un calibrage"
+                "--fit", type=Path, required=True, help="results.json from a calibration"
             )
-            q.add_argument("--fit-date", help="date ISO, par défaut la dernière du calibrage")
+            q.add_argument("--fit-date", help="ISO date (defaults to the latest date in the calibration)")
             q.add_argument(
-                "--model", help="par défaut EtenduLimite, EtenduSkewReduit, EtenduEcheances ou EtenduReg selon le calibrage"
+                "--model", help="defaults to EtenduLimite, EtenduSkewReduit, EtenduEcheances or EtenduReg according to the calibration"
             )
-            q.add_argument("--events", type=Path, help="calendrier de scénario explicite")
+            q.add_argument("--events", type=Path, help="explicit scenario calendar")
             q.add_argument(
                 "--contracts",
                 type=Path,
                 required=True,
-                help="CSV asof,expiry,forward,strike,side[,discount]",
+                help="CSV with columns asof,expiry,forward,strike,side[,discount]",
             )
         if name == "bench":
             q.add_argument("--repeat", type=int, default=15)
-    q = sub.add_parser("compare", help="contrôler un run ou un rejeu du 24 novembre 2026")
+    q = sub.add_parser("compare", help="check a calibration run or replay for November 24, 2026")
     q.add_argument("--run-dir", type=Path, required=True)
     q.add_argument("--level", choices=("table", "prices", "bytes"), default="prices")
     q.add_argument("--out", type=Path)
-    q = sub.add_parser("verify")
+    q = sub.add_parser("verify", help="verify the published calibration and pricing references")
     q.add_argument("--reference", type=Path, default=ROOT / "reference")
     q.add_argument("--out", type=Path)
-    q = sub.add_parser("collect")
+    q = sub.add_parser("collect", help="collect a new TAIFEX snapshot")
     q.add_argument("--dir", type=Path, default=ROOT / "captures")
     q.add_argument("--out", type=Path)
-    q = sub.add_parser("status")
+    q = sub.add_parser("status", help="display or follow the progress of a run")
     q.add_argument("--out", type=Path, required=True)
     q.add_argument("--follow", action="store_true")
     return p.parse_args()
