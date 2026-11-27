@@ -1,0 +1,92 @@
+{
+  "date": "2024-11-15",
+  "trading_session": "regular",
+  "asof": "2024-11-15T13:45:00+08:00",
+  "raw_options_sha256": "fd9ddc6cafcbdd1b08cd0f80912dcbd9c19de515cdb248163183378715d53f1e",
+  "raw_futures_sha256": "168814667736745df0774c16e8e95b976e4b3f671e9cc3bda5e10e20ae2313b7",
+  "raw_records": 7388,
+  "counts": {
+    "regular_txo": 1008,
+    "invalid_book": 629
+  },
+  "series": [
+    {
+      "series": "202411",
+      "positive_books": 126,
+      "expiry": "2024-11-20",
+      "train_parity_pairs": 22,
+      "forward": 22760.920976069996,
+      "forward_source": "train_parity",
+      "discount": 0.9997266355443896,
+      "event_exposure": 0.0,
+      "eligible_train": 34,
+      "eligible_test": 23,
+      "matched_futures_settlement": 22762.0
+    },
+    {
+      "series": "202411W4",
+      "positive_books": 86,
+      "expiry": "2024-11-27",
+      "train_parity_pairs": 20,
+      "forward": 22791.27184531556,
+      "forward_source": "train_parity",
+      "discount": 0.9993432522829311,
+      "event_exposure": 0.0,
+      "eligible_train": 36,
+      "eligible_test": 9,
+      "matched_futures_settlement": 22786.0
+    },
+    {
+      "series": "202412",
+      "positive_books": 107,
+      "expiry": "2024-12-18",
+      "train_parity_pairs": 15,
+      "forward": 22816.070828844266,
+      "forward_source": "train_parity",
+      "discount": 0.9981939844105474,
+      "event_exposure": 0.1796875,
+      "eligible_train": 38,
+      "eligible_test": 7,
+      "matched_futures_settlement": 22792.0
+    },
+    {
+      "series": "202501",
+      "positive_books": 34,
+      "expiry": "2025-01-15",
+      "train_parity_pairs": 1,
+      "forward": 22816.0,
+      "forward_source": "TX_settlement",
+      "discount": 0.9966636829385174,
+      "event_exposure": 1.0,
+      "eligible_train": 6,
+      "eligible_test": 1,
+      "matched_futures_settlement": 22816.0
+    },
+    {
+      "series": "202503",
+      "positive_books": 18,
+      "expiry": "2025-03-19",
+      "train_parity_pairs": 0,
+      "forward": 22850.0,
+      "forward_source": "TX_settlement",
+      "discount": 0.9932290769281361,
+      "event_exposure": 2.1848958333333335,
+      "eligible_train": 4,
+      "eligible_test": 0,
+      "matched_futures_settlement": 22850.0
+    },
+    {
+      "series": "202506",
+      "positive_books": 8,
+      "expiry": "2025-06-18",
+      "train_parity_pairs": 0,
+      "forward": 22890.0,
+      "forward_source": "TX_settlement",
+      "discount": 0.9882888643514183,
+      "event_exposure": 4.184895833333333,
+      "eligible_train": 5,
+      "eligible_test": 0,
+      "matched_futures_settlement": 22890.0
+    }
+  ]
+}

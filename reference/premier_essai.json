@@ -1,0 +1,99 @@
+{
+  "explanation": "Expérience initiale sur les règlements sans limite de support. Les erreurs de janvier ont motivé la restriction ultérieure.",
+  "dates": {
+    "2026-11-24": {
+      "all": {
+        "Heston": 114.28527854081075,
+        "previous": 81.48159822610542,
+        "Heston_same_inputs": 186.27163477459987,
+        "primary": 163.00994431651802,
+        "quotes_only": 78.67231394119608,
+        "affine_clocks": 161.39170837355064,
+        "marginals": 163.00994431651802
+      },
+      "2026-11-25": {
+        "Heston": 36.11900967651296,
+        "previous": 23.820878392845287,
+        "Heston_same_inputs": 27.94593274698646,
+        "primary": 19.446776814074806,
+        "quotes_only": 18.833770426528424,
+        "affine_clocks": 21.17241133669475,
+        "marginals": 19.446776814074806
+      },
+      "2026-11-27": {
+        "Heston": 44.80068326014671,
+        "previous": 63.81225255963692,
+        "Heston_same_inputs": 46.302060444347546,
+        "primary": 32.44933024497666,
+        "quotes_only": 65.94744569408951,
+        "affine_clocks": 38.27907552886459,
+        "marginals": 32.44933024497666
+      },
+      "2026-12-16": {
+        "Heston": 93.86099257821354,
+        "previous": 74.39382716691978,
+        "Heston_same_inputs": 152.33106752885263,
+        "primary": 75.71003687613472,
+        "quotes_only": 66.94506113452022,
+        "affine_clocks": 93.5942681971347,
+        "marginals": 75.71003687613472
+      },
+      "2027-01-20": {
+        "Heston": 306.3477010934493,
+        "previous": 200.18183687583044,
+        "Heston_same_inputs": 515.2686369453215,
+        "primary": 503.1471455856757,
+        "quotes_only": 200.29372956942134,
+        "affine_clocks": 484.47927472586076,
+        "marginals": 503.1471455856757
+      }
+    },
+    "2024-11-15": {
+      "all": {
+        "Heston": 35.15696787552489,
+        "previous": 27.218145175118703,
+        "Heston_same_inputs": 31.094700826032632,
+        "primary": 25.107637336565897,
+        "quotes_only": 26.921618799712764,
+        "affine_clocks": 27.05268587574925,
+        "marginals": 25.107637336565897
+      },
+      "2024-11-20": {
+        "Heston": 3.6143903415479457,
+        "previous": 2.312742975937092,
+        "Heston_same_inputs": 2.450231864056794,
+        "primary": 1.4260012448840793,
+        "quotes_only": 1.737208755166288,
+        "affine_clocks": 1.733716766849914,
+        "marginals": 1.4260012448840793
+      },
+      "2024-11-27": {
+        "Heston": 29.725156513463048,
+        "previous": 16.843318040340428,
+        "Heston_same_inputs": 23.99948277451113,
+        "primary": 14.497690419199095,
+        "quotes_only": 16.133418824120945,
+        "affine_clocks": 16.05026908420497,
+        "marginals": 14.497690419199095
+      },
+      "2024-12-18": {
+        "Heston": 75.55486033990115,
+        "previous": 61.80007027786548,
+        "Heston_same_inputs": 68.87886079605913,
+        "primary": 57.61365036331659,
+        "quotes_only": 61.46909758798861,
+        "affine_clocks": 61.84330466813518,
+        "marginals": 57.61365036331659
+      },
+      "2025-01-15": {
+        "Heston": 35.04290213381614,
+        "previous": 14.901612710174277,
+        "Heston_same_inputs": 11.969725693036708,
+        "primary": 6.480113471027948,
+        "quotes_only": 11.39281569069442,
+        "affine_clocks": 10.682657002516294,
+        "marginals": 6.480113471027948
+      }
+    }
+  }
+}

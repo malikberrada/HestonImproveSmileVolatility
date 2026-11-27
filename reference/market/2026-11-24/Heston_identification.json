@@ -1,0 +1,328 @@
+{
+  "scaled_singular_values": [
+    161.62038984479156,
+    70.40563047394623,
+    13.018039178758817,
+    11.13506013249126,
+    4.723337898538426
+  ],
+  "rank_relative_1e_4": 5,
+  "free": 5,
+  "condition": 34.21741008510165,
+  "active_bounds": [],
+  "weakest_singular_vector": {
+    "v_s": 0.06693437634844877,
+    "theta_s": 0.18144385979224867,
+    "kappa_s": 0.4476646868195586,
+    "xi_s": 0.8525064640056843,
+    "rho_s": -0.1882205408817173
+  },
+  "profile_rule": "objective <= 1.05 * min grid/refined objective; local nuisance re-fit, not a confidence interval",
+  "profiles": {
+    "kappa_s": {
+      "grid": [
+        {
+          "value": 0.029999999999999995,
+          "objective": 4.7313554185760855,
+          "nuisance_evaluations": 32,
+          "stop": "`ftol` termination condition is satisfied.",
+          "parameters": {
+            "v_s": 0.2602260587125073,
+            "theta_s": 0.00010000000000000009,
+            "kappa_s": 0.029999999999999995,
+            "xi_s": 1.6816028646277086,
+            "rho_s": -0.5600381924640843,
+            "v_f": 0.0,
+            "theta_f": 0.0,
+            "kappa_f": 16.0,
+            "xi_f": 0.8,
+            "rho_f": -0.75,
+            "C": 0.0,
+            "Y": 1.5,
+            "G": 18.0,
+            "ell": 0.0,
+            "eta": 20.0,
+            "event_sd": 0.0
+          }
+        },
+        {
+          "value": 0.30000000000000004,
+          "objective": 4.69285673213239,
+          "nuisance_evaluations": 29,
+          "stop": "`ftol` termination condition is satisfied.",
+          "parameters": {
+            "v_s": 0.26141611698022704,
+            "theta_s": 0.00010000000000000009,
+            "kappa_s": 0.30000000000000004,
+            "xi_s": 1.7252868329234543,
+            "rho_s": -0.5425350231712344,
+            "v_f": 0.0,
+            "theta_f": 0.0,
+            "kappa_f": 16.0,
+            "xi_f": 0.8,
+            "rho_f": -0.75,
+            "C": 0.0,
+            "Y": 1.5,
+            "G": 18.0,
+            "ell": 0.0,
+            "eta": 20.0,
+            "event_sd": 0.0
+          }
+        },
+        {
+          "value": 3.000000000000001,
+          "objective": 4.3141046320230885,
+          "nuisance_evaluations": 18,
+          "stop": "`ftol` termination condition is satisfied.",
+          "parameters": {
+            "v_s": 0.2745384247617794,
+            "theta_s": 0.00010000000000000009,
+            "kappa_s": 3.000000000000001,
+            "xi_s": 2.175598078838276,
+            "rho_s": -0.3982250508351445,
+            "v_f": 0.0,
+            "theta_f": 0.0,
+            "kappa_f": 16.0,
+            "xi_f": 0.8,
+            "rho_f": -0.75,
+            "C": 0.0,
+            "Y": 1.5,
+            "G": 18.0,
+            "ell": 0.0,
+            "eta": 20.0,
+            "event_sd": 0.0
+          }
+        },
+        {
+          "value": 30.000000000000014,
+          "objective": 2.8427230069601435,
+          "nuisance_evaluations": 12,
+          "stop": "`ftol` termination condition is satisfied.",
+          "parameters": {
+            "v_s": 0.5047691776519295,
+            "theta_s": 0.03346027458980729,
+            "kappa_s": 30.000000000000014,
+            "xi_s": 7.094298741940452,
+            "rho_s": -0.07669755126151301,
+            "v_f": 0.0,
+            "theta_f": 0.0,
+            "kappa_f": 16.0,
+            "xi_f": 0.8,
+            "rho_f": -0.75,
+            "C": 0.0,
+            "Y": 1.5,
+            "G": 18.0,
+            "ell": 0.0,
+            "eta": 20.0,
+            "event_sd": 0.0
+          }
+        },
+        {
+          "value": 160.9503029227291,
+          "objective": 1.4651318118260568,
+          "nuisance_evaluations": 0,
+          "stop": "optimum de référence",
+          "parameters": {
+            "v_s": 0.7318433557306542,
+            "theta_s": 0.14267991785871115,
+            "kappa_s": 160.9503029227291,
+            "xi_s": 9.387520288051697,
+            "rho_s": -0.02378080152476325,
+            "v_f": 0.0,
+            "theta_f": 0.0,
+            "kappa_f": 16.0,
+            "xi_f": 0.8,
+            "rho_f": -0.75,
+            "C": 0.0,
+            "Y": 1.5,
+            "G": 18.0,
+            "ell": 0.0,
+            "eta": 20.0,
+            "event_sd": 0.0
+          }
+        },
+        {
+          "value": 300.0000000000002,
+          "objective": 1.6421965050103082,
+          "nuisance_evaluations": 11,
+          "stop": "`ftol` termination condition is satisfied.",
+          "parameters": {
+            "v_s": 0.8971923177688379,
+            "theta_s": 0.16568803815121996,
+            "kappa_s": 300.0000000000002,
+            "xi_s": 9.999999999987999,
+            "rho_s": -0.2106865234212958,
+            "v_f": 0.0,
+            "theta_f": 0.0,
+            "kappa_f": 16.0,
+            "xi_f": 0.8,
+            "rho_f": -0.75,
+            "C": 0.0,
+            "Y": 1.5,
+            "G": 18.0,
+            "ell": 0.0,
+            "eta": 20.0,
+            "event_sd": 0.0
+          }
+        }
+      ],
+      "accepted_grid": [
+        160.9503029227291
+      ],
+      "threshold": 1.5383884024183598
+    },
+    "rho_s": {
+      "grid": [
+        {
+          "value": -0.995,
+          "objective": 1.5568180794777569,
+          "nuisance_evaluations": 19,
+          "stop": "`ftol` termination condition is satisfied.",
+          "parameters": {
+            "v_s": 0.7391556845891504,
+            "theta_s": 0.14483383067535222,
+            "kappa_s": 173.13807522549243,
+            "xi_s": 0.020000006466120695,
+            "rho_s": -0.995,
+            "v_f": 0.0,
+            "theta_f": 0.0,
+            "kappa_f": 16.0,
+            "xi_f": 0.8,
+            "rho_f": -0.75,
+            "C": 0.0,
+            "Y": 1.5,
+            "G": 18.0,
+            "ell": 0.0,
+            "eta": 20.0,
+            "event_sd": 0.0
+          }
+        },
+        {
+          "value": -0.4975,
+          "objective": 1.5566929169177688,
+          "nuisance_evaluations": 20,
+          "stop": "`ftol` termination condition is satisfied.",
+          "parameters": {
+            "v_s": 0.7384904310504552,
+            "theta_s": 0.14467579835110994,
+            "kappa_s": 172.6378204945393,
+            "xi_s": 0.020000001609549165,
+            "rho_s": -0.4975,
+            "v_f": 0.0,
+            "theta_f": 0.0,
+            "kappa_f": 16.0,
+            "xi_f": 0.8,
+            "rho_f": -0.75,
+            "C": 0.0,
+            "Y": 1.5,
+            "G": 18.0,
+            "ell": 0.0,
+            "eta": 20.0,
+            "event_sd": 0.0
+          }
+        },
+        {
+          "value": -0.02378080152476325,
+          "objective": 1.4651318118260568,
+          "nuisance_evaluations": 0,
+          "stop": "optimum de référence",
+          "parameters": {
+            "v_s": 0.7318433557306542,
+            "theta_s": 0.14267991785871115,
+            "kappa_s": 160.9503029227291,
+            "xi_s": 9.387520288051697,
+            "rho_s": -0.02378080152476325,
+            "v_f": 0.0,
+            "theta_f": 0.0,
+            "kappa_f": 16.0,
+            "xi_f": 0.8,
+            "rho_f": -0.75,
+            "C": 0.0,
+            "Y": 1.5,
+            "G": 18.0,
+            "ell": 0.0,
+            "eta": 20.0,
+            "event_sd": 0.0
+          }
+        },
+        {
+          "value": 0.0,
+          "objective": 1.465913243377625,
+          "nuisance_evaluations": 10,
+          "stop": "`ftol` termination condition is satisfied.",
+          "parameters": {
+            "v_s": 0.7208289032801658,
+            "theta_s": 0.1402421991996819,
+            "kappa_s": 155.30738377885606,
+            "xi_s": 8.671782844195535,
+            "rho_s": 0.0,
+            "v_f": 0.0,
+            "theta_f": 0.0,
+            "kappa_f": 16.0,
+            "xi_f": 0.8,
+            "rho_f": -0.75,
+            "C": 0.0,
+            "Y": 1.5,
+            "G": 18.0,
+            "ell": 0.0,
+            "eta": 20.0,
+            "event_sd": 0.0
+          }
+        },
+        {
+          "value": 0.49749999999999994,
+          "objective": 1.5556575752332258,
+          "nuisance_evaluations": 20,
+          "stop": "`ftol` termination condition is satisfied.",
+          "parameters": {
+            "v_s": 0.7274146077462242,
+            "theta_s": 0.14187682082539804,
+            "kappa_s": 164.19446719555407,
+            "xi_s": 0.317016571534673,
+            "rho_s": 0.49749999999999994,
+            "v_f": 0.0,
+            "theta_f": 0.0,
+            "kappa_f": 16.0,
+            "xi_f": 0.8,
+            "rho_f": -0.75,
+            "C": 0.0,
+            "Y": 1.5,
+            "G": 18.0,
+            "ell": 0.0,
+            "eta": 20.0,
+            "event_sd": 0.0
+          }
+        },
+        {
+          "value": 0.995,
+          "objective": 1.5558176692108405,
+          "nuisance_evaluations": 21,
+          "stop": "`ftol` termination condition is satisfied.",
+          "parameters": {
+            "v_s": 0.7292228852625262,
+            "theta_s": 0.14234754591776594,
+            "kappa_s": 165.5763217156368,
+            "xi_s": 0.13149502984827413,
+            "rho_s": 0.995,
+            "v_f": 0.0,
+            "theta_f": 0.0,
+            "kappa_f": 16.0,
+            "xi_f": 0.8,
+            "rho_f": -0.75,
+            "C": 0.0,
+            "Y": 1.5,
+            "G": 18.0,
+            "ell": 0.0,
+            "eta": 20.0,
+            "event_sd": 0.0
+          }
+        }
+      ],
+      "accepted_grid": [
+        -0.02378080152476325,
+        0.0
+      ],
+      "threshold": 1.5383884024183598
+    }
+  }
+}

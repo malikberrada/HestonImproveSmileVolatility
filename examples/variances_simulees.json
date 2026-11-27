@@ -1,0 +1,37 @@
+{
+  "kind": "synthetic",
+  "source": "Simulation conditionnelle du noyau affine, courbe sans bruit au milieu",
+  "asof": "2026-11-24T13:45:00+08:00",
+  "underlying": "TAIEX",
+  "unit": "annualized_variance_decimal",
+  "payoff": "continuous_log_quadratic_variation",
+  "independent": true,
+  "simulation_truth_per_year": 104.8,
+  "half_width": 0.0001,
+  "windows": [
+    {
+      "start": "2026-11-24T13:45:00+08:00",
+      "end": "2026-11-27T19:45:00+08:00",
+      "bid": "0.54862920808613",
+      "ask": "0.54882920808613"
+    },
+    {
+      "start": "2026-11-27T19:45:00+08:00",
+      "end": "2026-12-01T01:45:00+08:00",
+      "bid": "0.31258979738166",
+      "ask": "0.31278979738166"
+    },
+    {
+      "start": "2026-12-01T01:45:00+08:00",
+      "end": "2026-12-04T07:45:00+08:00",
+      "bid": "0.21909239424072",
+      "ask": "0.21929239424072"
+    },
+    {
+      "start": "2026-12-04T07:45:00+08:00",
+      "end": "2026-12-07T13:45:00+08:00",
+      "bid": "0.18166672995766",
+      "ask": "0.18186672995766"
+    }
+  ]
+}

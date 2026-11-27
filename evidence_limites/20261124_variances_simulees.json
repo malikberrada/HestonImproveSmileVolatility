@@ -1,0 +1,598 @@
+{
+  "asof": "2026-11-24T13:45:00+08:00",
+  "session": "regular",
+  "train": 134,
+  "test": 42,
+  "price_max_delta_points_vs_v3": 1.7894144127256206e-05,
+  "alternative_H": 0.5,
+  "same_quote_price_max_delta_between_exponents": 0.0,
+  "limit": {
+    "H": 0.25,
+    "T0": 2.583564999600127e-05,
+    "T1": 0.002711187214611872,
+    "m0": 0.0016464400761064147,
+    "d": 0.003262024000326149,
+    "amplitude_clipped": false,
+    "training_slope": -0.5026114304783647,
+    "limit": -0.11468912466709304,
+    "anchor_exposure": 0.0,
+    "affine_atm": 0.016464400761064146,
+    "grid_atm": 0.017082478187030924
+  },
+  "numerical_limit": [
+    {
+      "seconds": 814.753058273896,
+      "skew_from_prices": -1.6086751477677728,
+      "skew_formula": -1.6086750075548493,
+      "scaled_skew_from_prices": -0.11468937884064599,
+      "scaled_theoretical_limit": -0.11468912466709304
+    },
+    {
+      "seconds": 203.688264568474,
+      "skew_from_prices": -2.275006339116401,
+      "skew_formula": -2.2750063804580916,
+      "scaled_skew_from_prices": -0.11468918362712606,
+      "scaled_theoretical_limit": -0.11468912466709304
+    },
+    {
+      "seconds": 50.9220661421185,
+      "skew_from_prices": -3.2173455046215715,
+      "skew_formula": -3.2173435933870134,
+      "scaled_skew_from_prices": -0.11468920805820165,
+      "scaled_theoretical_limit": -0.11468912466709304
+    },
+    {
+      "seconds": 12.730516535529626,
+      "skew_from_prices": -4.550015299321874,
+      "skew_formula": -4.550010490498848,
+      "scaled_skew_from_prices": -0.1146892496951982,
+      "scaled_theoretical_limit": -0.11468912466709304
+    },
+    {
+      "seconds": 3.1826291338824064,
+      "skew_from_prices": -6.434700966760526,
+      "skew_formula": -6.434686384060678,
+      "scaled_skew_from_prices": -0.1146893855367754,
+      "scaled_theoretical_limit": -0.11468912466709304
+    },
+    {
+      "seconds": 0.7956572834706016,
+      "skew_from_prices": -9.09988053954701,
+      "skew_formula": -9.100020697195704,
+      "scaled_skew_from_prices": -0.11468735847461073,
+      "scaled_theoretical_limit": -0.11468912466709304
+    },
+    {
+      "seconds": 0.1989143208676504,
+      "skew_from_prices": -12.869067912414137,
+      "skew_formula": -12.869372667782203,
+      "scaled_skew_from_prices": -0.11468640881138395,
+      "scaled_theoretical_limit": -0.11468912466709304
+    }
+  ],
+  "alternative_limit": {
+    "H": 0.5,
+    "T0": 2.583564999600127e-05,
+    "T1": 0.002711187214611872,
+    "m0": 0.0016464400761064147,
+    "d": 0.0010191828877659974,
+    "amplitude_clipped": false,
+    "training_slope": -0.5026114304783647,
+    "limit": -0.5026114304783647,
+    "anchor_exposure": 0.0,
+    "affine_atm": 0.016464400761064146,
+    "grid_atm": 0.017082478187030924
+  },
+  "alternative_numerical_limit": [
+    {
+      "seconds": 814.753058273896,
+      "skew_from_prices": -0.5026126915813092,
+      "skew_formula": -0.5026125005557324,
+      "scaled_skew_from_prices": -0.5026126915813092,
+      "scaled_theoretical_limit": -0.5026114304783647
+    },
+    {
+      "seconds": 203.688264568474,
+      "skew_from_prices": -0.5026117513748168,
+      "skew_formula": -0.5026116979972083,
+      "scaled_skew_from_prices": -0.5026117513748168,
+      "scaled_theoretical_limit": -0.5026114304783647
+    },
+    {
+      "seconds": 50.9220661421185,
+      "skew_from_prices": -0.5026093096119227,
+      "skew_formula": -0.5026114973580444,
+      "scaled_skew_from_prices": -0.5026093096119227,
+      "scaled_theoretical_limit": -0.5026114304783647
+    },
+    {
+      "seconds": 12.730516535529626,
+      "skew_from_prices": -0.5026140598990168,
+      "skew_formula": -0.5026114471982827,
+      "scaled_skew_from_prices": -0.5026140598990168,
+      "scaled_theoretical_limit": -0.5026114304783647
+    },
+    {
+      "seconds": 3.1826291338824064,
+      "skew_from_prices": -0.5026136239245345,
+      "skew_formula": -0.5026114346583441,
+      "scaled_skew_from_prices": -0.5026136239245345,
+      "scaled_theoretical_limit": -0.5026114304783647
+    },
+    {
+      "seconds": 0.7956572834706016,
+      "skew_from_prices": -0.5026170907516797,
+      "skew_formula": -0.5026114315233595,
+      "scaled_skew_from_prices": -0.5026170907516797,
+      "scaled_theoretical_limit": -0.5026114304783647
+    },
+    {
+      "seconds": 0.1989143208676504,
+      "skew_from_prices": -0.5022557439174975,
+      "skew_formula": -0.5026114307396135,
+      "scaled_skew_from_prices": -0.5022557439174975,
+      "scaled_theoretical_limit": -0.5026114304783647
+    }
+  ],
+  "test_rmse_points": 78.66020781181192,
+  "test_skews": [
+    {
+      "series": "202611W4",
+      "n": 6,
+      "tenor_days": 0.9895833333333333,
+      "market_skew": -0.6466277581520735,
+      "model_skew": -0.5053905492193282
+    }
+  ],
+  "quoted_prices_with_identical_cents": 176,
+  "skew_gain_vs_EtenduEcheances": [
+    {
+      "series": "202611W4",
+      "n": 6,
+      "tenor_days": 0.9895833333333333,
+      "market_skew": -0.6466277581520735,
+      "model_skew": -0.5053905492193282,
+      "previous_model": "EtenduEcheances",
+      "error_before": 0.8376879098892599,
+      "error_after": 0.14123720893274527,
+      "relative_reduction": 0.8313963860939375
+    }
+  ],
+  "vanilla_witnesses": {
+    "train": {
+      "n": 134,
+      "max_delta_points": 3.9423559471141516,
+      "max_delta_in_half_spreads": 0.02102589838471876,
+      "zero_spread_count": 0,
+      "zero_spread_max_delta_points": null,
+      "within_one_halfspread": 134,
+      "both_in_actual_book": 98,
+      "rmse_points": [
+        35.59065453401134,
+        35.65125097653827
+      ],
+      "in_book_count": [
+        98,
+        98
+      ]
+    },
+    "test": {
+      "n": 42,
+      "max_delta_points": 15.538937192002777,
+      "max_delta_in_half_spreads": 0.37551291305194356,
+      "zero_spread_count": 0,
+      "zero_spread_max_delta_points": null,
+      "within_one_halfspread": 42,
+      "both_in_actual_book": 25,
+      "rmse_points": [
+        77.57477818656598,
+        78.6602078075073
+      ],
+      "in_book_count": [
+        25,
+        25
+      ]
+    }
+  },
+  "minimum_extra_halfspreads_train": [
+    59.24289947617799,
+    59.23823103407389
+  ],
+  "design": {
+    "selected": {
+      "window_days": 3.25,
+      "guaranteed_half_width_below": 0.0006507550238182508,
+      "directional_thresholds": [
+        0.0006507550238182508,
+        0.0006954070250658913
+      ]
+    },
+    "grid": [
+      {
+        "window_days": 0.25,
+        "guaranteed_half_width_below": 1.706353585064948e-06,
+        "directional_thresholds": [
+          1.706353585064948e-06,
+          2.1957552494995512e-06
+        ]
+      },
+      {
+        "window_days": 0.5,
+        "guaranteed_half_width_below": 1.1818152788190958e-05,
+        "directional_thresholds": [
+          1.1818152788190958e-05,
+          1.4912207231415832e-05
+        ]
+      },
+      {
+        "window_days": 0.75,
+        "guaranteed_half_width_below": 3.451781810460676e-05,
+        "directional_thresholds": [
+          3.451781810460676e-05,
+          4.274230029150126e-05
+        ]
+      },
+      {
+        "window_days": 1.0,
+        "guaranteed_half_width_below": 7.078060480107123e-05,
+        "directional_thresholds": [
+          7.078060480107123e-05,
+          8.607812520584362e-05
+        ]
+      },
+      {
+        "window_days": 1.25,
+        "guaranteed_half_width_below": 0.00011954770223777463,
+        "directional_thresholds": [
+          0.00011954770223777463,
+          0.00014289640036821823
+        ]
+      },
+      {
+        "window_days": 1.5,
+        "guaranteed_half_width_below": 0.00017858026839816135,
+        "directional_thresholds": [
+          0.00017858026839816135,
+          0.00020996519754472325
+        ]
+      },
+      {
+        "window_days": 1.75,
+        "guaranteed_half_width_below": 0.0002450671463952343,
+        "directional_thresholds": [
+          0.0002450671463952343,
+          0.00028363426024464355
+        ]
+      },
+      {
+        "window_days": 2.0,
+        "guaranteed_half_width_below": 0.0003160441603798397,
+        "directional_thresholds": [
+          0.0003160441603798397,
+          0.0003603295321822962
+        ]
+      },
+      {
+        "window_days": 2.25,
+        "guaranteed_half_width_below": 0.0003886709308416044,
+        "directional_thresholds": [
+          0.0003886709308416044,
+          0.0004368409490435852
+        ]
+      },
+      {
+        "window_days": 2.5,
+        "guaranteed_half_width_below": 0.00046040150996428026,
+        "directional_thresholds": [
+          0.00046040150996428026,
+          0.0005104687479212501
+        ]
+      },
+      {
+        "window_days": 2.75,
+        "guaranteed_half_width_below": 0.0005290773612860978,
+        "directional_thresholds": [
+          0.0005290773612860978,
+          0.0005790756720566506
+        ]
+      },
+      {
+        "window_days": 3.0,
+        "guaranteed_half_width_below": 0.000592964933867528,
+        "directional_thresholds": [
+          0.000592964933867528,
+          0.0006410790800560346
+        ]
+      },
+      {
+        "window_days": 3.25,
+        "guaranteed_half_width_below": 0.0006507550238182508,
+        "directional_thresholds": [
+          0.0006507550238182508,
+          0.0006954070250658913
+        ]
+      }
+    ]
+  },
+  "synthetic_experiments": [
+    {
+      "book": {
+        "kind": "synthetic",
+        "source": "Simulation conditionnelle du noyau affine, courbe sans bruit au milieu",
+        "asof": "2026-11-24T13:45:00+08:00",
+        "underlying": "TAIEX",
+        "unit": "annualized_variance_decimal",
+        "payoff": "continuous_log_quadratic_variation",
+        "independent": true,
+        "simulation_truth_per_year": 104.8,
+        "half_width": 0.0001,
+        "windows": [
+          {
+            "start": "2026-11-24T13:45:00+08:00",
+            "end": "2026-11-27T19:45:00+08:00",
+            "bid": "0.54862920808613",
+            "ask": "0.54882920808613"
+          },
+          {
+            "start": "2026-11-27T19:45:00+08:00",
+            "end": "2026-12-01T01:45:00+08:00",
+            "bid": "0.31258979738166",
+            "ask": "0.31278979738166"
+          },
+          {
+            "start": "2026-12-01T01:45:00+08:00",
+            "end": "2026-12-04T07:45:00+08:00",
+            "bid": "0.21909239424072",
+            "ask": "0.21929239424072"
+          },
+          {
+            "start": "2026-12-04T07:45:00+08:00",
+            "end": "2026-12-07T13:45:00+08:00",
+            "bid": "0.18166672995766",
+            "ask": "0.18186672995766"
+          }
+        ]
+      },
+      "interval": {
+        "status": "interval",
+        "q_exact": [
+          "54515935382863100529506610598302550334214327506780702372288306411962/140015384499695171817623420802917939019942911510857997603389507794181",
+          "55310980031755327973360884958999381217460610217543628921208306411962/139220339850802944373769146442221108136696628800095071054469507794181"
+        ],
+        "q_open": [
+          false,
+          false
+        ],
+        "kappa_per_year": [
+          103.66970496871879,
+          105.93527012958059
+        ],
+        "kappa_open": [
+          false,
+          false
+        ],
+        "half_life_days": [
+          2.388238785768995,
+          2.440430605843044
+        ],
+        "kind": "synthetic",
+        "source": "Simulation conditionnelle du noyau affine, courbe sans bruit au milieu",
+        "asof": "2026-11-24T13:45:00+08:00",
+        "window_days": 3.25,
+        "slow_multiplier": "0.9876116222305686096356859017420772081157067769073163723",
+        "fixed_slow_rate": 1.4,
+        "candidates": {
+          "104.8": true,
+          "120.0": false
+        }
+      }
+    },
+    {
+      "book": {
+        "kind": "synthetic",
+        "source": "Simulation conditionnelle du noyau affine, courbe sans bruit au milieu",
+        "asof": "2026-11-24T13:45:00+08:00",
+        "underlying": "TAIEX",
+        "unit": "annualized_variance_decimal",
+        "payoff": "continuous_log_quadratic_variation",
+        "independent": true,
+        "simulation_truth_per_year": 120.0,
+        "half_width": 0.0001,
+        "windows": [
+          {
+            "start": "2026-11-24T13:45:00+08:00",
+            "end": "2026-11-27T19:45:00+08:00",
+            "bid": "0.52733222317154",
+            "ask": "0.52753222317154"
+          },
+          {
+            "start": "2026-11-27T19:45:00+08:00",
+            "end": "2026-12-01T01:45:00+08:00",
+            "bid": "0.28599471270249",
+            "ask": "0.28619471270249"
+          },
+          {
+            "start": "2026-12-01T01:45:00+08:00",
+            "end": "2026-12-04T07:45:00+08:00",
+            "bid": "0.20237361614777",
+            "ask": "0.20257361614777"
+          },
+          {
+            "start": "2026-12-04T07:45:00+08:00",
+            "end": "2026-12-07T13:45:00+08:00",
+            "bid": "0.17294103516905",
+            "ask": "0.17314103516905"
+          }
+        ]
+      },
+      "interval": {
+        "status": "interval",
+        "q_exact": [
+          "52755063517939917202746097772180073431997423030180685482036578842256/155124155989151419262813786198504463288140921250990961055951717427315",
+          "53550108166832144646600372132876904315243705740943612030956578842256/154329111340259191818959511837807632404894638540228034507031717427315"
+        ],
+        "q_open": [
+          false,
+          false
+        ],
+        "kappa_per_year": [
+          118.87427724453934,
+          121.13126340933218
+        ],
+        "kappa_open": [
+          false,
+          false
+        ],
+        "half_life_days": [
+          2.0886327260488935,
+          2.1282881946270837
+        ],
+        "kind": "synthetic",
+        "source": "Simulation conditionnelle du noyau affine, courbe sans bruit au milieu",
+        "asof": "2026-11-24T13:45:00+08:00",
+        "window_days": 3.25,
+        "slow_multiplier": "0.9876116222305686096356859017420772081157067769073163723",
+        "fixed_slow_rate": 1.4,
+        "candidates": {
+          "104.8": false,
+          "120.0": true
+        }
+      }
+    },
+    {
+      "book": {
+        "kind": "synthetic",
+        "source": "Simulation conditionnelle du noyau affine, courbe sans bruit au milieu",
+        "asof": "2026-11-24T13:45:00+08:00",
+        "underlying": "TAIEX",
+        "unit": "annualized_variance_decimal",
+        "payoff": "continuous_log_quadratic_variation",
+        "independent": true,
+        "simulation_truth_per_year": 104.8,
+        "half_width": 0.01,
+        "windows": [
+          {
+            "start": "2026-11-24T13:45:00+08:00",
+            "end": "2026-11-27T19:45:00+08:00",
+            "bid": "0.53872920808613",
+            "ask": "0.55872920808613"
+          },
+          {
+            "start": "2026-11-27T19:45:00+08:00",
+            "end": "2026-12-01T01:45:00+08:00",
+            "bid": "0.30268979738166",
+            "ask": "0.32268979738166"
+          },
+          {
+            "start": "2026-12-01T01:45:00+08:00",
+            "end": "2026-12-04T07:45:00+08:00",
+            "bid": "0.20919239424072",
+            "ask": "0.22919239424072"
+          },
+          {
+            "start": "2026-12-04T07:45:00+08:00",
+            "end": "2026-12-07T13:45:00+08:00",
+            "bid": "0.17176672995766",
+            "ask": "0.19176672995766"
+          }
+        ]
+      },
+      "interval": {
+        "status": "interval",
+        "q_exact": [
+          "15161225262697842058720029743809421613523333324015838200748306411962/179370094619860430288410001657411067740633905693622861774929507794181",
+          "94665690151920586444147465813492509938151604400308493092748306411962/99865629730637685902982565587727979416005634617330206882929507794181"
+        ],
+        "q_open": [
+          false,
+          false
+        ],
+        "kappa_per_year": [
+          6.005535425913958,
+          277.4797429591219
+        ],
+        "kappa_open": [
+          false,
+          false
+        ],
+        "half_life_days": [
+          0.9117736603268066,
+          42.12758779386888
+        ],
+        "kind": "synthetic",
+        "source": "Simulation conditionnelle du noyau affine, courbe sans bruit au milieu",
+        "asof": "2026-11-24T13:45:00+08:00",
+        "window_days": 3.25,
+        "slow_multiplier": "0.9876116222305686096356859017420772081157067769073163723",
+        "fixed_slow_rate": 1.4,
+        "candidates": {
+          "104.8": true,
+          "120.0": true
+        }
+      }
+    }
+  ],
+  "independent_market_variance_observations": 0,
+  "external_interval": {
+    "status": "interval",
+    "q_exact": [
+      "54515935382863100529506610598302550334214327506780702372288306411962/140015384499695171817623420802917939019942911510857997603389507794181",
+      "55310980031755327973360884958999381217460610217543628921208306411962/139220339850802944373769146442221108136696628800095071054469507794181"
+    ],
+    "q_open": [
+      false,
+      false
+    ],
+    "kappa_per_year": [
+      103.66970496871879,
+      105.93527012958059
+    ],
+    "kappa_open": [
+      false,
+      false
+    ],
+    "half_life_days": [
+      2.388238785768995,
+      2.440430605843044
+    ],
+    "kind": "synthetic",
+    "source": "Simulation conditionnelle du noyau affine, courbe sans bruit au milieu",
+    "asof": "2026-11-24T13:45:00+08:00",
+    "window_days": 3.25,
+    "slow_multiplier": "0.9876116222305686096356859017420772081157067769073163723",
+    "fixed_slow_rate": 1.4,
+    "candidates": {
+      "104.8": true,
+      "120.0": false
+    }
+  },
+  "physical_forward_witness": {
+    "parameters": {
+      "v_s": 0.1402237161794911,
+      "theta_s": 0.04999999999999994,
+      "kappa_s": 1.4,
+      "xi_s": 3.955842802690211,
+      "rho_s": -0.23981987663086468,
+      "v_f": 0.5090219713926851,
+      "theta_f": 0.017999999999999988,
+      "kappa_f": 104.80248754914969,
+      "xi_f": 0.7999999999999997,
+      "rho_f": -0.75,
+      "C": 0.0,
+      "Y": 1.5,
+      "G": 18.0,
+      "ell": 42.59774696945191,
+      "eta": 20.0,
+      "event_sd": 0.008
+    },
+    "predicted_window_rates": [
+      0.5487255771163733,
+      0.3126849959209281,
+      0.2191891790125664,
+      0.18176494355086367
+    ],
+    "max_book_violation": 0.0,
+    "representative_kappa": 104.80248754914969,
+    "test_rmse_points": 83.44719846949715
+  }
+}

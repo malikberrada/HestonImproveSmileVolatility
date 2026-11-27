@@ -1,0 +1,26 @@
+2026-11-27T01:00:08+00:00 Chargement du moteur [----------------] 0/1 (0%) | 0s | CuPy / NVRTC
+2026-11-27T01:00:09+00:00 Chargement du moteur [----------------] 0/1 (0%) | 1s | CuPy / NVRTC
+2026-11-27T01:00:10+00:00 Chargement du moteur [################] 1/1 (100%) | 2s | ETA ~0s | NVIDIA GeForce RTX 3090 (sm_86) | CuPy 14.2.0
+2026-11-27T01:00:12+00:00 Recalibrage interne 1/3 [----------------] 0/1 (0%) | 0s | deux vitesses, mêmes strikes exclus des deux séances
+2026-11-27T01:00:12+00:00 Recalibrage interne 1/3 [----------------] 0/1 (0%) | 0s | deux vitesses, mêmes strikes exclus des deux séances
+2026-11-27T01:00:12+00:00 Recalibrage interne 1/3 [################] 1/1 (100%) | 1s | ETA ~0s | prévisions hors pli enregistrées
+2026-11-27T01:00:12+00:00 Recalibrage interne 2/3 [----------------] 0/1 (0%) | 0s | deux vitesses, mêmes strikes exclus des deux séances
+2026-11-27T01:00:13+00:00 Recalibrage interne 2/3 [################] 1/1 (100%) | 1s | ETA ~0s | prévisions hors pli enregistrées
+2026-11-27T01:00:13+00:00 Recalibrage interne 3/3 [----------------] 0/1 (0%) | 0s | deux vitesses, mêmes strikes exclus des deux séances
+2026-11-27T01:00:13+00:00 Recalibrage interne 3/3 [################] 1/1 (100%) | 1s | ETA ~0s | prévisions hors pli enregistrées
+2026-11-27T01:00:13+00:00 Recalibrage des cinq variantes sur les strikes d’apprentissage [----------------] 0/1 (0%) | 0s | 
+2026-11-27T01:00:14+00:00 Recalibrage des cinq variantes sur les strikes d’apprentissage [################] 1/1 (100%) | 0s | ETA ~0s | surfaces et paramètres estimés
+2026-11-27T01:00:14+00:00 Choix local et raccord en strike [----------------] 0/1 (0%) | 0s | carnets réservés masqués
+2026-11-27T01:00:14+00:00 Choix local et raccord en strike [################] 1/1 (100%) | 0s | ETA ~0s | prévisions gelées
+2026-11-27T01:00:14+00:00 Profil des prix et demi-vies par contrat [----------------] 0/42 (0%) | 0s | budgets globaux et locaux symétriques
+2026-11-27T01:00:15+00:00 Profil des prix et demi-vies par contrat [#---------------] 5/42 (12%) | 0s | ETA ~3s | 202611F4 C 44000
+2026-11-27T01:00:15+00:00 Profil des prix et demi-vies par contrat [##--------------] 7/42 (17%) | 1s | ETA ~3s | 202611W4 P 38500
+2026-11-27T01:00:15+00:00 Profil des prix et demi-vies par contrat [####------------] 12/42 (29%) | 1s | ETA ~2s | 202611W4 C 40900
+2026-11-27T01:00:16+00:00 Profil des prix et demi-vies par contrat [######----------] 17/42 (40%) | 1s | ETA ~2s | 202611W4 C 42450
+2026-11-27T01:00:16+00:00 Profil des prix et demi-vies par contrat [########--------] 22/42 (52%) | 2s | ETA ~2s | 202611W4 C 43650
+2026-11-27T01:00:16+00:00 Profil des prix et demi-vies par contrat [##########------] 27/42 (64%) | 2s | ETA ~1s | 202612 P 38500
+2026-11-27T01:00:17+00:00 Profil des prix et demi-vies par contrat [############----] 32/42 (76%) | 3s | ETA ~1s | 202612 C 44800
+2026-11-27T01:00:17+00:00 Profil des prix et demi-vies par contrat [##############--] 37/42 (88%) | 3s | ETA ~0s | 202612 C 49000
+2026-11-27T01:00:18+00:00 Profil des prix et demi-vies par contrat [###############-] 41/42 (98%) | 3s | ETA ~0s | 202701 C 50000
+2026-11-27T01:00:18+00:00 Profil des prix et demi-vies par contrat [################] 42/42 (100%) | 3s | ETA ~0s | 202701 C 50500
+2026-11-27T01:00:18+00:00 Terminé [################] 1/1 (100%) | 4s | ETA ~0s | résultats écrits

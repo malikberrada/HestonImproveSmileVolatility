@@ -1,0 +1,349 @@
+{
+  "audit": {
+    "date": "2026-11-24",
+    "trading_session": "regular",
+    "asof": "2026-11-24T13:45:00+08:00",
+    "raw_options_sha256": "ebbf18f2f1d38e4106466b94febae36f17439a4a537946b60c83e1c2d2f9d366",
+    "raw_futures_sha256": "69bbd2cd303c184902f73c8ec5d24af926fec2bfe841f361490b3348818f955e",
+    "raw_records": 14270,
+    "counts": {
+      "regular_txo": 3720,
+      "invalid_book": 3151
+    },
+    "series": [
+      {
+        "series": "202611F4",
+        "positive_books": 84,
+        "expiry": "2026-11-27",
+        "train_parity_pairs": 3,
+        "forward": 40867.63351592868,
+        "forward_source": "train_parity",
+        "discount": 0.9998362006311936,
+        "event_exposure": 0.0,
+        "eligible_train": 8,
+        "eligible_test": 5,
+        "matched_futures_settlement": null
+      },
+      {
+        "series": "202611W4",
+        "positive_books": 276,
+        "expiry": "2026-11-25",
+        "train_parity_pairs": 48,
+        "forward": 40791.032047101726,
+        "forward_source": "train_parity",
+        "discount": 0.9999457777257884,
+        "event_exposure": 0.0,
+        "eligible_train": 86,
+        "eligible_test": 17,
+        "matched_futures_settlement": 40231.0
+      },
+      {
+        "series": "202612",
+        "positive_books": 161,
+        "expiry": "2026-12-16",
+        "train_parity_pairs": 4,
+        "forward": 41011.21769121859,
+        "forward_source": "train_parity",
+        "discount": 0.9987958169351985,
+        "event_exposure": 1.0,
+        "eligible_train": 34,
+        "eligible_test": 16,
+        "matched_futures_settlement": 40324.0
+      },
+      {
+        "series": "202612F1",
+        "positive_books": 1,
+        "expiry": "2026-12-04",
+        "train_parity_pairs": 0,
+        "excluded": "forward indisponible"
+      },
+      {
+        "series": "202612W1",
+        "positive_books": 28,
+        "expiry": "2026-12-02",
+        "train_parity_pairs": 2,
+        "forward": 40191.0,
+        "forward_source": "MTX_settlement",
+        "discount": 0.9995623104259127,
+        "event_exposure": 0.0,
+        "eligible_train": 5,
+        "eligible_test": 0,
+        "matched_futures_settlement": 40191.0
+      },
+      {
+        "series": "202701",
+        "positive_books": 10,
+        "expiry": "2027-01-20",
+        "train_parity_pairs": 0,
+        "forward": 40464.0,
+        "forward_source": "TX_settlement",
+        "discount": 0.9968821537142623,
+        "event_exposure": 1.0,
+        "eligible_train": 1,
+        "eligible_test": 4,
+        "matched_futures_settlement": 40464.0
+      },
+      {
+        "series": "202702",
+        "positive_books": 0,
+        "expiry": "2027-02-17",
+        "train_parity_pairs": 0,
+        "forward": 40606.0,
+        "forward_source": "TX_settlement",
+        "discount": 0.9953538633708074,
+        "event_exposure": 2.0,
+        "eligible_train": 0,
+        "eligible_test": 0,
+        "matched_futures_settlement": 40606.0,
+        "excluded": "aucun contrat admissible"
+      },
+      {
+        "series": "202703",
+        "positive_books": 2,
+        "expiry": "2027-03-17",
+        "train_parity_pairs": 0,
+        "forward": 40766.0,
+        "forward_source": "TX_settlement",
+        "discount": 0.9938279160037667,
+        "event_exposure": 2.1848958333333335,
+        "eligible_train": 0,
+        "eligible_test": 0,
+        "matched_futures_settlement": 40766.0,
+        "excluded": "aucun contrat admissible"
+      },
+      {
+        "series": "202706",
+        "positive_books": 7,
+        "expiry": "2027-06-16",
+        "train_parity_pairs": 0,
+        "forward": 40856.0,
+        "forward_source": "TX_settlement",
+        "discount": 0.988884724867116,
+        "event_exposure": 5.0,
+        "eligible_train": 0,
+        "eligible_test": 0,
+        "matched_futures_settlement": 40856.0,
+        "excluded": "aucun contrat admissible"
+      }
+    ]
+  },
+  "basis_names": [
+    "profile_grille",
+    "profile_affine",
+    "pilote_grille",
+    "pilote_affine",
+    "somme_variances_affine"
+  ],
+  "speeds": [
+    104.8,
+    120.0
+  ],
+  "half_days": [
+    2.4141099322937025,
+    2.108322674203167
+  ],
+  "risk_factor": 1.05,
+  "simplex_divisions": 10,
+  "num_candidates": 1001,
+  "n_cv": 133,
+  "n_test": 42,
+  "forecast_sha256": "70641d325a8cb9b3287b56652b2cd5519845253b416e6cc50cba548aa041663b",
+  "test_books_sha256": "ee3151958eeef49d23778330d9158854523aa77abeabb4a9610a885c6f27405a",
+  "train_counts": {
+    "day": 140,
+    "night": 79
+  },
+  "primary": {
+    "n": 42,
+    "both": 33,
+    "only_a": 0,
+    "only_b": 2,
+    "neither": 7,
+    "coverage": [
+      33,
+      35
+    ],
+    "rmse_points": [
+      79.66361237314035,
+      78.49218146934163
+    ],
+    "mean_distance_to_book_points": [
+      3.2419020624868997,
+      2.518274028401038
+    ]
+  },
+  "baseline": {
+    "n": 42,
+    "both": 34,
+    "only_a": 0,
+    "only_b": 0,
+    "neither": 8,
+    "coverage": [
+      34,
+      34
+    ],
+    "rmse_points": [
+      78.55171909896087,
+      79.55476282906515
+    ],
+    "mean_distance_to_book_points": [
+      3.0978525656387035,
+      2.726255941966153
+    ]
+  },
+  "global_weights": [
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+  ],
+  "global": {
+    "n": 42,
+    "both": 33,
+    "only_a": 0,
+    "only_b": 3,
+    "neither": 6,
+    "coverage": [
+      33,
+      36
+    ],
+    "rmse_points": [
+      81.20340410998858,
+      77.16090234067616
+    ],
+    "mean_distance_to_book_points": [
+      3.313283658212108,
+      2.5591803074388357
+    ]
+  },
+  "global_choice": {
+    "eligible": 41,
+    "validated_reward": 0.040816326530612235,
+    "risk": [
+      [
+        1.3721320595697422,
+        0.7736498247820324
+      ],
+      [
+        1.3320432649612304,
+        0.730568480508683
+      ]
+    ],
+    "reference_risk": [
+      [
+        1.3607462939485377,
+        0.7564205589224003
+      ],
+      [
+        1.3410285406858997,
+        0.7382658947686359
+      ]
+    ]
+  },
+  "shape": {
+    "a": {
+      "bounds": 0,
+      "monotone_or_vertical_spread": 0,
+      "convexity": 0
+    },
+    "b": {
+      "bounds": 0,
+      "monotone_or_vertical_spread": 0,
+      "convexity": 0
+    }
+  },
+  "original_both": {
+    "both": 23,
+    "neither": 1,
+    "only_b": 1
+  },
+  "original_both_possible_margin": 1,
+  "closer": {
+    "unresolved": 33,
+    "b": 8,
+    "a": 1
+  },
+  "closer_raw": {
+    "unresolved": 34,
+    "b": 7,
+    "a": 1
+  },
+  "closer_robust": {
+    "unresolved": 36,
+    "b": 5,
+    "a": 1
+  },
+  "closer_archives": {
+    "unresolved": 40,
+    "b": 2
+  },
+  "robust": {
+    "unresolved": 42
+  },
+  "possible_margin": 3,
+  "exclusive_with_margin": 1,
+  "by_series": {
+    "202611F4": {
+      "both": 4,
+      "neither": 1
+    },
+    "202611W4": {
+      "neither": 1,
+      "both": 16
+    },
+    "202612": {
+      "neither": 3,
+      "both": 11,
+      "only_b": 2
+    },
+    "202701": {
+      "both": 2,
+      "neither": 2
+    }
+  },
+  "skews": {
+    "local_a": [
+      {
+        "series": "202611W4",
+        "n": 6,
+        "tenor_days": 0.9895833333333333,
+        "market_skew": -0.6466277581520735,
+        "model_skew": -1.094837537342138
+      }
+    ],
+    "local_b": [
+      {
+        "series": "202611W4",
+        "n": 6,
+        "tenor_days": 0.9895833333333333,
+        "market_skew": -0.6466277581520735,
+        "model_skew": -1.0728230186465502
+      }
+    ],
+    "profile_a": [
+      {
+        "series": "202611W4",
+        "n": 6,
+        "tenor_days": 0.9895833333333333,
+        "market_skew": -0.6466277581520735,
+        "model_skew": -1.0727287556382652
+      }
+    ],
+    "profile_b": [
+      {
+        "series": "202611W4",
+        "n": 6,
+        "tenor_days": 0.9895833333333333,
+        "market_skew": -0.6466277581520735,
+        "model_skew": -1.0738709804318718
+      }
+    ]
+  },
+  "mark_certificates": {
+    "202611F4": true,
+    "202611W4": true,
+    "202612": true,
+    "202701": true
+  }
+}

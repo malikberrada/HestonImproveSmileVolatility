@@ -1,0 +1,13 @@
+{
+  "file": "20241115_futures.csv.gz",
+  "trading_date": "2024-11-15",
+  "sha256_uncompressed": "168814667736745df0774c16e8e95b976e4b3f671e9cc3bda5e10e20ae2313b7",
+  "records": 2118,
+  "resource": "https://www.taifex.com.tw/data_gov/taifex_open_data.asp?data_name=DailyMarketReportFut",
+  "catalog": "https://data.gov.tw/en/datasets/11319",
+  "license": "https://data.gov.tw/en/license",
+  "provider": "Securities and Futures Bureau, Financial Supervisory Commission / Taiwan Futures Exchange",
+  "retrieved_utc": "2026-11-25T03:43:41+00:00",
+  "archive_replay": "https://web.archive.org/web/20241117151236id_/https://www.taifex.com.tw/data_gov/taifex_open_data.asp?data_name=DailyMarketReportFut",
+  "cdx_sha1_base32": "B2LOFA375XBX6YBW5UQXEOAQRB5HE2SD"
+}

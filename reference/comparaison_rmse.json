@@ -1,0 +1,256 @@
+{
+  "2024-11-15": {
+    "all": {
+      "n": 40,
+      "rmse_points": {
+        "Heston": 35.15696787552489,
+        "EtenduReg": 27.2181451751187,
+        "EtenduEcheances": 26.16828963962571,
+        "EtenduHorloges": 26.92161879971119,
+        "EtenduCotations": 26.92161879971119,
+        "HestonReglements": 31.6162089799368,
+        "EtenduReg_legacy": 27.973844739345065
+      }
+    },
+    "gain_vs_heston_points": 7.938822700406192,
+    "reduction_vs_heston_pct": 22.581079029664945,
+    "books_and_forwards_sha256": "754c946b740b1a28279a4b5af058a7d7c729c083098f33970273ed4c15f66b48",
+    "per_expiry": {
+      "2024-11-20": {
+        "n": 23,
+        "rmse_points": {
+          "Heston": 3.6143903415479466,
+          "EtenduReg": 2.312742975937092,
+          "EtenduEcheances": 2.046527027653337,
+          "EtenduHorloges": 1.7372087551674493,
+          "EtenduCotations": 1.7372087551674493,
+          "HestonReglements": 1.9991790721937819,
+          "EtenduReg_legacy": 1.508017155748259
+        }
+      },
+      "2024-11-27": {
+        "n": 9,
+        "rmse_points": {
+          "Heston": 29.725156513463048,
+          "EtenduReg": 16.843318040340428,
+          "EtenduEcheances": 14.977923570837039,
+          "EtenduHorloges": 16.133418824116095,
+          "EtenduCotations": 16.133418824116095,
+          "HestonReglements": 24.36895832435401,
+          "EtenduReg_legacy": 19.124674593625183
+        }
+      },
+      "2024-12-18": {
+        "n": 7,
+        "rmse_points": {
+          "Heston": 75.55486033990115,
+          "EtenduReg": 61.80007027786548,
+          "EtenduEcheances": 60.03212634923192,
+          "EtenduHorloges": 61.46909758798648,
+          "EtenduCotations": 61.46909758798648,
+          "HestonReglements": 70.02490456915721,
+          "EtenduReg_legacy": 63.029265522944485
+        }
+      },
+      "2025-01-15": {
+        "n": 1,
+        "rmse_points": {
+          "Heston": 35.04290213381614,
+          "EtenduReg": 14.901612710174277,
+          "EtenduEcheances": 6.986266663610991,
+          "EtenduHorloges": 11.392815690683847,
+          "EtenduCotations": 11.392815690683847,
+          "HestonReglements": 14.91429960190726,
+          "EtenduReg_legacy": 12.187621861186926
+        }
+      }
+    },
+    "excluding_one_expiry": {
+      "2024-11-20": {
+        "n": 17,
+        "rmse_points": {
+          "Heston": 53.76420622363744,
+          "EtenduReg": 41.663974514088395,
+          "EtenduEcheances": 40.0696783046223,
+          "EtenduHorloges": 41.246412167620406,
+          "EtenduCotations": 41.246412167620406,
+          "HestonReglements": 48.441269668343146,
+          "EtenduReg_legacy": 42.87405284014524
+        }
+      },
+      "2024-11-27": {
+        "n": 31,
+        "rmse_points": {
+          "Heston": 36.58319340911876,
+          "EtenduReg": 29.555754206126004,
+          "EtenduEcheances": 28.60866750913152,
+          "EtenduHorloges": 29.319352590049785,
+          "EtenduCotations": 29.319352590049785,
+          "HestonReglements": 33.42723037275706,
+          "EtenduReg_legacy": 30.058899693999095
+        }
+      },
+      "2024-12-18": {
+        "n": 33,
+        "rmse_points": {
+          "Heston": 16.949780691487117,
+          "EtenduReg": 9.371711571160388,
+          "EtenduEcheances": 8.098226420984735,
+          "EtenduHorloges": 8.776332919413687,
+          "EtenduCotations": 8.776332919413687,
+          "HestonReglements": 13.095194574421264,
+          "EtenduReg_legacy": 10.287711695242944
+        }
+      },
+      "2025-01-15": {
+        "n": 39,
+        "rmse_points": {
+          "Heston": 35.159887772226654,
+          "EtenduReg": 27.461413025809307,
+          "EtenduEcheances": 26.47803510829045,
+          "EtenduHorloges": 27.203481160395928,
+          "EtenduCotations": 27.203481160395928,
+          "HestonReglements": 31.929790959471354,
+          "EtenduReg_legacy": 28.262914657890132
+        }
+      }
+    },
+    "matches_fit_with_masked_outer_books": true,
+    "expiry_wins_vs_heston": {
+      "EtenduEcheances": 4,
+      "EtenduHorloges": 4,
+      "EtenduCotations": 4,
+      "HestonReglements": 4
+    },
+    "number_of_expiries": 4,
+    "expiry_model_reduction_vs_heston_pct": 25.567273798252664,
+    "matches_locked_expiry_model": true
+  },
+  "2026-11-24": {
+    "all": {
+      "n": 42,
+      "rmse_points": {
+        "Heston": 114.28527854081075,
+        "EtenduReg": 81.48159822610542,
+        "EtenduEcheances": 78.50986368694711,
+        "EtenduHorloges": 79.12455052131497,
+        "EtenduCotations": 78.67231394119607,
+        "HestonReglements": 122.07191184379586,
+        "EtenduReg_legacy": 130.18398528493816
+      }
+    },
+    "gain_vs_heston_points": 32.80368031470533,
+    "reduction_vs_heston_pct": 28.703329714501496,
+    "books_and_forwards_sha256": "e2e644f847e900e41c29ffdad803d1f04afce24f7f119ba4599ba1f32c72ad54",
+    "per_expiry": {
+      "2026-11-25": {
+        "n": 17,
+        "rmse_points": {
+          "Heston": 36.11900967651296,
+          "EtenduReg": 23.82087839284529,
+          "EtenduEcheances": 18.582456443816795,
+          "EtenduHorloges": 21.24418600766787,
+          "EtenduCotations": 18.833770426528424,
+          "HestonReglements": 22.881920652722513,
+          "EtenduReg_legacy": 36.88877766829617
+        }
+      },
+      "2026-11-27": {
+        "n": 5,
+        "rmse_points": {
+          "Heston": 44.80068326014671,
+          "EtenduReg": 63.81225255963692,
+          "EtenduEcheances": 30.278911198623188,
+          "EtenduHorloges": 35.29653763633188,
+          "EtenduCotations": 65.94744569408951,
+          "HestonReglements": 53.8382773243828,
+          "EtenduReg_legacy": 46.87373888333577
+        }
+      },
+      "2026-12-16": {
+        "n": 16,
+        "rmse_points": {
+          "Heston": 93.86099257821354,
+          "EtenduReg": 74.39382716691978,
+          "EtenduEcheances": 74.19301727541672,
+          "EtenduHorloges": 82.78748543228849,
+          "EtenduCotations": 66.94506113452022,
+          "HestonReglements": 91.65351654463902,
+          "EtenduReg_legacy": 107.2823845952585
+        }
+      },
+      "2027-01-20": {
+        "n": 4,
+        "rmse_points": {
+          "Heston": 306.3477010934493,
+          "EtenduReg": 200.18183687583044,
+          "EtenduEcheances": 200.21962393518254,
+          "EtenduHorloges": 186.67303941680728,
+          "EtenduCotations": 200.29372956942134,
+          "HestonReglements": 342.07659842030995,
+          "EtenduReg_legacy": 351.2617794241305
+        }
+      }
+    },
+    "excluding_one_expiry": {
+      "2026-11-25": {
+        "n": 25,
+        "rmse_points": {
+          "Heston": 145.10538746829832,
+          "EtenduReg": 103.76938921903034,
+          "EtenduEcheances": 100.60006253491868,
+          "EtenduHorloges": 101.0498503379837,
+          "EtenduCotations": 100.781327586426,
+          "HestonReglements": 157.09414639552938,
+          "EtenduReg_legacy": 165.97316029195338
+        }
+      },
+      "2026-11-27": {
+        "n": 37,
+        "rmse_points": {
+          "Heston": 120.64373947147358,
+          "EtenduReg": 83.58334856063286,
+          "EtenduEcheances": 82.9026591235796,
+          "EtenduHorloges": 83.29691940587718,
+          "EtenduCotations": 80.2372591937683,
+          "HestonReglements": 128.544068502353,
+          "EtenduReg_legacy": 137.62707190198094
+        }
+      },
+      "2026-12-16": {
+        "n": 26,
+        "rmse_points": {
+          "Heston": 125.20891320325556,
+          "EtenduReg": 85.55193459789724,
+          "EtenduEcheances": 81.05218742341309,
+          "EtenduHorloges": 76.78363329491893,
+          "EtenduCotations": 85.0894836291894,
+          "HestonReglements": 137.4855651514569,
+          "EtenduReg_legacy": 142.45895229652032
+        }
+      },
+      "2027-01-20": {
+        "n": 38,
+        "rmse_points": {
+          "Heston": 67.50664481277379,
+          "EtenduReg": 55.85636287984171,
+          "EtenduEcheances": 50.91994594278743,
+          "EtenduHorloges": 57.023050329616176,
+          "EtenduCotations": 51.165796752192826,
+          "HestonReglements": 64.44082822802754,
+          "EtenduReg_legacy": 75.78904071226988
+        }
+      }
+    },
+    "matches_fit_with_masked_outer_books": true,
+    "expiry_wins_vs_heston": {
+      "EtenduEcheances": 4,
+      "EtenduHorloges": 4,
+      "EtenduCotations": 3,
+      "HestonReglements": 2
+    },
+    "number_of_expiries": 4,
+    "expiry_model_reduction_vs_heston_pct": 31.303607350520124,
+    "matches_locked_expiry_model": true
+  }
+}

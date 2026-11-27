@@ -1,0 +1,13 @@
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.heston-bootstrap.lock
+/runs/
+/captures/
+/donnees_telechargees/
+/build/
+*.egg-info/
+.DS_Store
+Thumbs.db

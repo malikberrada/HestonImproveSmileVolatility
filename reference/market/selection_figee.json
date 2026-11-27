@@ -1,0 +1,115 @@
+{
+  "description": "EtenduReg calibrated after masking every outer TXO bid and ask, with training-only warm starts from the original unregularized fit.",
+  "warm_start_source_sha256": "85d8acd29441eb67fbdaaf3530bcdef42cb6d299164160092cf3d4b01faedfd7",
+  "estimator_source_sha256": "61bb856a07c7266e4fe1545bbaa162e0297dcbacb22c2bef808ebf75493543b4",
+  "candidates": [
+    [
+      0.1,
+      0.0
+    ],
+    [
+      0.1,
+      0.1
+    ],
+    [
+      0.1,
+      1.0
+    ],
+    [
+      0.1,
+      10.0
+    ],
+    [
+      0.1,
+      100.0
+    ],
+    [
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.1
+    ],
+    [
+      1.0,
+      1.0
+    ],
+    [
+      1.0,
+      10.0
+    ],
+    [
+      1.0,
+      100.0
+    ]
+  ],
+  "configuration": {
+    "backend": "cpu",
+    "threads": 6,
+    "order": 24,
+    "starts": 6,
+    "max_nfev": 160,
+    "seed": 20261125,
+    "rate": 0.02,
+    "window_days": 2.0,
+    "jump_share": 0.75
+  },
+  "dates": {
+    "2026-11-24": {
+      "train": 134,
+      "test_books_available": 0,
+      "masked_snapshot_uncompressed_sha256": "1cca8d34a6d52d4a72290c0267dbe02b32edd7ea867239d3bcf681a033b41871",
+      "lambda": 1.0,
+      "gamma": 100.0,
+      "pooled_cv_rmse_points": 51.440556678423754,
+      "train_market_loss": 1.8127687203326561,
+      "parameters": {
+        "v_s": 0.14634366072287353,
+        "theta_s": 0.12390017482723854,
+        "kappa_s": 4.981417472081391,
+        "xi_s": 4.342821335393246,
+        "rho_s": -0.22298889738198346,
+        "v_f": 0.5954883352374434,
+        "theta_f": 0.010509238379019356,
+        "kappa_f": 116.91060281783417,
+        "xi_f": 5.999999999999995,
+        "rho_f": -0.2919912975730309,
+        "C": 8.081960711094026e-11,
+        "Y": 1.4999997788348844,
+        "G": 18.0,
+        "ell": 4.023617398021336,
+        "eta": 20.0,
+        "event_sd": 0.005833195649375992
+      }
+    },
+    "2024-11-15": {
+      "train": 123,
+      "test_books_available": 0,
+      "masked_snapshot_uncompressed_sha256": "f5a5ea662d904dc9386a152cfd82ec6fe11d02675e5d43b9dbaafc54bf1c4749",
+      "lambda": 0.1,
+      "gamma": 10.0,
+      "pooled_cv_rmse_points": 16.31295861634502,
+      "train_market_loss": 0.35606946464409556,
+      "parameters": {
+        "v_s": 0.026332332454032638,
+        "theta_s": 0.17453996323671897,
+        "kappa_s": 0.2622693737680606,
+        "xi_s": 1.6369216909293405,
+        "rho_s": -0.9849999999984413,
+        "v_f": 0.00019999999999999985,
+        "theta_f": 0.0254126188393427,
+        "kappa_f": 87.00662144982304,
+        "xi_f": 1.7815321177580694,
+        "rho_f": 0.08506076381580374,
+        "C": 0.06210306260059459,
+        "Y": 1.2018996216210818,
+        "G": 18.0,
+        "ell": 10.01867930267515,
+        "eta": 20.0,
+        "event_sd": 0.00039252601481905123
+      }
+    }
+  },
+  "frozen_at_utc": "2026-11-25T04:18:22.005379+00:00"
+}

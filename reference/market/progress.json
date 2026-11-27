@@ -1,0 +1,13 @@
+{
+  "stage": "Terminé",
+  "detail": "résultats écrits",
+  "done": 1,
+  "total": 1,
+  "status": "complete",
+  "timestamp_utc": "2026-11-25T04:47:33+00:00",
+  "elapsed_s": 120.46,
+  "stage_elapsed_s": 0.05,
+  "overall_done": 19,
+  "overall_total": 19,
+  "eta_stage_s": 0.0
+}

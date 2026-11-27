@@ -1,0 +1,89 @@
+{
+  "date": "2026-11-24",
+  "trading_session": "night",
+  "asof": "2026-11-24T05:00:00+08:00",
+  "raw_options_sha256": "ebbf18f2f1d38e4106466b94febae36f17439a4a537946b60c83e1c2d2f9d366",
+  "raw_futures_sha256": null,
+  "raw_records": 14270,
+  "counts": {
+    "night_txo": 3720,
+    "invalid_book": 3140
+  },
+  "series": [
+    {
+      "series": "202611F4",
+      "positive_books": 81,
+      "expiry": "2026-11-27",
+      "train_parity_pairs": 6,
+      "forward": 39674.94026277546,
+      "forward_source": "train_parity",
+      "discount": 0.9998162269340011,
+      "event_exposure": 0.0,
+      "eligible_train": 5,
+      "eligible_test": 1,
+      "matched_futures_settlement": null
+    },
+    {
+      "series": "202611W4",
+      "positive_books": 338,
+      "expiry": "2026-11-25",
+      "train_parity_pairs": 70,
+      "forward": 39742.517994389054,
+      "forward_source": "train_parity",
+      "discount": 0.9999258018395777,
+      "event_exposure": 0.0,
+      "eligible_train": 74,
+      "eligible_test": 23,
+      "matched_futures_settlement": null
+    },
+    {
+      "series": "202612",
+      "positive_books": 119,
+      "expiry": "2026-12-16",
+      "train_parity_pairs": 2,
+      "excluded": "forward indisponible"
+    },
+    {
+      "series": "202612F1",
+      "positive_books": 4,
+      "expiry": "2026-12-04",
+      "train_parity_pairs": 0,
+      "excluded": "forward indisponible"
+    },
+    {
+      "series": "202612W1",
+      "positive_books": 27,
+      "expiry": "2026-12-02",
+      "train_parity_pairs": 0,
+      "excluded": "forward indisponible"
+    },
+    {
+      "series": "202701",
+      "positive_books": 4,
+      "expiry": "2027-01-20",
+      "train_parity_pairs": 0,
+      "excluded": "forward indisponible"
+    },
+    {
+      "series": "202702",
+      "positive_books": 0,
+      "expiry": "2027-02-17",
+      "train_parity_pairs": 0,
+      "excluded": "forward indisponible"
+    },
+    {
+      "series": "202703",
+      "positive_books": 1,
+      "expiry": "2027-03-17",
+      "train_parity_pairs": 0,
+      "excluded": "forward indisponible"
+    },
+    {
+      "series": "202706",
+      "positive_books": 6,
+      "expiry": "2027-06-16",
+      "train_parity_pairs": 0,
+      "excluded": "forward indisponible"
+    }
+  ]
+}

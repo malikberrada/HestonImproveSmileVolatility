@@ -1,0 +1,81 @@
+{
+  "system": "Linux",
+  "cpu_compiler": "GCC 14.2.0, C++17, OpenMP 4.5",
+  "cuda_compiler": "NVIDIA nvcc 13.0.88",
+  "cuda_architecture": "86 (RTX 3090)",
+  "cuda_shared_library_sm86_linked": true,
+  "cuda_devices_usable": 0,
+  "cuda_runtime_message": "CUDA driver version is insufficient for CUDA runtime version",
+  "cuda_execution_tested": false,
+  "windows_execution_tested": false,
+  "native_cpu_pricing_executed": true,
+  "python": "3.12.14",
+  "reference_threads": 6,
+  "benchmark_threads": 6,
+  "benchmark_warm_geometry": true,
+  "cpu_benchmark": {
+    "median_batch_ms": 2.2240690000217,
+    "prices_per_second": 2935160.734642813,
+    "batch": 32,
+    "contracts": 204,
+    "repeat": 30
+  },
+  "repeated_live_collection_equal_sha256": {
+    "options": true,
+    "futures": true
+  },
+  "independent_ode_checks": 40,
+  "max_ode_abs_difference_points": 5.02145383052266e-08,
+  "data_unit_tests_passed": 4,
+  "example_valuation_replayed": true,
+  "unit_tests_passed": 11,
+  "price_prior_unit_tests_passed": 3,
+  "frozen_masked_fit_sha256": "aba77f2a38eb620bd2258b82b4fbb78d768b313c3ee319e3389659717ff42e4c",
+  "same_parameters_with_external_books_masked": {
+    "2026-11-24": true,
+    "2024-11-15": true
+  },
+  "expiry_unit_tests_passed": 4,
+  "osqp": "1.0.5, CPU sparse quadratic programming",
+  "clean_extracted_launcher_cpu_replay_before_expiry_extension": {
+    "points": {
+      "scores_checked": 12,
+      "max_test_rmse_difference_points": 0.0,
+      "completed_stages": 17,
+      "price_files_identical": true
+    },
+    "market": {
+      "scores_checked": 12,
+      "max_test_rmse_difference_points": 0.0,
+      "completed_stages": 17,
+      "price_files_identical": true
+    },
+    "legacy": {
+      "scores_checked": 12,
+      "max_test_rmse_difference_points": 0.0,
+      "completed_stages": 17,
+      "price_files_identical": true
+    }
+  },
+  "clean_extracted_launcher_current_release": {
+    "date": "2026-11-24",
+    "market": "regular",
+    "models_checked": 8,
+    "all_prices_and_parameters_identical": true,
+    "completed_stages": 9,
+    "fresh_python_environment": true
+  },
+  "standalone_valuation_checked": [
+    "EtenduEcheances",
+    "EtenduHorloges"
+  ],
+  "exploratory_2026_regular": true,
+  "withheld_session_checked_after_design": {
+    "source": "20261124.csv.gz",
+    "session": "night",
+    "test_quotes": 24,
+    "expiries": 2,
+    "same_trading_date": true
+  },
+  "expiry_fit_lock_sha256": "7c5ed05f3a669171ed7b309d9cbfe7fb995ab5848ee7105a0ecc836526f6bfab"
+}

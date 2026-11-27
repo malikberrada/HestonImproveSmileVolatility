@@ -1,0 +1,4076 @@
+[
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-11-27",
+    "series": "202611F4",
+    "T": 0.008190639269406393,
+    "F": 40867.63351592868,
+    "D": 0.9998362006311936,
+    "exposure": 0.0,
+    "K": 38500.0,
+    "cp": "P",
+    "bid": 230.0,
+    "ask": 329.0,
+    "mid": 279.5,
+    "volume": 17.0,
+    "scale": 49.5,
+    "test": true,
+    "k": -0.0596801518883468,
+    "price_a": 273.2829473874408,
+    "price_b": 268.7009587348168,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "both",
+    "profile_a": 271.80954191248946,
+    "profile_b": 270.20006663824677,
+    "flexible_witness": "both",
+    "global_a": 273.2829473874408,
+    "global_b": 268.7009587348168,
+    "global_verdict": "both",
+    "global_local_ok": true,
+    "buffer": 0.25,
+    "margin": null,
+    "min_a": 271.80954191248946,
+    "max_a": 275.8495361333979,
+    "min_b": 268.7009587348168,
+    "max_b": 272.85987057993646,
+    "min_gap": -5.718470151154878,
+    "max_gap": -1.6094752742426977,
+    "min_center": 270.9919530611288,
+    "max_center": 273.9819166078998,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 230.0,
+    "fair_high": 329.0,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        283.47297481069825,
+        281.35044607276
+      ],
+      "price": [
+        271.80954191248946,
+        270.20006663824677
+      ],
+      "witness": [
+        270.2044986408933,
+        270.20006663824677
+      ],
+      "separate_grid": [
+        270.1458857625034,
+        271.9026021241756
+      ],
+      "basket": [
+        274.53867291995243,
+        274.0028638577635
+      ],
+      "frozen_nuisance": [
+        273.2829473874408,
+        268.7009587348168
+      ]
+    },
+    "archived_closer": {
+      "previous": "unresolved",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "unresolved",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-11-27",
+    "series": "202611F4",
+    "T": 0.008190639269406393,
+    "F": 40867.63351592868,
+    "D": 0.9998362006311936,
+    "exposure": 0.0,
+    "K": 41400.0,
+    "cp": "C",
+    "bid": 650.0,
+    "ask": 955.0,
+    "mid": 802.5,
+    "volume": 5.0,
+    "scale": 152.5,
+    "test": true,
+    "k": 0.012942487649183354,
+    "price_a": 803.8902871342855,
+    "price_b": 796.9817613693024,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "both",
+    "profile_a": 801.5916018993543,
+    "profile_b": 799.3175726439713,
+    "flexible_witness": "both",
+    "global_a": 803.8902871342855,
+    "global_b": 796.9817613693024,
+    "global_verdict": "both",
+    "global_local_ok": true,
+    "buffer": 1.25,
+    "margin": null,
+    "min_a": 801.5916018993543,
+    "max_a": 805.0566604722972,
+    "min_b": 796.4345966981069,
+    "max_b": 799.3646574904973,
+    "min_gap": -8.622063774190307,
+    "max_gap": -2.2740292553829704,
+    "min_center": 800.4360242517939,
+    "max_center": 800.9157947308782,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 650.0,
+    "fair_high": 933.1812968549343,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        766.0755331745424,
+        763.3114423659225
+      ],
+      "price": [
+        801.5916018993543,
+        799.3175726439713
+      ],
+      "witness": [
+        799.3194206050047,
+        799.3175726439713
+      ],
+      "separate_grid": [
+        800.5789037875525,
+        800.3297631980689
+      ],
+      "basket": [
+        816.3059200984117,
+        808.0511805387425
+      ],
+      "frozen_nuisance": [
+        803.8902871342855,
+        796.9817613693024
+      ]
+    },
+    "archived_closer": {
+      "previous": "unresolved",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "unresolved",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-11-27",
+    "series": "202611F4",
+    "T": 0.008190639269406393,
+    "F": 40867.63351592868,
+    "D": 0.9998362006311936,
+    "exposure": 0.0,
+    "K": 41800.0,
+    "cp": "C",
+    "bid": 410.0,
+    "ask": 690.0,
+    "mid": 550.0,
+    "volume": 15.0,
+    "scale": 140.0,
+    "test": true,
+    "k": 0.022557946348625336,
+    "price_a": 639.2614656449967,
+    "price_b": 632.6324327617392,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "both",
+    "profile_a": 637.0504617880886,
+    "profile_b": 634.8758521624462,
+    "flexible_witness": "both",
+    "global_a": 639.2614656449967,
+    "global_b": 632.6324327617392,
+    "global_verdict": "both",
+    "global_local_ok": true,
+    "buffer": 1.25,
+    "margin": null,
+    "min_a": 637.0504617880886,
+    "max_a": 641.2858654270567,
+    "min_b": 632.6324327617392,
+    "max_b": 636.2457793420466,
+    "min_gap": -8.27324761099608,
+    "max_gap": -2.174609625642347,
+    "min_center": 635.9469492033679,
+    "max_center": 637.7526470435816,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 450.7999999999999,
+    "fair_high": 690.0,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        602.6903123837088,
+        599.7018481822084
+      ],
+      "price": [
+        637.0504617880886,
+        634.8758521624462
+      ],
+      "witness": [
+        634.8771258960984,
+        634.8758521624462
+      ],
+      "separate_grid": [
+        636.1088297229238,
+        635.8173242699575
+      ],
+      "basket": [
+        648.3211799073435,
+        641.8122005380706
+      ],
+      "frozen_nuisance": [
+        639.2614656449967,
+        632.6324327617392
+      ]
+    },
+    "archived_closer": {
+      "previous": "unresolved",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "unresolved",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-11-27",
+    "series": "202611F4",
+    "T": 0.008190639269406393,
+    "F": 40867.63351592868,
+    "D": 0.9998362006311936,
+    "exposure": 0.0,
+    "K": 42000.0,
+    "cp": "C",
+    "bid": 423.0,
+    "ask": 600.0,
+    "mid": 511.5,
+    "volume": 156.0,
+    "scale": 88.5,
+    "test": true,
+    "k": 0.02733122510128293,
+    "price_a": 563.839615460038,
+    "price_b": 557.4052719131972,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "both",
+    "profile_a": 561.6914952951573,
+    "profile_b": 559.5829898952477,
+    "flexible_witness": "both",
+    "global_a": 563.839615460038,
+    "global_b": 557.4052719131972,
+    "global_verdict": "both",
+    "global_local_ok": true,
+    "buffer": 1.25,
+    "margin": null,
+    "min_a": 561.6914952951573,
+    "max_a": 566.5474535088848,
+    "min_b": 557.4052719131972,
+    "max_b": 561.999321205263,
+    "min_gap": -8.030269017321487,
+    "max_gap": -2.1085053999096317,
+    "min_center": 560.6224436866175,
+    "max_center": 563.4797934906125,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 423.0,
+    "fair_high": 600.0,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        532.7902367158764,
+        529.8315243355187
+      ],
+      "price": [
+        561.6914952951573,
+        559.5829898952477
+      ],
+      "witness": [
+        559.5869391932106,
+        559.5829898952477
+      ],
+      "separate_grid": [
+        560.7755115606159,
+        560.4989015285878
+      ],
+      "basket": [
+        570.7501434712264,
+        565.3948445491817
+      ],
+      "frozen_nuisance": [
+        563.839615460038,
+        557.4052719131972
+      ]
+    },
+    "archived_closer": {
+      "previous": "unresolved",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "unresolved",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-11-27",
+    "series": "202611F4",
+    "T": 0.008190639269406393,
+    "F": 40867.63351592868,
+    "D": 0.9998362006311936,
+    "exposure": 0.0,
+    "K": 44000.0,
+    "cp": "C",
+    "bid": 110.0,
+    "ask": 145.0,
+    "mid": 127.5,
+    "volume": 77.0,
+    "scale": 17.5,
+    "test": true,
+    "k": 0.07385124073617583,
+    "price_a": 165.29256839697484,
+    "price_b": 161.88004996412056,
+    "verdict": "neither",
+    "baseline": "neither",
+    "previous": "both",
+    "profile_a": 165.93303181482244,
+    "profile_b": 164.7915275853045,
+    "flexible_witness": "neither",
+    "global_a": 167.0746173454321,
+    "global_b": 163.64948063086953,
+    "global_verdict": "neither",
+    "global_local_ok": true,
+    "buffer": 0.25,
+    "margin": null,
+    "min_a": 162.6731389383173,
+    "max_a": 167.0746173454321,
+    "min_b": 160.6855255321836,
+    "max_b": 164.7915275853045,
+    "min_gap": -4.274681486745735,
+    "max_gap": -1.141504229517949,
+    "min_center": 161.83163499727857,
+    "max_center": 165.36227970006348,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 110.0,
+    "fair_high": 145.0,
+    "closer": "b",
+    "closer_raw": "b",
+    "closer_robust": "b",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        144.202743406343,
+        142.54195521498136
+      ],
+      "price": [
+        165.93303181482244,
+        164.7915275853045
+      ],
+      "witness": [
+        164.79696626834743,
+        164.7915275853045
+      ],
+      "separate_grid": [
+        165.37188056067325,
+        165.35267497588717
+      ],
+      "basket": [
+        167.09221701563408,
+        166.20256425782054
+      ],
+      "frozen_nuisance": [
+        167.0746173454321,
+        163.64948063086953
+      ]
+    },
+    "archived_closer": {
+      "previous": "unresolved",
+      "price": "b",
+      "witness": "b",
+      "separate_grid": "b",
+      "basket": "b",
+      "frozen_nuisance": "b"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "neither",
+      "neither",
+      "neither"
+    ],
+    "weights": [
+      0.09999999999999998,
+      0.0,
+      0.8,
+      0.0,
+      0.1
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-11-25",
+    "series": "202611W4",
+    "T": 0.002711187214611872,
+    "F": 40791.032047101726,
+    "D": 0.9999457777257884,
+    "exposure": 0.0,
+    "K": 35500.0,
+    "cp": "P",
+    "bid": 0.5,
+    "ask": 0.9,
+    "mid": 0.7,
+    "volume": 244.0,
+    "scale": 4.079103204710173,
+    "test": true,
+    "k": -0.1389295580014628,
+    "price_a": 3.4004292414286916,
+    "price_b": 3.321180395234436,
+    "verdict": "neither",
+    "baseline": "neither",
+    "previous": "neither",
+    "profile_a": 3.3363004723927996,
+    "profile_b": 3.3901703587259178,
+    "flexible_witness": "neither",
+    "global_a": 3.4004292414286916,
+    "global_b": 3.321180395234436,
+    "global_verdict": "neither",
+    "global_local_ok": true,
+    "buffer": 0.025,
+    "margin": null,
+    "min_a": 3.3363004723927996,
+    "max_a": 3.4729756626987354,
+    "min_b": 3.321180395234436,
+    "max_b": 3.527563385803619,
+    "min_gap": -0.08093957985550315,
+    "max_gap": 0.06737224635246668,
+    "min_center": 3.3608048183315637,
+    "max_center": 3.4984629702200407,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 0.5,
+    "fair_high": 0.9,
+    "closer": "b",
+    "closer_raw": "b",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        2.685990378323167,
+        2.6855618875631966
+      ],
+      "price": [
+        3.3363004723927996,
+        3.3901703587259178
+      ],
+      "witness": [
+        3.3844608895742785,
+        3.3901703587259178
+      ],
+      "separate_grid": [
+        3.3363004723927996,
+        3.3901703587259178
+      ],
+      "basket": [
+        3.3363004723927996,
+        3.3901703587259178
+      ],
+      "frozen_nuisance": [
+        3.4004292414286916,
+        3.321180395234436
+      ]
+    },
+    "archived_closer": {
+      "previous": "b",
+      "price": "a",
+      "witness": "a",
+      "separate_grid": "a",
+      "basket": "a",
+      "frozen_nuisance": "b"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "neither",
+      "neither",
+      "neither"
+    ],
+    "weights": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-11-25",
+    "series": "202611W4",
+    "T": 0.002711187214611872,
+    "F": 40791.032047101726,
+    "D": 0.9999457777257884,
+    "exposure": 0.0,
+    "K": 38500.0,
+    "cp": "P",
+    "bid": 106.0,
+    "ask": 120.0,
+    "mid": 113.0,
+    "volume": 1267.0,
+    "scale": 7.0,
+    "test": true,
+    "k": -0.057804013189094325,
+    "price_a": 108.11836959460274,
+    "price_b": 107.40659220482141,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "neither",
+    "profile_a": 107.60557922317838,
+    "profile_b": 107.94549379528488,
+    "flexible_witness": "both",
+    "global_a": 108.11836959460274,
+    "global_b": 107.40659220482141,
+    "global_verdict": "both",
+    "global_local_ok": true,
+    "buffer": 0.25,
+    "margin": null,
+    "min_a": 106.69844318363583,
+    "max_a": 108.11836959460274,
+    "min_b": 106.9895397965179,
+    "max_b": 107.94549379528488,
+    "min_gap": -0.7350312753267669,
+    "max_gap": 0.3916728748900689,
+    "min_center": 106.87851367191516,
+    "max_center": 107.77553650923163,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 106.0,
+    "fair_high": 120.0,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        103.0231202950779,
+        103.04959533356438
+      ],
+      "price": [
+        107.60557922317838,
+        107.94549379528488
+      ],
+      "witness": [
+        107.94069404429791,
+        107.94549379528488
+      ],
+      "separate_grid": [
+        107.77326910452584,
+        107.77780391393665
+      ],
+      "basket": [
+        99.85511058272763,
+        100.67668868334573
+      ],
+      "frozen_nuisance": [
+        108.11836959460274,
+        107.40659220482141
+      ]
+    },
+    "archived_closer": {
+      "previous": "b",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "b",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-11-25",
+    "series": "202611W4",
+    "T": 0.002711187214611872,
+    "F": 40791.032047101726,
+    "D": 0.9999457777257884,
+    "exposure": 0.0,
+    "K": 38700.0,
+    "cp": "P",
+    "bid": 110.0,
+    "ask": 148.0,
+    "mid": 129.0,
+    "volume": 306.0,
+    "scale": 19.0,
+    "test": true,
+    "k": -0.05262265444709677,
+    "price_a": 130.02275668382072,
+    "price_b": 129.20450724365148,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "both",
+    "profile_a": 129.4366828228431,
+    "profile_b": 129.81928035607297,
+    "flexible_witness": "both",
+    "global_a": 130.02275668382072,
+    "global_b": 129.20450724365148,
+    "global_verdict": "both",
+    "global_local_ok": true,
+    "buffer": 0.25,
+    "margin": null,
+    "min_a": 127.61709876250839,
+    "max_a": 130.02275668382072,
+    "min_b": 127.99230581487733,
+    "max_b": 129.81928035607297,
+    "min_gap": -0.855450710312367,
+    "max_gap": 0.4613304447467186,
+    "min_center": 127.83472354407108,
+    "max_center": 129.62798158945805,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 113.00666666666666,
+    "fair_high": 148.0,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        124.28508477012977,
+        124.31718016574348
+      ],
+      "price": [
+        129.4366828228431,
+        129.81928035607297
+      ],
+      "witness": [
+        129.814819718105,
+        129.81928035607297
+      ],
+      "separate_grid": [
+        129.62210377408482,
+        129.63385940483036
+      ],
+      "basket": [
+        120.03066547398669,
+        121.0392098716239
+      ],
+      "frozen_nuisance": [
+        130.02275668382072,
+        129.20450724365148
+      ]
+    },
+    "archived_closer": {
+      "previous": "unresolved",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "unresolved",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-11-25",
+    "series": "202611W4",
+    "T": 0.002711187214611872,
+    "F": 40791.032047101726,
+    "D": 0.9999457777257884,
+    "exposure": 0.0,
+    "K": 39700.0,
+    "cp": "P",
+    "bid": 265.0,
+    "ask": 352.0,
+    "mid": 308.5,
+    "volume": 217.0,
+    "scale": 43.5,
+    "test": true,
+    "k": -0.027111066789688144,
+    "price_a": 295.42206127233146,
+    "price_b": 294.01517052427056,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "both",
+    "profile_a": 294.43252798066777,
+    "profile_b": 295.0456163059518,
+    "flexible_witness": "both",
+    "global_a": 295.42206127233146,
+    "global_b": 294.01517052427056,
+    "global_verdict": "both",
+    "global_local_ok": true,
+    "buffer": 0.25,
+    "margin": null,
+    "min_a": 290.3519930652284,
+    "max_a": 295.42206127233146,
+    "min_b": 290.5826300457499,
+    "max_b": 295.0456163059518,
+    "min_gap": -1.6919861869444957,
+    "max_gap": 0.764987039133516,
+    "min_center": 290.6667484526985,
+    "max_center": 294.7390721433098,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 265.0,
+    "fair_high": 340.72727272727275,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        288.4566968365094,
+        288.51856989849506
+      ],
+      "price": [
+        294.43252798066777,
+        295.0456163059518
+      ],
+      "witness": [
+        294.90386383567306,
+        294.90804858671083
+      ],
+      "separate_grid": [
+        294.6863344384326,
+        294.79180984818646
+      ],
+      "basket": [
+        259.833010459792,
+        263.42348711075886
+      ],
+      "frozen_nuisance": [
+        295.42206127233146,
+        294.01517052427056
+      ]
+    },
+    "archived_closer": {
+      "previous": "unresolved",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "b",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-11-25",
+    "series": "202611W4",
+    "T": 0.002711187214611872,
+    "F": 40791.032047101726,
+    "D": 0.9999457777257884,
+    "exposure": 0.0,
+    "K": 39800.0,
+    "cp": "P",
+    "bid": 309.0,
+    "ask": 360.0,
+    "mid": 334.5,
+    "volume": 389.0,
+    "scale": 25.5,
+    "test": true,
+    "k": -0.024595342192440806,
+    "price_a": 317.87991876423735,
+    "price_b": 316.41951472198184,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "both",
+    "profile_a": 316.85384028448425,
+    "profile_b": 317.4874168312176,
+    "flexible_witness": "both",
+    "global_a": 317.87991876423735,
+    "global_b": 316.41951472198184,
+    "global_verdict": "both",
+    "global_local_ok": true,
+    "buffer": 0.25,
+    "margin": null,
+    "min_a": 313.1183152963912,
+    "max_a": 317.87991876423735,
+    "min_b": 313.31764912181677,
+    "max_b": 317.4874168312176,
+    "min_gap": -1.7585789930755489,
+    "max_gap": 0.7943598188824128,
+    "min_center": 313.43290061511436,
+    "max_center": 317.17062855785093,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 309.0,
+    "fair_high": 360.0,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        311.85993429154234,
+        311.9242502476719
+      ],
+      "price": [
+        316.85384028448425,
+        317.4874168312176
+      ],
+      "witness": [
+        317.45933492126113,
+        317.4610583745078
+      ],
+      "separate_grid": [
+        317.11324860006795,
+        317.2280085156335
+      ],
+      "basket": [
+        279.36961356068014,
+        283.26016771818433
+      ],
+      "frozen_nuisance": [
+        317.87991876423735,
+        316.41951472198184
+      ]
+    },
+    "archived_closer": {
+      "previous": "unresolved",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "b",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-11-25",
+    "series": "202611W4",
+    "T": 0.002711187214611872,
+    "F": 40791.032047101726,
+    "D": 0.9999457777257884,
+    "exposure": 0.0,
+    "K": 39900.0,
+    "cp": "P",
+    "bid": 251.0,
+    "ask": 387.0,
+    "mid": 319.0,
+    "volume": 122.0,
+    "scale": 68.0,
+    "test": true,
+    "k": -0.02208593058701512,
+    "price_a": 345.499398561169,
+    "price_b": 343.98857267134076,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "both",
+    "profile_a": 344.4389225337182,
+    "profile_b": 345.09168332910934,
+    "flexible_witness": "both",
+    "global_a": 345.499398561169,
+    "global_b": 343.98857267134076,
+    "global_verdict": "both",
+    "global_local_ok": true,
+    "buffer": 0.25,
+    "margin": null,
+    "min_a": 340.3536476057119,
+    "max_a": 345.499398561169,
+    "min_b": 340.68984539160493,
+    "max_b": 345.09168332910934,
+    "min_gap": -1.829791671232026,
+    "max_gap": 0.8329103723840406,
+    "min_center": 340.6673353913011,
+    "max_center": 344.76530293141377,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 323.6363636363636,
+    "fair_high": 387.0,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        341.60949192063526,
+        341.6760282687016
+      ],
+      "price": [
+        344.4389225337182,
+        345.09168332910934
+      ],
+      "witness": [
+        344.97507513281477,
+        344.9788780610166
+      ],
+      "separate_grid": [
+        344.7053699485453,
+        344.82523591428196
+      ],
+      "basket": [
+        306.40969300221457,
+        310.36342722371
+      ],
+      "frozen_nuisance": [
+        345.499398561169,
+        343.98857267134076
+      ]
+    },
+    "archived_closer": {
+      "previous": "unresolved",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "b",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-11-25",
+    "series": "202611W4",
+    "T": 0.002711187214611872,
+    "F": 40791.032047101726,
+    "D": 0.9999457777257884,
+    "exposure": 0.0,
+    "K": 40900.0,
+    "cp": "C",
+    "bid": 600.0,
+    "ask": 730.0,
+    "mid": 665.0,
+    "volume": 157.0,
+    "scale": 65.0,
+    "test": true,
+    "k": 0.0026678085659231844,
+    "price_a": 626.0729889442151,
+    "price_b": 624.8246456121601,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "both",
+    "profile_a": 625.100061862951,
+    "profile_b": 625.8324361028608,
+    "flexible_witness": "both",
+    "global_a": 626.3162207145311,
+    "global_b": 624.5726979894849,
+    "global_verdict": "both",
+    "global_local_ok": false,
+    "buffer": 1.25,
+    "margin": null,
+    "min_a": 621.2590072306343,
+    "max_a": 626.1412353587449,
+    "min_b": 621.6642498115528,
+    "max_b": 625.8324361028608,
+    "min_gap": -2.175972796293866,
+    "max_gap": 0.9980627915345227,
+    "min_center": 621.6851424237419,
+    "max_center": 625.4662489829059,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 600.0,
+    "fair_high": 730.0,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        637.5908216966918,
+        637.6383451396957
+      ],
+      "price": [
+        625.100061862951,
+        625.8324361028608
+      ],
+      "witness": [
+        625.100061862951,
+        625.1027566997068
+      ],
+      "separate_grid": [
+        625.4319598465386,
+        625.5005381192723
+      ],
+      "basket": [
+        605.8456383268722,
+        607.8896413670454
+      ],
+      "frozen_nuisance": [
+        626.3162207145311,
+        624.5726979894849
+      ]
+    },
+    "archived_closer": {
+      "previous": "unresolved",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "unresolved",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.19999999999999996,
+      0.0,
+      0.8,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-11-25",
+    "series": "202611W4",
+    "T": 0.002711187214611872,
+    "F": 40791.032047101726,
+    "D": 0.9999457777257884,
+    "exposure": 0.0,
+    "K": 41400.0,
+    "cp": "C",
+    "bid": 398.0,
+    "ask": 545.0,
+    "mid": 471.5,
+    "volume": 181.0,
+    "scale": 73.5,
+    "test": true,
+    "k": 0.014818626348435938,
+    "price_a": 417.53278587780716,
+    "price_b": 415.90317629401693,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "both",
+    "profile_a": 416.39844511145884,
+    "profile_b": 417.07636401303444,
+    "flexible_witness": "both",
+    "global_a": 417.53278587780716,
+    "global_b": 415.90317629401693,
+    "global_verdict": "both",
+    "global_local_ok": true,
+    "buffer": 0.25,
+    "margin": null,
+    "min_a": 412.2373565165865,
+    "max_a": 417.53278587780716,
+    "min_b": 412.69292800328543,
+    "max_b": 417.07636401303444,
+    "min_gap": -2.033805508794463,
+    "max_gap": 0.9238523072900996,
+    "min_center": 412.6205598890438,
+    "max_center": 416.73740456224664,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 398.0,
+    "fair_high": 460.0,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        429.5640329719686,
+        429.6264608772197
+      ],
+      "price": [
+        416.39844511145884,
+        417.07636401303444
+      ],
+      "witness": [
+        416.5385344126614,
+        416.5441116452936
+      ],
+      "separate_grid": [
+        416.71802422273765,
+        416.7567849017545
+      ],
+      "basket": [
+        405.59308128568387,
+        406.75797585330804
+      ],
+      "frozen_nuisance": [
+        417.53278587780716,
+        415.90317629401693
+      ]
+    },
+    "archived_closer": {
+      "previous": "unresolved",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "unresolved",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-11-25",
+    "series": "202611W4",
+    "T": 0.002711187214611872,
+    "F": 40791.032047101726,
+    "D": 0.9999457777257884,
+    "exposure": 0.0,
+    "K": 41600.0,
+    "cp": "C",
+    "bid": 343.0,
+    "ask": 352.0,
+    "mid": 347.5,
+    "volume": 474.0,
+    "scale": 4.5,
+    "test": true,
+    "k": 0.01963791278438471,
+    "price_a": 351.67273990795206,
+    "price_b": 350.51559773167793,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "neither",
+    "profile_a": 350.78896894670305,
+    "profile_b": 351.42914231870765,
+    "flexible_witness": "both",
+    "global_a": 351.8632792541352,
+    "global_b": 350.31863924814076,
+    "global_verdict": "both",
+    "global_local_ok": true,
+    "buffer": 0.25,
+    "margin": null,
+    "min_a": 346.2576514834567,
+    "max_a": 351.8632792541352,
+    "min_b": 346.7493822393279,
+    "max_b": 351.42914231870765,
+    "min_gap": -1.9277607253567746,
+    "max_gap": 0.8724135666044673,
+    "min_center": 346.6086317320089,
+    "max_center": 351.10905563270535,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 343.0,
+    "fair_high": 352.0,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        365.2974130155551,
+        365.3543858931503
+      ],
+      "price": [
+        350.78896894670305,
+        351.42914231870765
+      ],
+      "witness": [
+        351.16949952678425,
+        351.17565887520715
+      ],
+      "separate_grid": [
+        351.09246234102056,
+        351.12564892438905
+      ],
+      "basket": [
+        341.7036448363362,
+        342.6874720080473
+      ],
+      "frozen_nuisance": [
+        351.8632792541352,
+        350.31863924814076
+      ]
+    },
+    "archived_closer": {
+      "previous": "a",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "b",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.1773596928791933,
+      0.0,
+      0.8226403071208067,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-11-25",
+    "series": "202611W4",
+    "T": 0.002711187214611872,
+    "F": 40791.032047101726,
+    "D": 0.9999457777257884,
+    "exposure": 0.0,
+    "K": 41800.0,
+    "cp": "C",
+    "bid": 278.0,
+    "ask": 300.0,
+    "mid": 289.0,
+    "volume": 361.0,
+    "scale": 11.0,
+    "test": true,
+    "k": 0.02443408504787783,
+    "price_a": 288.63438102530233,
+    "price_b": 288.4894796543305,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "neither",
+    "profile_a": 289.0736467116319,
+    "profile_b": 289.6690139013552,
+    "flexible_witness": "both",
+    "global_a": 290.0757197126482,
+    "global_b": 288.6337022238633,
+    "global_verdict": "both",
+    "global_local_ok": true,
+    "buffer": 0.25,
+    "margin": null,
+    "min_a": 285.1424683025712,
+    "max_a": 290.0757197126482,
+    "min_b": 285.5627514729441,
+    "max_b": 289.6690139013552,
+    "min_gap": -1.7996845021293397,
+    "max_gap": 0.8113527305881787,
+    "min_center": 285.4737781133837,
+    "max_center": 289.3713303064935,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 278.0,
+    "fair_high": 300.0,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        304.59541458912383,
+        304.6463466882855
+      ],
+      "price": [
+        289.0736467116319,
+        289.6690139013552
+      ],
+      "witness": [
+        289.65126070135943,
+        289.652386544689
+      ],
+      "separate_grid": [
+        289.36044456905825,
+        289.38221604392777
+      ],
+      "basket": [
+        281.7198773525426,
+        282.51552077302387
+      ],
+      "frozen_nuisance": [
+        290.0757197126482,
+        288.6337022238633
+      ]
+    },
+    "archived_closer": {
+      "previous": "a",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "unresolved",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.6309020843605084,
+      0.0,
+      0.3280870361239926,
+      0.0,
+      0.041010879515499074
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-11-25",
+    "series": "202611W4",
+    "T": 0.002711187214611872,
+    "F": 40791.032047101726,
+    "D": 0.9999457777257884,
+    "exposure": 0.0,
+    "K": 42250.0,
+    "cp": "C",
+    "bid": 150.0,
+    "ask": 185.0,
+    "mid": 167.5,
+    "volume": 71.0,
+    "scale": 17.5,
+    "test": true,
+    "k": 0.03514209932035009,
+    "price_a": 177.885315822238,
+    "price_b": 176.888000791303,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "neither",
+    "profile_a": 178.32468402741074,
+    "profile_b": 178.802719519464,
+    "flexible_witness": "both",
+    "global_a": 179.13500983378182,
+    "global_b": 177.96636476512649,
+    "global_verdict": "both",
+    "global_local_ok": true,
+    "buffer": 0.25,
+    "margin": null,
+    "min_a": 175.96423507574474,
+    "max_a": 179.13500983378182,
+    "min_b": 176.1379247913263,
+    "max_b": 178.802719519464,
+    "min_gap": -1.458506873117808,
+    "max_gap": 0.6514557881090972,
+    "min_center": 176.24418646605162,
+    "max_center": 178.56370177343737,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 156.66666666666666,
+    "fair_high": 185.0,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        190.23395193805774,
+        190.27050365900328
+      ],
+      "price": [
+        178.32468402741074,
+        178.802719519464
+      ],
+      "witness": [
+        178.36775825804364,
+        178.37363497633817
+      ],
+      "separate_grid": [
+        178.5601618660142,
+        178.56724168085992
+      ],
+      "basket": [
+        175.12664529929873,
+        175.48110106741274
+      ],
+      "frozen_nuisance": [
+        179.13500983378182,
+        177.96636476512649
+      ]
+    },
+    "archived_closer": {
+      "previous": "a",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "unresolved",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.09999999999999998,
+      0.0,
+      0.8,
+      0.0,
+      0.1
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-11-25",
+    "series": "202611W4",
+    "T": 0.002711187214611872,
+    "F": 40791.032047101726,
+    "D": 0.9999457777257884,
+    "exposure": 0.0,
+    "K": 42450.0,
+    "cp": "C",
+    "bid": 113.0,
+    "ask": 149.0,
+    "mid": 131.0,
+    "volume": 43.0,
+    "scale": 18.0,
+    "test": true,
+    "k": 0.039864658274523436,
+    "price_a": 142.19677460817528,
+    "price_b": 141.3045697520207,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "neither",
+    "profile_a": 142.57104788367198,
+    "profile_b": 142.99390767214402,
+    "flexible_witness": "both",
+    "global_a": 143.29035139920322,
+    "global_b": 142.25179969760165,
+    "global_verdict": "both",
+    "global_local_ok": true,
+    "buffer": 0.25,
+    "margin": null,
+    "min_a": 140.50128755242685,
+    "max_a": 143.29035139920322,
+    "min_b": 140.6445329414707,
+    "max_b": 142.99390767214402,
+    "min_gap": -1.2961461400910734,
+    "max_gap": 0.57626360665288,
+    "min_center": 140.7491622247143,
+    "max_center": 142.782477777908,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 135.33333333333331,
+    "fair_high": 147.4,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        152.56529350860407,
+        152.5956558076819
+      ],
+      "price": [
+        142.57104788367198,
+        142.99390767214402
+      ],
+      "witness": [
+        142.57104788367198,
+        142.57650695510532
+      ],
+      "separate_grid": [
+        142.78135018041044,
+        142.78360537540507
+      ],
+      "basket": [
+        140.1787049998718,
+        140.44417656246418
+      ],
+      "frozen_nuisance": [
+        143.29035139920322,
+        142.25179969760165
+      ]
+    },
+    "archived_closer": {
+      "previous": "a",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "unresolved",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.09999999999999998,
+      0.0,
+      0.8,
+      0.0,
+      0.1
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-11-25",
+    "series": "202611W4",
+    "T": 0.002711187214611872,
+    "F": 40791.032047101726,
+    "D": 0.9999457777257884,
+    "exposure": 0.0,
+    "K": 42500.0,
+    "cp": "C",
+    "bid": 130.0,
+    "ask": 138.0,
+    "mid": 134.0,
+    "volume": 1562.0,
+    "scale": 4.079103204710173,
+    "test": true,
+    "k": 0.04104182144753833,
+    "price_a": 134.14501024857236,
+    "price_b": 133.2794125320901,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "neither",
+    "profile_a": 134.4933415834546,
+    "profile_b": 134.90244304665555,
+    "flexible_witness": "both",
+    "global_a": 135.18987824353155,
+    "global_b": 134.18389352977348,
+    "global_verdict": "both",
+    "global_local_ok": true,
+    "buffer": 0.25,
+    "margin": null,
+    "min_a": 132.51542754671527,
+    "max_a": 135.18987824353155,
+    "min_b": 132.64760048003905,
+    "max_b": 134.90244304665555,
+    "min_gap": -1.2555014851137176,
+    "max_gap": 0.5575140770017661,
+    "min_center": 132.7556529899656,
+    "max_center": 134.69789231505507,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 130.0,
+    "fair_high": 138.0,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        143.99177616448634,
+        144.02064781741964
+      ],
+      "price": [
+        134.4933415834546,
+        134.90244304665555
+      ],
+      "witness": [
+        134.4933415834546,
+        134.49875947874645
+      ],
+      "separate_grid": [
+        134.69721896397851,
+        134.6985656661312
+      ],
+      "basket": [
+        132.24477068621587,
+        132.4941290742459
+      ],
+      "frozen_nuisance": [
+        135.18987824353155,
+        134.18389352977348
+      ]
+    },
+    "archived_closer": {
+      "previous": "a",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "unresolved",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.09999999999999998,
+      0.0,
+      0.8,
+      0.0,
+      0.1
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-11-25",
+    "series": "202611W4",
+    "T": 0.002711187214611872,
+    "F": 40791.032047101726,
+    "D": 0.9999457777257884,
+    "exposure": 0.0,
+    "K": 42800.0,
+    "cp": "C",
+    "bid": 86.0,
+    "ask": 120.0,
+    "mid": 103.0,
+    "volume": 280.0,
+    "scale": 17.0,
+    "test": true,
+    "k": 0.04807584810491832,
+    "price_a": 88.91309078113346,
+    "price_b": 88.20575574538877,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "both",
+    "profile_a": 88.65146472557109,
+    "profile_b": 88.98018308756433,
+    "flexible_witness": "both",
+    "global_a": 89.21445047419846,
+    "global_b": 88.39972413595238,
+    "global_verdict": "both",
+    "global_local_ok": true,
+    "buffer": 0.25,
+    "margin": null,
+    "min_a": 88.10837325118044,
+    "max_a": 89.21445047419846,
+    "min_b": 87.96597011546795,
+    "max_b": 88.98018308756433,
+    "min_gap": -1.016804841703792,
+    "max_gap": 0.44796983307334204,
+    "min_center": 88.31994043341324,
+    "max_center": 88.81582390656772,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 86.0,
+    "fair_high": 102.8,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        95.18173052507666,
+        95.202316176843
+      ],
+      "price": [
+        88.65146472557109,
+        88.98018308756433
+      ],
+      "witness": [
+        88.65146472557109,
+        88.658663359304
+      ],
+      "separate_grid": [
+        88.8168199994586,
+        88.81482781367656
+      ],
+      "basket": [
+        87.25627165993698,
+        87.41200298786853
+      ],
+      "frozen_nuisance": [
+        89.21445047419846,
+        88.39972413595238
+      ]
+    },
+    "archived_closer": {
+      "previous": "unresolved",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "unresolved",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.09999999999999998,
+      0.0,
+      0.8,
+      0.0,
+      0.1
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-11-25",
+    "series": "202611W4",
+    "T": 0.002711187214611872,
+    "F": 40791.032047101726,
+    "D": 0.9999457777257884,
+    "exposure": 0.0,
+    "K": 43250.0,
+    "cp": "C",
+    "bid": 37.5,
+    "ask": 50.0,
+    "mid": 43.75,
+    "volume": 54.0,
+    "scale": 6.25,
+    "test": true,
+    "k": 0.05853497889505537,
+    "price_a": 43.67728044066463,
+    "price_b": 43.11967454539882,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "both",
+    "profile_a": 43.293378158371695,
+    "profile_b": 43.51520751952165,
+    "flexible_witness": "both",
+    "global_a": 43.67728044066463,
+    "global_b": 43.11967454539882,
+    "global_verdict": "both",
+    "global_local_ok": true,
+    "buffer": 0.125,
+    "margin": null,
+    "min_a": 43.293378158371695,
+    "max_a": 43.785488642184966,
+    "min_b": 43.11967454539882,
+    "max_b": 43.83452814803861,
+    "min_gap": -0.5827165468615216,
+    "max_gap": 0.25344079887476284,
+    "min_center": 43.39847749303173,
+    "max_center": 43.73184698362043,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 37.5,
+    "fair_high": 50.0,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        48.04704240572452,
+        48.05782749708946
+      ],
+      "price": [
+        43.293378158371695,
+        43.51520751952165
+      ],
+      "witness": [
+        43.293378158371695,
+        43.297865664079474
+      ],
+      "separate_grid": [
+        43.40470620588448,
+        43.403879472013486
+      ],
+      "basket": [
+        41.90928824158583,
+        42.05963871706764
+      ],
+      "frozen_nuisance": [
+        43.67728044066463,
+        43.11967454539882
+      ]
+    },
+    "archived_closer": {
+      "previous": "unresolved",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "unresolved",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-11-25",
+    "series": "202611W4",
+    "T": 0.002711187214611872,
+    "F": 40791.032047101726,
+    "D": 0.9999457777257884,
+    "exposure": 0.0,
+    "K": 43500.0,
+    "cp": "C",
+    "bid": 24.0,
+    "ask": 27.0,
+    "mid": 25.5,
+    "volume": 2590.0,
+    "scale": 4.079103204710173,
+    "test": true,
+    "k": 0.06429868361180562,
+    "price_a": 26.17924666339765,
+    "price_b": 25.741905867878792,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "neither",
+    "profile_a": 25.878879933999542,
+    "profile_b": 26.051266096044777,
+    "flexible_witness": "both",
+    "global_a": 26.17924666339765,
+    "global_b": 25.741905867878792,
+    "global_verdict": "both",
+    "global_local_ok": true,
+    "buffer": 0.125,
+    "margin": null,
+    "min_a": 25.878879933999542,
+    "max_a": 26.25747752506639,
+    "min_b": 25.741905867878792,
+    "max_b": 26.378151908786005,
+    "min_gap": -0.44572200187014177,
+    "max_gap": 0.18670772141434924,
+    "min_center": 25.96057626563822,
+    "max_center": 26.294531796209743,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 24.0,
+    "fair_high": 27.0,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        29.894141810229996,
+        29.90095975523564
+      ],
+      "price": [
+        25.878879933999542,
+        26.051266096044777
+      ],
+      "witness": [
+        25.917948047008608,
+        25.920922790274908
+      ],
+      "separate_grid": [
+        25.945584867647916,
+        25.98456116239933
+      ],
+      "basket": [
+        24.98970184629603,
+        25.125315252273126
+      ],
+      "frozen_nuisance": [
+        26.17924666339765,
+        25.741905867878792
+      ]
+    },
+    "archived_closer": {
+      "previous": "a",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "unresolved",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-11-25",
+    "series": "202611W4",
+    "T": 0.002711187214611872,
+    "F": 40791.032047101726,
+    "D": 0.9999457777257884,
+    "exposure": 0.0,
+    "K": 43650.0,
+    "cp": "C",
+    "bid": 11.0,
+    "ask": 19.5,
+    "mid": 15.25,
+    "volume": 28.0,
+    "scale": 4.25,
+    "test": true,
+    "k": 0.06774102780277842,
+    "price_a": 17.418656025946746,
+    "price_b": 17.04475330983813,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "neither",
+    "profile_a": 17.162275196160994,
+    "profile_b": 17.308761378350667,
+    "flexible_witness": "both",
+    "global_a": 17.418656025946746,
+    "global_b": 17.04475330983813,
+    "global_verdict": "both",
+    "global_local_ok": true,
+    "buffer": 0.125,
+    "margin": null,
+    "min_a": 17.162275196160994,
+    "max_a": 17.51176875373689,
+    "min_b": 17.04475330983813,
+    "max_b": 17.653598217023337,
+    "min_gap": -0.37849175264718127,
+    "max_gap": 0.15645443187132488,
+    "min_center": 17.231704667892437,
+    "max_center": 17.58078886796318,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 11.0,
+    "fair_high": 19.5,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        20.79776441693661,
+        20.802685262451377
+      ],
+      "price": [
+        17.16227519616099,
+        17.30876137835067
+      ],
+      "witness": [
+        17.232749991993067,
+        17.236555039611435
+      ],
+      "separate_grid": [
+        17.19922775748769,
+        17.271808817024997
+      ],
+      "basket": [
+        16.669696820778633,
+        16.795811983169
+      ],
+      "frozen_nuisance": [
+        17.418656025946746,
+        17.04475330983813
+      ]
+    },
+    "archived_closer": {
+      "previous": "a",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "unresolved",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-12-16",
+    "series": "202612",
+    "T": 0.06024543378995434,
+    "F": 41011.21769121859,
+    "D": 0.9987958169351985,
+    "exposure": 1.0,
+    "K": 32000.0,
+    "cp": "P",
+    "bid": 138.0,
+    "ask": 190.0,
+    "mid": 164.0,
+    "volume": 79.0,
+    "scale": 26.0,
+    "test": true,
+    "k": -0.24810972870716194,
+    "price_a": 137.69012603226224,
+    "price_b": 135.5847421166828,
+    "verdict": "neither",
+    "baseline": "neither",
+    "previous": "neither",
+    "profile_a": 136.8949566598487,
+    "profile_b": 136.32025789254692,
+    "flexible_witness": "neither",
+    "global_a": 137.69012603226224,
+    "global_b": 135.5847421166828,
+    "global_verdict": "neither",
+    "global_local_ok": true,
+    "buffer": 0.25,
+    "margin": null,
+    "min_a": 132.855961642379,
+    "max_a": 137.69012603226224,
+    "min_b": 131.9917010062225,
+    "max_b": 136.32025789254692,
+    "min_gap": -2.2906834821425797,
+    "max_gap": -0.5746987673017827,
+    "min_center": 132.44800162119384,
+    "max_center": 136.63743407447254,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 138.0,
+    "fair_high": 190.0,
+    "closer": "a",
+    "closer_raw": "a",
+    "closer_robust": "a",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        131.3240146513377,
+        131.65926786848007
+      ],
+      "price": [
+        136.8949566598487,
+        136.32025789254692
+      ],
+      "witness": [
+        136.41812098330016,
+        136.4120669269049
+      ],
+      "separate_grid": [
+        136.67941083709474,
+        136.5358037156937
+      ],
+      "basket": [
+        136.6516783719051,
+        136.50914873509316
+      ],
+      "frozen_nuisance": [
+        137.69012603226224,
+        135.5847421166828
+      ]
+    },
+    "archived_closer": {
+      "previous": "b",
+      "price": "a",
+      "witness": "a",
+      "separate_grid": "a",
+      "basket": "a",
+      "frozen_nuisance": "a"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "neither",
+      "neither",
+      "neither"
+    ],
+    "weights": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-12-16",
+    "series": "202612",
+    "T": 0.06024543378995434,
+    "F": 41011.21769121859,
+    "D": 0.9987958169351985,
+    "exposure": 1.0,
+    "K": 34900.0,
+    "cp": "P",
+    "bid": 168.0,
+    "ask": 306.0,
+    "mid": 237.0,
+    "volume": 1.0,
+    "scale": 69.0,
+    "test": true,
+    "k": -0.161358802298507,
+    "price_a": 296.45901646494247,
+    "price_b": 290.56721359389695,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "both",
+    "profile_a": 293.5207512970069,
+    "profile_b": 293.27056735511,
+    "flexible_witness": "both",
+    "global_a": 296.45901646494247,
+    "global_b": 290.56721359389695,
+    "global_verdict": "both",
+    "global_local_ok": true,
+    "buffer": 0.25,
+    "margin": null,
+    "min_a": 287.94919895244664,
+    "max_a": 296.45901646494247,
+    "min_b": 286.0253439922277,
+    "max_b": 293.27056735511,
+    "min_gap": -7.3531606926323905,
+    "max_gap": -0.2501839418968643,
+    "min_center": 287.6910444851334,
+    "max_center": 293.51311502941974,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 168.0,
+    "fair_high": 306.0,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        292.5667776490619,
+        292.80397886729094
+      ],
+      "price": [
+        293.5207512970069,
+        293.27056735511
+      ],
+      "witness": [
+        293.2795259982494,
+        293.2740776135399
+      ],
+      "separate_grid": [
+        293.3861687286794,
+        293.4051499235992
+      ],
+      "basket": [
+        293.3999350545966,
+        293.4183813879654
+      ],
+      "frozen_nuisance": [
+        296.45901646494247,
+        290.56721359389695
+      ]
+    },
+    "archived_closer": {
+      "previous": "unresolved",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "unresolved",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-12-16",
+    "series": "202612",
+    "T": 0.06024543378995434,
+    "F": 41011.21769121859,
+    "D": 0.9987958169351985,
+    "exposure": 1.0,
+    "K": 36600.0,
+    "cp": "P",
+    "bid": 400.0,
+    "ask": 505.0,
+    "mid": 452.5,
+    "volume": 11.0,
+    "scale": 52.5,
+    "test": true,
+    "k": -0.1137973910995679,
+    "price_a": 482.6501504740842,
+    "price_b": 472.870877608662,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "both",
+    "profile_a": 477.65558263930944,
+    "profile_b": 477.52321821338063,
+    "flexible_witness": "both",
+    "global_a": 482.6501504740842,
+    "global_b": 472.870877608662,
+    "global_verdict": "both",
+    "global_local_ok": true,
+    "buffer": 0.25,
+    "margin": null,
+    "min_a": 476.643216476878,
+    "max_a": 483.1968054383097,
+    "min_b": 470.9919563606302,
+    "max_b": 477.52321821338063,
+    "min_gap": -12.20484907767953,
+    "max_gap": -0.13236442592881303,
+    "min_center": 476.5407427862234,
+    "max_center": 477.7605140413731,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 401.9999999999999,
+    "fair_high": 491.3809523809524,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        479.10697044200697,
+        479.47477950930465
+      ],
+      "price": [
+        477.65558263930944,
+        477.52321821338063
+      ],
+      "witness": [
+        477.52762453154173,
+        477.52321821338063
+      ],
+      "separate_grid": [
+        477.5960578228913,
+        477.5827430299716
+      ],
+      "basket": [
+        477.25342134777645,
+        477.253419016761
+      ],
+      "frozen_nuisance": [
+        482.6501504740842,
+        472.870877608662
+      ]
+    },
+    "archived_closer": {
+      "previous": "unresolved",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "unresolved",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-12-16",
+    "series": "202612",
+    "T": 0.06024543378995434,
+    "F": 41011.21769121859,
+    "D": 0.9987958169351985,
+    "exposure": 1.0,
+    "K": 37000.0,
+    "cp": "P",
+    "bid": 530.0,
+    "ask": 535.0,
+    "mid": 532.5,
+    "volume": 88.0,
+    "scale": 5.0,
+    "test": true,
+    "k": -0.10292771886266397,
+    "price_a": 545.5793304121992,
+    "price_b": 534.7388249921154,
+    "verdict": "only_b",
+    "baseline": "neither",
+    "previous": "neither",
+    "profile_a": 540.0478760525464,
+    "profile_b": 539.9080346306665,
+    "flexible_witness": "neither",
+    "global_a": 545.5793304121992,
+    "global_b": 534.7388249921154,
+    "global_verdict": "only_b",
+    "global_local_ok": true,
+    "buffer": 0.5,
+    "margin": 0.2611750078846171,
+    "min_a": 539.9837486439085,
+    "max_a": 546.9074659268501,
+    "min_b": 533.3781642703127,
+    "max_b": 539.9080346306665,
+    "min_gap": -13.529301656537497,
+    "max_gap": -0.1398414218798507,
+    "min_center": 539.8884623051163,
+    "max_center": 540.1590777021572,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": 1.6218357296873478,
+    "possible_margin": true,
+    "fair_low": 530.0,
+    "fair_high": 535.0,
+    "closer": "b",
+    "closer_raw": "b",
+    "closer_robust": "b",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        539.996341891381,
+        540.9351241740109
+      ],
+      "price": [
+        540.0478760525464,
+        539.9080346306665
+      ],
+      "witness": [
+        539.9128288328006,
+        539.9080346306665
+      ],
+      "separate_grid": [
+        539.9872514747874,
+        539.9686592085253
+      ],
+      "basket": [
+        542.600221941022,
+        542.4801078861278
+      ],
+      "frozen_nuisance": [
+        545.5793304121992,
+        534.7388249921154
+      ]
+    },
+    "archived_closer": {
+      "previous": "a",
+      "price": "b",
+      "witness": "b",
+      "separate_grid": "b",
+      "basket": "b",
+      "frozen_nuisance": "b"
+    },
+    "stability": 1,
+    "fold_omissions": [
+      "only_b",
+      "neither",
+      "neither"
+    ],
+    "weights": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-12-16",
+    "series": "202612",
+    "T": 0.06024543378995434,
+    "F": 41011.21769121859,
+    "D": 0.9987958169351985,
+    "exposure": 1.0,
+    "K": 38500.0,
+    "cp": "P",
+    "bid": 800.0,
+    "ask": 1010.0,
+    "mid": 905.0,
+    "volume": 46.0,
+    "scale": 105.0,
+    "test": true,
+    "k": -0.06318739021314997,
+    "price_a": 883.4049747254946,
+    "price_b": 868.5322571740315,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "both",
+    "profile_a": 875.905801757928,
+    "profile_b": 875.6193058538033,
+    "flexible_witness": "both",
+    "global_a": 883.4049747254946,
+    "global_b": 868.5322571740315,
+    "global_verdict": "both",
+    "global_local_ok": true,
+    "buffer": 1.25,
+    "margin": null,
+    "min_a": 875.905801757928,
+    "max_a": 885.3261718786221,
+    "min_b": 866.764538964954,
+    "max_b": 875.6193058538033,
+    "min_gap": -18.5616329136681,
+    "max_gap": -0.2864959041246493,
+    "min_center": 875.7625538058657,
+    "max_center": 876.045355421788,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 800.0,
+    "fair_high": 1010.0,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        891.6222717453411,
+        892.8315783308251
+      ],
+      "price": [
+        875.905801757928,
+        875.6193058538033
+      ],
+      "witness": [
+        875.6247637206507,
+        875.6193058538033
+      ],
+      "separate_grid": [
+        875.8371995466518,
+        875.687908065448
+      ],
+      "basket": [
+        899.4312598248905,
+        898.3652678923135
+      ],
+      "frozen_nuisance": [
+        883.4049747254946,
+        868.5322571740315
+      ]
+    },
+    "archived_closer": {
+      "previous": "unresolved",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "unresolved",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-12-16",
+    "series": "202612",
+    "T": 0.06024543378995434,
+    "F": 41011.21769121859,
+    "D": 0.9987958169351985,
+    "exposure": 1.0,
+    "K": 41400.0,
+    "cp": "C",
+    "bid": 1220.0,
+    "ask": 1580.0,
+    "mid": 1400.0,
+    "volume": 26.0,
+    "scale": 180.0,
+    "test": true,
+    "k": 0.009435249324380226,
+    "price_a": 1610.6096798135354,
+    "price_b": 1602.8413134723378,
+    "verdict": "neither",
+    "baseline": "neither",
+    "previous": "neither",
+    "profile_a": 1606.8714213386734,
+    "profile_b": 1606.4037962460588,
+    "flexible_witness": "neither",
+    "global_a": 1616.2170675258287,
+    "global_b": 1597.4975893117557,
+    "global_verdict": "neither",
+    "global_local_ok": false,
+    "buffer": 2.5,
+    "margin": null,
+    "min_a": 1606.8714213386734,
+    "max_a": 1620.99490342389,
+    "min_b": 1600.3697593050922,
+    "max_b": 1613.2896500423428,
+    "min_gap": -20.622683547212187,
+    "max_gap": -0.4676250926145258,
+    "min_center": 1606.637608792366,
+    "max_center": 1613.5789073731505,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 1403.7878787878783,
+    "fair_high": 1580.0,
+    "closer": "b",
+    "closer_raw": "b",
+    "closer_robust": "b",
+    "closer_archives": "b",
+    "archived_pairs": {
+      "previous": [
+        1609.422155208315,
+        1609.246591015693
+      ],
+      "price": [
+        1606.8714213386734,
+        1606.4037962460588
+      ],
+      "witness": [
+        1606.4093356294138,
+        1606.4037962460588
+      ],
+      "separate_grid": [
+        1606.7552463094735,
+        1606.519971275634
+      ],
+      "basket": [
+        1627.6432475539923,
+        1626.5964106282845
+      ],
+      "frozen_nuisance": [
+        1616.2170675258287,
+        1597.4975893117557
+      ]
+    },
+    "archived_closer": {
+      "previous": "b",
+      "price": "b",
+      "witness": "b",
+      "separate_grid": "b",
+      "basket": "b",
+      "frozen_nuisance": "b"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "neither",
+      "neither",
+      "neither"
+    ],
+    "weights": [
+      0.6,
+      0.0,
+      0.4,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-12-16",
+    "series": "202612",
+    "T": 0.06024543378995434,
+    "F": 41011.21769121859,
+    "D": 0.9987958169351985,
+    "exposure": 1.0,
+    "K": 41500.0,
+    "cp": "C",
+    "bid": 1380.0,
+    "ask": 1790.0,
+    "mid": 1585.0,
+    "volume": 3.0,
+    "scale": 205.0,
+    "test": true,
+    "k": 0.01184779572976418,
+    "price_a": 1561.5153688393298,
+    "price_b": 1553.7682735722324,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "both",
+    "profile_a": 1557.7822315231497,
+    "profile_b": 1557.3253854552136,
+    "flexible_witness": "both",
+    "global_a": 1567.1150748136001,
+    "global_b": 1548.4326057477606,
+    "global_verdict": "both",
+    "global_local_ok": false,
+    "buffer": 2.5,
+    "margin": null,
+    "min_a": 1557.7822315231497,
+    "max_a": 1572.2754293561875,
+    "min_b": 1551.5761778922167,
+    "max_b": 1564.766666347915,
+    "min_gap": -20.69603711766005,
+    "max_gap": -0.4568460679361124,
+    "min_center": 1557.5538084891816,
+    "max_center": 1565.0474903832694,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 1380.0,
+    "fair_high": 1549.0000000000005,
+    "closer": "b",
+    "closer_raw": "unresolved",
+    "closer_robust": "b",
+    "closer_archives": "b",
+    "archived_pairs": {
+      "previous": [
+        1557.8525774518662,
+        1557.6540833719503
+      ],
+      "price": [
+        1557.7822315231497,
+        1557.3253854552136
+      ],
+      "witness": [
+        1557.3287749415585,
+        1557.3253854552136
+      ],
+      "separate_grid": [
+        1557.6642399317475,
+        1557.4433770469652
+      ],
+      "basket": [
+        1577.3132356048668,
+        1576.328949934094
+      ],
+      "frozen_nuisance": [
+        1567.1150748136001,
+        1548.4326057477606
+      ]
+    },
+    "archived_closer": {
+      "previous": "b",
+      "price": "b",
+      "witness": "b",
+      "separate_grid": "b",
+      "basket": "b",
+      "frozen_nuisance": "b"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.6,
+      0.0,
+      0.4,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-12-16",
+    "series": "202612",
+    "T": 0.06024543378995434,
+    "F": 41011.21769121859,
+    "D": 0.9987958169351985,
+    "exposure": 1.0,
+    "K": 41900.0,
+    "cp": "C",
+    "bid": 955.0,
+    "ask": 1430.0,
+    "mid": 1192.5,
+    "volume": 8.0,
+    "scale": 237.5,
+    "test": true,
+    "k": 0.021440195421203546,
+    "price_a": 1380.3901460294574,
+    "price_b": 1372.7858490337296,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "both",
+    "profile_a": 1376.699807164111,
+    "profile_b": 1376.299212285928,
+    "flexible_witness": "both",
+    "global_a": 1385.9256543274766,
+    "global_b": 1367.5158041554319,
+    "global_verdict": "both",
+    "global_local_ok": false,
+    "buffer": 2.5,
+    "margin": null,
+    "min_a": 1376.699807164111,
+    "max_a": 1392.2456356058915,
+    "min_b": 1371.0517889177524,
+    "max_b": 1384.8072419983116,
+    "min_gap": -21.190928592853954,
+    "max_gap": -0.4005948781830284,
+    "min_center": 1376.4995097250194,
+    "max_center": 1385.045667676406,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 1098.987782150614,
+    "fair_high": 1425.0000000000002,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        1382.9406796535923,
+        1382.6761421707959
+      ],
+      "price": [
+        1376.699807164111,
+        1376.299212285928
+      ],
+      "witness": [
+        1376.3041072691362,
+        1376.299212285928
+      ],
+      "separate_grid": [
+        1376.5750206713146,
+        1376.4239987789251
+      ],
+      "basket": [
+        1391.0948008127843,
+        1390.379641638311
+      ],
+      "frozen_nuisance": [
+        1385.9256543274766,
+        1367.5158041554319
+      ]
+    },
+    "archived_closer": {
+      "previous": "unresolved",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "unresolved",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.6,
+      0.0,
+      0.4,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-12-16",
+    "series": "202612",
+    "T": 0.06024543378995434,
+    "F": 41011.21769121859,
+    "D": 0.9987958169351985,
+    "exposure": 1.0,
+    "K": 43400.0,
+    "cp": "C",
+    "bid": 775.0,
+    "ask": 960.0,
+    "mid": 867.5,
+    "volume": 5.0,
+    "scale": 92.5,
+    "test": true,
+    "k": 0.056613809599470814,
+    "price_a": 872.454922608815,
+    "price_b": 867.6604179466785,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "both",
+    "profile_a": 870.0224732256426,
+    "profile_b": 869.9601221670154,
+    "flexible_witness": "both",
+    "global_a": 878.1306378362178,
+    "global_b": 862.2944414325594,
+    "global_verdict": "both",
+    "global_local_ok": false,
+    "buffer": 1.25,
+    "margin": null,
+    "min_a": 870.0224732256426,
+    "max_a": 880.8182326791066,
+    "min_b": 863.2894529264429,
+    "max_b": 873.9982329599416,
+    "min_gap": -17.528779752663407,
+    "max_gap": 0.010535670406290606,
+    "min_center": 869.991297696329,
+    "max_center": 873.993939487717,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 775.0,
+    "fair_high": 960.0,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        883.7010455569114,
+        883.5186168116236
+      ],
+      "price": [
+        870.0224732256426,
+        869.9601221670154
+      ],
+      "witness": [
+        869.9656232545489,
+        869.9601221670154
+      ],
+      "separate_grid": [
+        869.9951116687542,
+        869.9874837238751
+      ],
+      "basket": [
+        871.9130734715202,
+        871.8309269216841
+      ],
+      "frozen_nuisance": [
+        878.1306378362178,
+        862.2944414325594
+      ]
+    },
+    "archived_closer": {
+      "previous": "unresolved",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "unresolved",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.7,
+      0.0,
+      0.3,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-12-16",
+    "series": "202612",
+    "T": 0.06024543378995434,
+    "F": 41011.21769121859,
+    "D": 0.9987958169351985,
+    "exposure": 1.0,
+    "K": 44800.0,
+    "cp": "C",
+    "bid": 457.0,
+    "ask": 595.0,
+    "mid": 526.0,
+    "volume": 7.0,
+    "scale": 69.0,
+    "test": true,
+    "k": 0.08836250791405101,
+    "price_a": 586.9892949839984,
+    "price_b": 583.5218449513228,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "both",
+    "profile_a": 585.0774955046237,
+    "profile_b": 585.3107332003923,
+    "flexible_witness": "both",
+    "global_a": 591.4501604358729,
+    "global_b": 579.3477723701609,
+    "global_verdict": "both",
+    "global_local_ok": false,
+    "buffer": 1.25,
+    "margin": null,
+    "min_a": 579.9587401792346,
+    "max_a": 589.0564896191551,
+    "min_b": 578.2221287442046,
+    "max_b": 585.3107332003923,
+    "min_gap": -9.372464540981943,
+    "max_gap": 0.42977166737154904,
+    "min_center": 580.1588968170901,
+    "max_center": 585.2731297342472,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 492.19999999999993,
+    "fair_high": 595.0,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        576.764936609147,
+        576.9097614887021
+      ],
+      "price": [
+        585.0774955046237,
+        585.3107332003923
+      ],
+      "witness": [
+        585.0774955046237,
+        585.0831804799385
+      ],
+      "separate_grid": [
+        585.1786789097414,
+        585.2095497952602
+      ],
+      "basket": [
+        585.4422527705424,
+        585.462883016298
+      ],
+      "frozen_nuisance": [
+        591.4501604358729,
+        579.3477723701609
+      ]
+    },
+    "archived_closer": {
+      "previous": "unresolved",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "unresolved",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.7,
+      0.0,
+      0.3,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-12-16",
+    "series": "202612",
+    "T": 0.06024543378995434,
+    "F": 41011.21769121859,
+    "D": 0.9987958169351985,
+    "exposure": 1.0,
+    "K": 46000.0,
+    "cp": "C",
+    "bid": 371.0,
+    "ask": 380.0,
+    "mid": 375.5,
+    "volume": 146.0,
+    "scale": 4.5,
+    "test": true,
+    "k": 0.11479576498220655,
+    "price_a": 385.5007018744543,
+    "price_b": 382.1514107614687,
+    "verdict": "neither",
+    "baseline": "neither",
+    "previous": "neither",
+    "profile_a": 383.60423094831685,
+    "profile_b": 383.90947818423547,
+    "flexible_witness": "neither",
+    "global_a": 388.3454082636605,
+    "global_b": 379.51430962731854,
+    "global_verdict": "only_b",
+    "global_local_ok": false,
+    "buffer": 0.25,
+    "margin": null,
+    "min_a": 381.33056733152415,
+    "max_a": 386.6195103731258,
+    "min_b": 380.30841598130326,
+    "max_b": 383.90947818423547,
+    "min_gap": -5.698352552931878,
+    "max_gap": 0.5383644227991631,
+    "min_center": 381.59806490550545,
+    "max_center": 383.8494903801285,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 371.0,
+    "fair_high": 380.0,
+    "closer": "b",
+    "closer_raw": "b",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        384.6430145342411,
+        384.89920494829437
+      ],
+      "price": [
+        383.60423094831685,
+        383.90947818423547
+      ],
+      "witness": [
+        383.60423094831685,
+        383.6102328958792
+      ],
+      "separate_grid": [
+        383.7625203198123,
+        383.7511888127034
+      ],
+      "basket": [
+        384.0966592287329,
+        384.0723454171549
+      ],
+      "frozen_nuisance": [
+        388.3454082636605,
+        379.51430962731854
+      ]
+    },
+    "archived_closer": {
+      "previous": "a",
+      "price": "a",
+      "witness": "a",
+      "separate_grid": "b",
+      "basket": "b",
+      "frozen_nuisance": "b"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "neither",
+      "neither",
+      "neither"
+    ],
+    "weights": [
+      0.6,
+      0.0,
+      0.4,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-12-16",
+    "series": "202612",
+    "T": 0.06024543378995434,
+    "F": 41011.21769121859,
+    "D": 0.9987958169351985,
+    "exposure": 1.0,
+    "K": 47000.0,
+    "cp": "C",
+    "bid": 251.0,
+    "ask": 270.0,
+    "mid": 260.5,
+    "volume": 49.0,
+    "scale": 9.5,
+    "test": true,
+    "k": 0.1363019702031701,
+    "price_a": 262.1316388964295,
+    "price_b": 259.6643372168663,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "neither",
+    "profile_a": 260.7372229552355,
+    "profile_b": 260.949403585263,
+    "flexible_witness": "both",
+    "global_a": 264.22326280822045,
+    "global_b": 257.7367376642712,
+    "global_verdict": "both",
+    "global_local_ok": false,
+    "buffer": 0.25,
+    "margin": null,
+    "min_a": 260.7372229552355,
+    "max_a": 263.02866319649223,
+    "min_b": 258.86712050109253,
+    "max_b": 262.28085476366203,
+    "min_gap": -4.129572313484402,
+    "max_gap": 0.4087705475179454,
+    "min_center": 260.84331327024927,
+    "max_center": 262.0764694899031,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 251.0,
+    "fair_high": 270.0,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        271.25160076181356,
+        271.6706295503239
+      ],
+      "price": [
+        260.7372229552355,
+        260.949403585263
+      ],
+      "witness": [
+        260.7372229552355,
+        260.7435031598301
+      ],
+      "separate_grid": [
+        260.8272844700872,
+        260.8593420707539
+      ],
+      "basket": [
+        260.6996893424404,
+        260.7367043948914
+      ],
+      "frozen_nuisance": [
+        264.22326280822045,
+        257.7367376642712
+      ]
+    },
+    "archived_closer": {
+      "previous": "a",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "unresolved",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.6,
+      0.0,
+      0.4,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-12-16",
+    "series": "202612",
+    "T": 0.06024543378995434,
+    "F": 41011.21769121859,
+    "D": 0.9987958169351985,
+    "exposure": 1.0,
+    "K": 48000.0,
+    "cp": "C",
+    "bid": 184.0,
+    "ask": 195.0,
+    "mid": 189.5,
+    "volume": 75.0,
+    "scale": 5.5,
+    "test": true,
+    "k": 0.1573553794010024,
+    "price_a": 187.53141811353913,
+    "price_b": 185.68807935983594,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "both",
+    "profile_a": 186.5616484953872,
+    "profile_b": 186.5802734346979,
+    "flexible_witness": "both",
+    "global_a": 188.986072540767,
+    "global_b": 184.34978824754302,
+    "global_verdict": "both",
+    "global_local_ok": false,
+    "buffer": 0.25,
+    "margin": null,
+    "min_a": 186.5616484953872,
+    "max_a": 188.44944463461937,
+    "min_b": 185.07435141147292,
+    "max_b": 187.96138756547703,
+    "min_gap": -3.1241577923373636,
+    "max_gap": 0.13091520575521481,
+    "min_center": 186.57096096504256,
+    "max_center": 187.8959299625994,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 184.0,
+    "fair_high": 195.0,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        188.42934097166085,
+        188.77573424567498
+      ],
+      "price": [
+        186.5616484953872,
+        186.5802734346979
+      ],
+      "witness": [
+        186.55102764952593,
+        186.55578997688087
+      ],
+      "separate_grid": [
+        186.5371940648797,
+        186.6047278657274
+      ],
+      "basket": [
+        186.46029164054121,
+        186.53081332500426
+      ],
+      "frozen_nuisance": [
+        188.986072540767,
+        184.34978824754302
+      ]
+    },
+    "archived_closer": {
+      "previous": "unresolved",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "unresolved",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.6,
+      0.0,
+      0.4,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-12-16",
+    "series": "202612",
+    "T": 0.06024543378995434,
+    "F": 41011.21769121859,
+    "D": 0.9987958169351985,
+    "exposure": 1.0,
+    "K": 48600.0,
+    "cp": "C",
+    "bid": 132.0,
+    "ask": 220.0,
+    "mid": 176.0,
+    "volume": 3.0,
+    "scale": 44.0,
+    "test": true,
+    "k": 0.16977789939955956,
+    "price_a": 158.33641740556476,
+    "price_b": 156.7578549197201,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "both",
+    "profile_a": 157.57819217964422,
+    "profile_b": 157.45704329146133,
+    "flexible_witness": "both",
+    "global_a": 159.47375524444556,
+    "global_b": 155.70907236210826,
+    "global_verdict": "both",
+    "global_local_ok": false,
+    "buffer": 0.25,
+    "margin": null,
+    "min_a": 157.57819217964422,
+    "max_a": 158.90991148318523,
+    "min_b": 156.2290141787017,
+    "max_b": 158.00727238329168,
+    "min_gap": -2.6808973044835254,
+    "max_gap": -0.0714498582232256,
+    "min_center": 157.5176177355528,
+    "max_center": 158.04299731240332,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 150.0,
+    "fair_high": 165.00000000000006,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        153.499440439195,
+        153.75853821834386
+      ],
+      "price": [
+        157.57819217964422,
+        157.45704329146133
+      ],
+      "witness": [
+        157.46295824739502,
+        157.45704329146133
+      ],
+      "separate_grid": [
+        157.48720177783193,
+        157.5480336934794
+      ],
+      "basket": [
+        157.48265185572149,
+        157.54366054551951
+      ],
+      "frozen_nuisance": [
+        159.47375524444556,
+        155.70907236210826
+      ]
+    },
+    "archived_closer": {
+      "previous": "unresolved",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "unresolved",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.6,
+      0.0,
+      0.4,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-12-16",
+    "series": "202612",
+    "T": 0.06024543378995434,
+    "F": 41011.21769121859,
+    "D": 0.9987958169351985,
+    "exposure": 1.0,
+    "K": 49000.0,
+    "cp": "C",
+    "bid": 140.0,
+    "ask": 146.0,
+    "mid": 143.0,
+    "volume": 91.0,
+    "scale": 4.1011217691218596,
+    "test": true,
+    "k": 0.1779746666037382,
+    "price_a": 142.77653691990736,
+    "price_b": 141.33716031860808,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "neither",
+    "profile_a": 142.1412822211821,
+    "profile_b": 141.92503626514568,
+    "flexible_witness": "both",
+    "global_a": 143.72941896799523,
+    "global_b": 140.45534639880168,
+    "global_verdict": "both",
+    "global_local_ok": false,
+    "buffer": 0.25,
+    "margin": null,
+    "min_a": 142.07674033531478,
+    "max_a": 143.2890051462081,
+    "min_b": 140.86291314780945,
+    "max_b": 141.92503626514568,
+    "min_gap": -2.4260919983986593,
+    "max_gap": -0.20985887520090343,
+    "min_center": 141.96840095359414,
+    "max_center": 142.07595914700877,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 140.0,
+    "fair_high": 145.0,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        138.53908549425287,
+        138.72881616516608
+      ],
+      "price": [
+        142.1412822211821,
+        141.92503626514568
+      ],
+      "witness": [
+        141.930142120764,
+        141.92503626514565
+      ],
+      "separate_grid": [
+        142.014290700037,
+        142.05202778644357
+      ],
+      "basket": [
+        142.01082861913974,
+        142.0487002147826
+      ],
+      "frozen_nuisance": [
+        143.72941896799523,
+        140.45534639880168
+      ]
+    },
+    "archived_closer": {
+      "previous": "b",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "unresolved",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.6,
+      0.0,
+      0.4,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2026-12-16",
+    "series": "202612",
+    "T": 0.06024543378995434,
+    "F": 41011.21769121859,
+    "D": 0.9987958169351985,
+    "exposure": 1.0,
+    "K": 49200.0,
+    "cp": "C",
+    "bid": 107.0,
+    "ask": 135.0,
+    "mid": 121.0,
+    "volume": 1.0,
+    "scale": 14.0,
+    "test": true,
+    "k": 0.18204799199137392,
+    "price_a": 135.32606399875186,
+    "price_b": 133.94675235714914,
+    "verdict": "only_b",
+    "baseline": "both",
+    "previous": "both",
+    "profile_a": 134.74705538931045,
+    "profile_b": 134.48393618664684,
+    "flexible_witness": "both",
+    "global_a": 136.19457691291402,
+    "global_b": 133.14097661290256,
+    "global_verdict": "only_b",
+    "global_local_ok": false,
+    "buffer": 0.25,
+    "margin": 0.326063998751863,
+    "min_a": 134.51978111086837,
+    "max_a": 135.80800032526673,
+    "min_b": 133.49962877862228,
+    "max_b": 134.48393618664684,
+    "min_gap": -2.308371546644438,
+    "max_gap": -0.2631192026636029,
+    "min_center": 134.380186676969,
+    "max_center": 134.65381455194452,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": 0.8080003252667609,
+    "possible_margin": true,
+    "fair_low": 128.99999999999997,
+    "fair_high": 135.0,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        131.38775648373453,
+        131.5407435980725
+      ],
+      "price": [
+        134.74705538931045,
+        134.48393618664684
+      ],
+      "witness": [
+        134.4892796599556,
+        134.48393618664682
+      ],
+      "separate_grid": [
+        134.60206330849894,
+        134.62892826758463
+      ],
+      "basket": [
+        134.59914514820827,
+        134.62612348407313
+      ],
+      "frozen_nuisance": [
+        136.19457691291402,
+        133.14097661290256
+      ]
+    },
+    "archived_closer": {
+      "previous": "unresolved",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "unresolved",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "only_b",
+      "only_b",
+      "only_b"
+    ],
+    "weights": [
+      0.6,
+      0.0,
+      0.4,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2027-01-20",
+    "series": "202701",
+    "T": 0.15613584474885844,
+    "F": 40464.0,
+    "D": 0.9968821537142623,
+    "exposure": 1.0,
+    "K": 40000.0,
+    "cp": "P",
+    "bid": 1200.0,
+    "ask": 2200.0,
+    "mid": 1700.0,
+    "volume": 1.0,
+    "scale": 500.0,
+    "test": true,
+    "k": -0.011533235813673067,
+    "price_a": 2067.420161162218,
+    "price_b": 2069.822609055484,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "both",
+    "profile_a": 2061.125585726642,
+    "profile_b": 2075.7086788174956,
+    "flexible_witness": "both",
+    "global_a": 2076.8620243155824,
+    "global_b": 2060.9935044124663,
+    "global_verdict": "both",
+    "global_local_ok": false,
+    "buffer": 2.5,
+    "margin": null,
+    "min_a": 2057.612855597009,
+    "max_a": 2074.402191134922,
+    "min_b": 2063.2341826846564,
+    "max_b": 2078.872807964538,
+    "min_gap": -11.16800845026543,
+    "max_gap": 21.259952367529234,
+    "min_center": 2068.2428317807735,
+    "max_center": 2068.8181869097893,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 1200.0,
+    "fair_high": 2200.0,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        2051.2526083395587,
+        2066.7915455315615
+      ],
+      "price": [
+        2061.125585726642,
+        2075.7086788174956
+      ],
+      "witness": [
+        2061.125585726642,
+        2061.1275797566996
+      ],
+      "separate_grid": [
+        2061.125516429388,
+        2075.708748114859
+      ],
+      "basket": [
+        2061.1255164351332,
+        2075.708748120058
+      ],
+      "frozen_nuisance": [
+        2076.8620243155824,
+        2060.9935044124663
+      ]
+    },
+    "archived_closer": {
+      "previous": "unresolved",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "unresolved",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.6,
+      0.0,
+      0.4,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2027-01-20",
+    "series": "202701",
+    "T": 0.15613584474885844,
+    "F": 40464.0,
+    "D": 0.9968821537142623,
+    "exposure": 1.0,
+    "K": 47000.0,
+    "cp": "C",
+    "bid": 585.0,
+    "ask": 760.0,
+    "mid": 672.5,
+    "volume": 6.0,
+    "scale": 87.5,
+    "test": true,
+    "k": 0.1497349117824493,
+    "price_a": 525.3073322981853,
+    "price_b": 530.034391691599,
+    "verdict": "neither",
+    "baseline": "neither",
+    "previous": "neither",
+    "profile_a": 522.9089743327917,
+    "profile_b": 532.2379799822509,
+    "flexible_witness": "neither",
+    "global_a": 530.903500884104,
+    "global_b": 524.8926856800782,
+    "global_verdict": "neither",
+    "global_local_ok": false,
+    "buffer": 1.25,
+    "margin": null,
+    "min_a": 520.5366458798183,
+    "max_a": 528.2380075928627,
+    "min_b": 527.2305023199658,
+    "max_b": 533.845983371388,
+    "min_gap": -1.007505272896789,
+    "max_gap": 13.309337491569751,
+    "min_center": 527.1913146256031,
+    "max_center": 527.7342549564142,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 585.0,
+    "fair_high": 760.0,
+    "closer": "b",
+    "closer_raw": "b",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        508.085443737765,
+        517.7532116233598
+      ],
+      "price": [
+        522.9089743327917,
+        532.2379799822509
+      ],
+      "witness": [
+        522.9089743327917,
+        522.9148191523835
+      ],
+      "separate_grid": [
+        522.8405058134995,
+        532.3064485015113
+      ],
+      "basket": [
+        522.8405058552361,
+        532.3064485416758
+      ],
+      "frozen_nuisance": [
+        530.903500884104,
+        524.8926856800782
+      ]
+    },
+    "archived_closer": {
+      "previous": "b",
+      "price": "b",
+      "witness": "b",
+      "separate_grid": "b",
+      "basket": "b",
+      "frozen_nuisance": "a"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "neither",
+      "neither",
+      "neither"
+    ],
+    "weights": [
+      0.7,
+      0.0,
+      0.3,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2027-01-20",
+    "series": "202701",
+    "T": 0.15613584474885844,
+    "F": 40464.0,
+    "D": 0.9968821537142623,
+    "exposure": 1.0,
+    "K": 50000.0,
+    "cp": "C",
+    "bid": 300.0,
+    "ask": 359.0,
+    "mid": 329.5,
+    "volume": 25.0,
+    "scale": 29.5,
+    "test": true,
+    "k": 0.21161031550053672,
+    "price_a": 293.65142878244694,
+    "price_b": 295.9073115920361,
+    "verdict": "neither",
+    "baseline": "neither",
+    "previous": "neither",
+    "profile_a": 291.97912187728593,
+    "profile_b": 297.44201956761503,
+    "flexible_witness": "neither",
+    "global_a": 296.1598891401884,
+    "global_b": 293.6052496286676,
+    "global_verdict": "neither",
+    "global_local_ok": false,
+    "buffer": 0.25,
+    "margin": null,
+    "min_a": 291.97912187728593,
+    "max_a": 295.5583629494663,
+    "min_b": 295.1312134722993,
+    "max_b": 301.7990569013675,
+    "min_gap": 0.6341031234757051,
+    "max_gap": 7.8410920773866986,
+    "min_center": 294.7105707224505,
+    "max_center": 297.88251523759845,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": 1.7990569013675497,
+    "possible_margin": true,
+    "fair_low": 300.0,
+    "fair_high": 359.0,
+    "closer": "b",
+    "closer_raw": "b",
+    "closer_robust": "b",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        284.62505336147433,
+        290.8100201559298
+      ],
+      "price": [
+        291.97912187728593,
+        297.44201956761503
+      ],
+      "witness": [
+        291.97912187728593,
+        291.98180722746065
+      ],
+      "separate_grid": [
+        293.24757707065834,
+        296.1735643743209
+      ],
+      "basket": [
+        293.24757697800146,
+        296.17356428512386
+      ],
+      "frozen_nuisance": [
+        296.1598891401884,
+        293.6052496286676
+      ]
+    },
+    "archived_closer": {
+      "previous": "b",
+      "price": "b",
+      "witness": "b",
+      "separate_grid": "b",
+      "basket": "b",
+      "frozen_nuisance": "a"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "neither",
+      "neither",
+      "neither"
+    ],
+    "weights": [
+      0.6,
+      0.0,
+      0.4,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "date": "2026-11-24",
+    "expiry": "2027-01-20",
+    "series": "202701",
+    "T": 0.15613584474885844,
+    "F": 40464.0,
+    "D": 0.9968821537142623,
+    "exposure": 1.0,
+    "K": 50500.0,
+    "cp": "C",
+    "bid": 208.0,
+    "ask": 320.0,
+    "mid": 264.0,
+    "volume": 1.0,
+    "scale": 56.0,
+    "test": true,
+    "k": 0.22156064635370484,
+    "price_a": 265.82715454331867,
+    "price_b": 267.8711481601896,
+    "verdict": "both",
+    "baseline": "both",
+    "previous": "both",
+    "profile_a": 264.34387025338316,
+    "profile_b": 269.2342630419573,
+    "flexible_witness": "both",
+    "global_a": 268.0520809782219,
+    "global_b": 265.82647583753806,
+    "global_verdict": "both",
+    "global_local_ok": false,
+    "buffer": 0.25,
+    "margin": null,
+    "min_a": 264.34387025338316,
+    "max_a": 268.3663553203969,
+    "min_b": 267.17454010236344,
+    "max_b": 274.45852149395296,
+    "min_gap": 0.5893659656587437,
+    "max_gap": 7.044901459493443,
+    "min_center": 266.7890666476702,
+    "max_center": 270.94065013410585,
+    "robust": "unresolved",
+    "best_edge_a": null,
+    "best_edge_b": null,
+    "possible_margin": false,
+    "fair_low": 223.33333333333331,
+    "fair_high": 320.0,
+    "closer": "unresolved",
+    "closer_raw": "unresolved",
+    "closer_robust": "unresolved",
+    "closer_archives": "unresolved",
+    "archived_pairs": {
+      "previous": [
+        261.354565850506,
+        264.61471306401285
+      ],
+      "price": [
+        264.34387025338316,
+        269.2342630419573
+      ],
+      "witness": [
+        264.34387025338316,
+        264.3473011021219
+      ],
+      "separate_grid": [
+        266.0010254372605,
+        267.5771078581237
+      ],
+      "basket": [
+        266.0010253863159,
+        267.57710780908224
+      ],
+      "frozen_nuisance": [
+        268.0520809782219,
+        265.82647583753806
+      ]
+    },
+    "archived_closer": {
+      "previous": "unresolved",
+      "price": "unresolved",
+      "witness": "unresolved",
+      "separate_grid": "unresolved",
+      "basket": "unresolved",
+      "frozen_nuisance": "unresolved"
+    },
+    "stability": 3,
+    "fold_omissions": [
+      "both",
+      "both",
+      "both"
+    ],
+    "weights": [
+      0.6,
+      0.0,
+      0.4,
+      0.0,
+      0.0
+    ]
+  }
+]

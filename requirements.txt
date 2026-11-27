@@ -1,0 +1,10 @@
+numpy==2.3.5
+scipy==1.17.0
+osqp==1.0.5
+# Dépendances transitives du solveur dans l'environnement de référence.
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+joblib==1.6.0
+cloudpickle==3.1.3
+setuptools==84.2.1
+./moteur_pip/dist/heston_regime_engine-1.0.0-py3-none-any.whl

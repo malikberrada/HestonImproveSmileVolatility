@@ -1,0 +1,402 @@
+[
+  {
+    "objective": "market",
+    "day": "2024-11-15",
+    "model": "Heston",
+    "series": "202411",
+    "strike": "22650.0",
+    "side": "P",
+    "ode_p1p2_points": 167.40415553508873,
+    "abs_difference_points": 1.5651096418878296e-08
+  },
+  {
+    "objective": "market",
+    "day": "2024-11-15",
+    "model": "DeuxFacteurs",
+    "series": "202411",
+    "strike": "22650.0",
+    "side": "P",
+    "ode_p1p2_points": 168.07403555550212,
+    "abs_difference_points": 1.1854695003421512e-10
+  },
+  {
+    "objective": "market",
+    "day": "2024-11-15",
+    "model": "Etendu",
+    "series": "202411",
+    "strike": "22650.0",
+    "side": "P",
+    "ode_p1p2_points": 168.63409591101936,
+    "abs_difference_points": 1.5347723092418164e-12
+  },
+  {
+    "objective": "market",
+    "day": "2024-11-15",
+    "model": "EtenduReg",
+    "series": "202411",
+    "strike": "22650.0",
+    "side": "P",
+    "ode_p1p2_points": 169.62208877218987,
+    "abs_difference_points": 1.8559376258053817e-11
+  },
+  {
+    "objective": "market",
+    "day": "2024-11-15",
+    "model": "EtenduEcheances",
+    "series": "202411",
+    "strike": "22650.0",
+    "side": "P",
+    "ode_p1p2_points": 171.00360516368343,
+    "abs_difference_points": 8.952838470577262e-12
+  },
+  {
+    "objective": "market",
+    "day": "2024-11-15",
+    "model": "EtenduHorloges",
+    "series": "202411",
+    "strike": "22650.0",
+    "side": "P",
+    "ode_p1p2_points": 170.3863494664289,
+    "abs_difference_points": 4.757794158649631e-11
+  },
+  {
+    "objective": "market",
+    "day": "2024-11-15",
+    "model": "EtenduCotations",
+    "series": "202411",
+    "strike": "22650.0",
+    "side": "P",
+    "ode_p1p2_points": 170.3863494664289,
+    "abs_difference_points": 4.757794158649631e-11
+  },
+  {
+    "objective": "market",
+    "day": "2024-11-15",
+    "model": "HestonReglements",
+    "series": "202411",
+    "strike": "22650.0",
+    "side": "P",
+    "ode_p1p2_points": 169.99893040647305,
+    "abs_difference_points": 4.894786798104178e-10
+  },
+  {
+    "objective": "market",
+    "day": "2026-11-24",
+    "model": "Heston",
+    "series": "202611F4",
+    "strike": "41400.0",
+    "side": "C",
+    "ode_p1p2_points": 743.9225429489387,
+    "abs_difference_points": 7.503331289626658e-12
+  },
+  {
+    "objective": "market",
+    "day": "2026-11-24",
+    "model": "Heston_transfert",
+    "series": "202611F4",
+    "strike": "41400.0",
+    "side": "C",
+    "ode_p1p2_points": 777.1380252247106,
+    "abs_difference_points": 4.888534022029489e-12
+  },
+  {
+    "objective": "market",
+    "day": "2026-11-24",
+    "model": "DeuxFacteurs",
+    "series": "202611F4",
+    "strike": "41400.0",
+    "side": "C",
+    "ode_p1p2_points": 768.2317150241071,
+    "abs_difference_points": 4.547473508864641e-12
+  },
+  {
+    "objective": "market",
+    "day": "2026-11-24",
+    "model": "DeuxFacteurs_transfert",
+    "series": "202611F4",
+    "strike": "41400.0",
+    "side": "C",
+    "ode_p1p2_points": 805.5672022003744,
+    "abs_difference_points": 2.2737367544323206e-12
+  },
+  {
+    "objective": "market",
+    "day": "2026-11-24",
+    "model": "Etendu",
+    "series": "202611F4",
+    "strike": "41400.0",
+    "side": "C",
+    "ode_p1p2_points": 768.524759755802,
+    "abs_difference_points": 5.115907697472721e-12
+  },
+  {
+    "objective": "market",
+    "day": "2026-11-24",
+    "model": "Etendu_transfert",
+    "series": "202611F4",
+    "strike": "41400.0",
+    "side": "C",
+    "ode_p1p2_points": 811.4020276021063,
+    "abs_difference_points": 6.934897101018578e-12
+  },
+  {
+    "objective": "market",
+    "day": "2026-11-24",
+    "model": "EtenduReg",
+    "series": "202611F4",
+    "strike": "41400.0",
+    "side": "C",
+    "ode_p1p2_points": 818.9786450225381,
+    "abs_difference_points": 6.0254023992456496e-12
+  },
+  {
+    "objective": "market",
+    "day": "2026-11-24",
+    "model": "EtenduReg_transfert",
+    "series": "202611F4",
+    "strike": "41400.0",
+    "side": "C",
+    "ode_p1p2_points": 806.672796598402,
+    "abs_difference_points": 5.9117155615240335e-12
+  },
+  {
+    "objective": "market",
+    "day": "2026-11-24",
+    "model": "EtenduEcheances",
+    "series": "202611F4",
+    "strike": "41400.0",
+    "side": "C",
+    "ode_p1p2_points": 763.4116579121694,
+    "abs_difference_points": 2.2737367544323206e-12
+  },
+  {
+    "objective": "market",
+    "day": "2026-11-24",
+    "model": "EtenduHorloges",
+    "series": "202611F4",
+    "strike": "41400.0",
+    "side": "C",
+    "ode_p1p2_points": 765.3995451567191,
+    "abs_difference_points": 4.206412995699793e-12
+  },
+  {
+    "objective": "market",
+    "day": "2026-11-24",
+    "model": "EtenduCotations",
+    "series": "202611F4",
+    "strike": "41400.0",
+    "side": "C",
+    "ode_p1p2_points": 816.7763391070341,
+    "abs_difference_points": 2.1600499167107046e-12
+  },
+  {
+    "objective": "market",
+    "day": "2026-11-24",
+    "model": "HestonReglements",
+    "series": "202611F4",
+    "strike": "41400.0",
+    "side": "C",
+    "ode_p1p2_points": 800.6478432891454,
+    "abs_difference_points": 8.981260180007666e-12
+  },
+  {
+    "objective": "points",
+    "day": "2024-11-15",
+    "model": "Heston",
+    "series": "202411",
+    "strike": "22650.0",
+    "side": "P",
+    "ode_p1p2_points": 188.54249416538434,
+    "abs_difference_points": 3.069544618483633e-12
+  },
+  {
+    "objective": "points",
+    "day": "2024-11-15",
+    "model": "DeuxFacteurs",
+    "series": "202411",
+    "strike": "22650.0",
+    "side": "P",
+    "ode_p1p2_points": 171.30103539886895,
+    "abs_difference_points": 8.526512829121202e-14
+  },
+  {
+    "objective": "points",
+    "day": "2024-11-15",
+    "model": "Etendu",
+    "series": "202411",
+    "strike": "22650.0",
+    "side": "P",
+    "ode_p1p2_points": 173.26218548991343,
+    "abs_difference_points": 1.4139800441625994e-10
+  },
+  {
+    "objective": "points",
+    "day": "2024-11-15",
+    "model": "EtenduReg",
+    "series": "202411",
+    "strike": "22650.0",
+    "side": "P",
+    "ode_p1p2_points": 178.73473985336196,
+    "abs_difference_points": 2.0747847884194925e-12
+  },
+  {
+    "objective": "points",
+    "day": "2026-11-24",
+    "model": "Heston",
+    "series": "202611F4",
+    "strike": "41400.0",
+    "side": "C",
+    "ode_p1p2_points": 824.9045047870105,
+    "abs_difference_points": 5.684341886080801e-13
+  },
+  {
+    "objective": "points",
+    "day": "2026-11-24",
+    "model": "Heston_transfert",
+    "series": "202611F4",
+    "strike": "41400.0",
+    "side": "C",
+    "ode_p1p2_points": 531.7890624095221,
+    "abs_difference_points": 3.751665644813329e-12
+  },
+  {
+    "objective": "points",
+    "day": "2026-11-24",
+    "model": "DeuxFacteurs",
+    "series": "202611F4",
+    "strike": "41400.0",
+    "side": "C",
+    "ode_p1p2_points": 832.3418914757902,
+    "abs_difference_points": 6.480149750132114e-12
+  },
+  {
+    "objective": "points",
+    "day": "2026-11-24",
+    "model": "DeuxFacteurs_transfert",
+    "series": "202611F4",
+    "strike": "41400.0",
+    "side": "C",
+    "ode_p1p2_points": 823.5763274960246,
+    "abs_difference_points": 3.637978807091713e-12
+  },
+  {
+    "objective": "points",
+    "day": "2026-11-24",
+    "model": "Etendu",
+    "series": "202611F4",
+    "strike": "41400.0",
+    "side": "C",
+    "ode_p1p2_points": 833.2331084253298,
+    "abs_difference_points": 5.343281372915953e-12
+  },
+  {
+    "objective": "points",
+    "day": "2026-11-24",
+    "model": "Etendu_transfert",
+    "series": "202611F4",
+    "strike": "41400.0",
+    "side": "C",
+    "ode_p1p2_points": 827.6799345567136,
+    "abs_difference_points": 6.59383658785373e-12
+  },
+  {
+    "objective": "points",
+    "day": "2026-11-24",
+    "model": "EtenduReg",
+    "series": "202611F4",
+    "strike": "41400.0",
+    "side": "C",
+    "ode_p1p2_points": 844.9114665277722,
+    "abs_difference_points": 4.774847184307873e-12
+  },
+  {
+    "objective": "points",
+    "day": "2026-11-24",
+    "model": "EtenduReg_transfert",
+    "series": "202611F4",
+    "strike": "41400.0",
+    "side": "C",
+    "ode_p1p2_points": 623.1176010897831,
+    "abs_difference_points": 6.0254023992456496e-12
+  },
+  {
+    "objective": "night",
+    "day": "2026-11-24",
+    "model": "Heston",
+    "series": "202611F4",
+    "strike": "44000.0",
+    "side": "C",
+    "ode_p1p2_points": 67.76645398416225,
+    "abs_difference_points": 1.9056756173085887e-11
+  },
+  {
+    "objective": "night",
+    "day": "2026-11-24",
+    "model": "DeuxFacteurs",
+    "series": "202611F4",
+    "strike": "44000.0",
+    "side": "C",
+    "ode_p1p2_points": 70.09672166892214,
+    "abs_difference_points": 2.1898927116126288e-11
+  },
+  {
+    "objective": "night",
+    "day": "2026-11-24",
+    "model": "Etendu",
+    "series": "202611F4",
+    "strike": "44000.0",
+    "side": "C",
+    "ode_p1p2_points": 75.05746970899912,
+    "abs_difference_points": 5.02145383052266e-08
+  },
+  {
+    "objective": "night",
+    "day": "2026-11-24",
+    "model": "EtenduReg",
+    "series": "202611F4",
+    "strike": "44000.0",
+    "side": "C",
+    "ode_p1p2_points": 71.70448050760379,
+    "abs_difference_points": 1.9909407455998007e-11
+  },
+  {
+    "objective": "night",
+    "day": "2026-11-24",
+    "model": "EtenduEcheances",
+    "series": "202611F4",
+    "strike": "44000.0",
+    "side": "C",
+    "ode_p1p2_points": 71.96254611085556,
+    "abs_difference_points": 1.4864554032101296e-11
+  },
+  {
+    "objective": "night",
+    "day": "2026-11-24",
+    "model": "EtenduHorloges",
+    "series": "202611F4",
+    "strike": "44000.0",
+    "side": "C",
+    "ode_p1p2_points": 71.96254611085556,
+    "abs_difference_points": 1.4864554032101296e-11
+  },
+  {
+    "objective": "night",
+    "day": "2026-11-24",
+    "model": "EtenduCotations",
+    "series": "202611F4",
+    "strike": "44000.0",
+    "side": "C",
+    "ode_p1p2_points": 71.96254611085556,
+    "abs_difference_points": 1.4864554032101296e-11
+  },
+  {
+    "objective": "night",
+    "day": "2026-11-24",
+    "model": "HestonReglements",
+    "series": "202611F4",
+    "strike": "44000.0",
+    "side": "C",
+    "ode_p1p2_points": 45.406049596516986,
+    "abs_difference_points": 2.0179413695586845e-12
+  }
+]

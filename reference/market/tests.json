@@ -1,0 +1,51 @@
+{
+  "black_max_error_points": 1.0325074129013956e-14,
+  "ode_probability_inversion_error_points": 9.992007221626409e-15,
+  "reference_forward": 100,
+  "grid_max_error_points": 2.886579864025407e-15,
+  "batch_max_error": 0.0,
+  "cpu_cuda_max_error_points": null,
+  "short_skew_example": [
+    {
+      "days": 1.0,
+      "extended": -0.45265326062050126,
+      "heston": -0.23559583365735692
+    },
+    {
+      "days": 0.1,
+      "extended": -0.7203466666174483,
+      "heston": -0.23569172137109604
+    },
+    {
+      "days": 0.01,
+      "extended": -1.2619634915664442,
+      "heston": -0.23570120755424545
+    },
+    {
+      "days": 0.001,
+      "extended": -2.2842443100471126,
+      "heston": -0.2357021538679268
+    }
+  ],
+  "two_speed_example": {
+    "at_zero": 0.08499999999999999,
+    "maximum": 0.11008639353387796,
+    "days_to_peak": 47.19518721472505,
+    "long_run": 0.06
+  },
+  "equal_variance_example": {
+    "total": 0.063,
+    "leverage_per_variance": [
+      -0.3142857142857143,
+      -0.48571428571428577
+    ],
+    "cox_rates": [
+      0.32399999999999995,
+      0.8099999999999999
+    ],
+    "seven_day_skews": [
+      -0.33340861426151003,
+      -0.5241767314487222
+    ]
+  }
+}
