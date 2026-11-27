@@ -65,7 +65,7 @@ Le vérificateur ci-dessous utilise la bibliothèque standard pour relire les fi
 ```powershell
 py -3.12 .\Verifier_contrats.py .\reference_contrats\20261124
 .\.venv-heston-py312\Scripts\python.exe .\Verifier_contrats.py .\reference_contrats\20261124 --recalculer
-py -3.12 .\Generer_archive.py --out ..\HestonRMSEImprove-source.zip
+py -3.12 .\Generer_archive.py --out ..\HestonImproveSmileVolatility-source.zip
 ```
 
 

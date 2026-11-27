@@ -43,7 +43,7 @@ Pour valoriser un fichier de contrats avec le calibrage conditionnel retenu à 1
 
 ```powershell
 py -3.12 .\Lancer.py price --backend cuda --arch 86 --fit .\runs\demi_vies\results.json --model VanillesPaniers_120 --contracts .\examples\limite_courte.csv --out .\runs\prix_paniers
-py -3.12 .\Generer_archive.py --out ..\HestonRMSEImprove-source.zip
+py -3.12 .\Generer_archive.py --out ..\HestonImproveSmileVolatility-source.zip
 ```
 
 

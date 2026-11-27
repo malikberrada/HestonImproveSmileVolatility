@@ -1,6 +1,11 @@
-# HestonRMSEImprove
+# HestonImproveSmileVolatility
 
 Projet de recherche d’Abdelmalik Berrada sur les options européennes de l’indice taïwanais (TXO). Ce dépôt compare Heston classique à des extensions à deux facteurs. Le protocole réserve des strikes au test, calibre les modèles sur les autres observations et compare les prix au milieu des fourchettes de la séance régulière. Le moteur de valorisation utilise NumPy sur CPU ou CuPy sur GPU et s’installe avec pip.
+
+```powershell
+git clone https://github.com/malikberrada/HestonImproveSmileVolatility.git
+cd HestonImproveSmileVolatility
+```
 
 ## Télécharger les données historiques
 
@@ -77,4 +82,4 @@ python -m unittest discover -s tests -v
 python Verifier_contrats.py reference_gpu/20261124 --recalculer
 ```
 
-Le workflow [Reproduction TXO](.github/workflows/reproduction.yml) exécute les contrôles sur Linux et Windows. Son déclenchement manuel permet de lancer le recalibrage CPU complet. Pour recréer le ZIP portable de cette version dans un fichier neuf, exécuter `python Generer_archive.py --out ../HestonRMSEImprove-source.zip` depuis un environnement Python. Le manifeste `SHA256SUMS` couvre les fichiers distribués.
+Le workflow [Reproduction TXO](.github/workflows/reproduction.yml) exécute les contrôles sur Linux et Windows. Son déclenchement manuel permet de lancer le recalibrage CPU complet. Pour recréer le ZIP portable de cette version dans un fichier neuf, exécuter `python Generer_archive.py --out ../HestonImproveSmileVolatility-source.zip` depuis un environnement Python. Le manifeste `SHA256SUMS` couvre les fichiers distribués.

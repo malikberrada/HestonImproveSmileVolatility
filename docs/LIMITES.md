@@ -127,5 +127,5 @@ Le scénario simulé à 104,8 donne un représentant à 104,8025/an dont les qua
 Depuis le dossier extrait, la commande suivante régénère l’archive à l’identique dans un fichier de sortie neuf.
 
 ```powershell
-py -3.12 .\Generer_archive.py --out ..\HestonRMSEImprove-source.zip
+py -3.12 .\Generer_archive.py --out ..\HestonImproveSmileVolatility-source.zip
 ```

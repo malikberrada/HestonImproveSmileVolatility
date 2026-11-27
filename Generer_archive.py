@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=ROOT.parent / "HestonRMSEImprove-source.zip")
+    parser.add_argument("--out", type=Path, default=ROOT.parent / "HestonImproveSmileVolatility-source.zip")
     args = parser.parse_args()
     manifest_path = ROOT / "SHA256SUMS"
     names = sorted(

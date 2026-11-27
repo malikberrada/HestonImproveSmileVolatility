@@ -163,7 +163,7 @@ def daily_format(raw, date, kind):
 def from_provider(specs):
     payload = {}
     for name, spec in specs.items():
-        headers = {"User-Agent": "HestonRMSEImprove-replication/1.0"}
+        headers = {"User-Agent": "HestonImproveSmileVolatility-replication/1.0"}
         if "archive_replay" in spec:
             url = spec["archive_replay"]
             raw = fetch(Request(url, headers=headers))

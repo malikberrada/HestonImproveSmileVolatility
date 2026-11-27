@@ -91,5 +91,5 @@ Le vérificateur demande les mêmes contrats, les mêmes milieux de carnet, les 
 Depuis le dossier extrait, la commande suivante recrée un ZIP autonome contenant le code, la roue pip, les captures et les témoins. Le chemin de destination doit être disponible.
 
 ```powershell
-py -3.12 .\Generer_archive.py --out ..\HestonRMSEImprove-source.zip
+py -3.12 .\Generer_archive.py --out ..\HestonImproveSmileVolatility-source.zip
 ```
