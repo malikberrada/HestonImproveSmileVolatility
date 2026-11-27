@@ -1,6 +1,8 @@
 # HestonImproveSmileVolatility
 
-Abdelmalik Berrada’s research project compares the standard Heston model with two-factor extensions for European options on Taiwan’s equity index (TXO). The study holds out strikes for testing, calibrates each model on the remaining observations and measures pricing error against regular-session bid–ask midpoints. The pricing engine installs with pip and runs on CPU with NumPy or on GPU with CuPy.
+**`EtenduEcheances` outperforms the standard Heston model on held-out TXO options in both regular sessions studied.** It had lower root mean squared pricing error (RMSE) against bid–ask midpoints at all four tested expiries on each date. Across the held-out contracts, RMSE fell by **25.57%** on November 15, 2024 (40 contracts) and **31.30%** on November 24, 2026 (42 contracts). Both sessions were examined during development. [Benchmark results](docs/RESULTATS.md)
+
+Abdelmalik Berrada’s study compares Heston with two-factor extensions for European options on Taiwan’s equity index (TXO). It holds out strikes before calibration and evaluates each model on the same test contracts. The pricing engine installs with pip and runs on CPU with NumPy or on GPU with CuPy.
 
 ```powershell
 git clone https://github.com/malikberrada/HestonImproveSmileVolatility.git
@@ -63,7 +65,7 @@ RMSE is in index points. A and B are the two contract-level calibrations. Their 
 | November 15, 2024 | 40 | 35.16 | 26.17 | 26.69 | 26.56 | 18 / 24 |
 | November 24, 2026 | 42 | 114.29 | 78.51 | 79.66 | 78.49 | 22 / 35 |
 
-On November 24, 2026, B reduced overall RMSE by 31.32% relative to Heston and had lower RMSE at three of the four expiries. `EtenduEcheances` had lower RMSE at all four. Of the 42 contracts, 33 had both A and B inside the spread, two had only B inside and seven had neither. Both sessions were examined during development. The results measure accuracy on the held-out strikes from those two sessions. [Results by expiry](reference/rmse_par_contrat.csv) · [Half-life analysis](docs/PAR_CONTRAT.md)
+The contract-level calibration B also outperformed Heston on overall pricing RMSE in both sessions. On November 24, 2026, B reduced overall RMSE by 31.32% and had lower RMSE at three of the four expiries. Of the 42 contracts, 33 had both A and B inside the spread, two had only B inside and seven had neither. [Results by expiry](reference/rmse_par_contrat.csv) · [Half-life analysis](docs/PAR_CONTRAT.md)
 
 ## Repository layout and tests
 

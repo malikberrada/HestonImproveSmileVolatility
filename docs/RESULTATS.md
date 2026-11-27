@@ -1,8 +1,10 @@
 # TXO option pricing results
 
-On November 24, 2026, **EtenduEcheances**, the model selected on the inner folds, had lower RMSE than Heston at **all four expiries** in the regular session. RMSE against the bid–ask midpoint was **78.51 index points** on the 42 held-out quotes, compared with **114.29** for Heston and **81.48** for the previous regularized model. All three use the same quotes and forwards. The reduction relative to Heston was 35.78 points, or 31.30%.
+**`EtenduEcheances` outperformed standard Heston at all four tested expiries in each of the two regular TXO sessions.** The comparison uses the `market` calibration objective and measures RMSE against bid–ask midpoints on the same held-out strikes, using the same forwards. [Paired results by session and expiry](../reference/rmse_par_contrat.csv)
 
 ## Regular session on November 24, 2026
+
+On the 42 held-out options, the model selected on the inner folds achieved an overall RMSE of **78.51 index points**, compared with **114.29** for Heston and **81.48** for the previous regularized model. The reduction relative to Heston was **35.78 points (31.30%)**.
 
 | Expiry | Test options | Heston | Previous full model | Full model with factor clocks | Selected model | Reduction relative to Heston |
 |---|---:|---:|---:|---:|---:|---:|
@@ -34,7 +36,7 @@ Development drew on earlier November 24 results. In the first experiment, all pa
 
 The **November 24 overnight check** used different quotes from the same day after the method had been fixed. Calibration used 79 quotes and testing used the other 24. At 05:00 Taipei time, the upcoming regular session’s settlements were excluded. The method selected the factor clocks and achieved **9.26 points against Heston’s 15.49**. The two eligible expiries had 23 test contracts and one test contract, respectively. This check complements the regular-session experiment. Validation on a later date remains open. [Overnight contracts and results](../reference/night/results.json)
 
-In the regular session on **November 15, 2024**, the method also had lower RMSE at all four expiries, with 26.17 points over 40 observations against 35.16 for Heston. One of the four expiries had a single test contract. This session was already part of the project dataset.
+In the regular session on **November 15, 2024**, overall RMSE on the 40 held-out options fell from **35.16 points** for Heston to **26.17** for `EtenduEcheances`, a **25.57%** reduction. One of the four expiries had a single test contract. This session was already part of the project dataset.
 
 ## Other objectives and transfer across dates
 

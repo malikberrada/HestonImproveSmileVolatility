@@ -1,6 +1,8 @@
 # Contract-level recalibration on TXO
 
-The two fast mean-reversion speeds are 104.8 per year (A, a half-life of 2.4141 calendar days) and 120 per year (B, 2.1083 days). On November 24, 2026, only B fell inside the held-out spread on two of the 42 contracts. In both cases, another admissible calibration removed that exclusivity.
+The two fast mean-reversion speeds are 104.8 per year (A, a half-life of 2.4141 calendar days) and 120 per year (B, 2.1083 days). **Calibration B outperformed standard Heston on overall held-out pricing RMSE in both regular sessions.** On November 15, 2024, B achieved 26.56 index points against Heston’s 35.16 and had lower RMSE at all four expiries. On November 24, 2026, B achieved 78.49 against 114.29 and had lower RMSE at three of the four expiries. [Paired results by expiry](../reference/rmse_par_contrat.csv)
+
+On November 24, 2026, only B fell inside the held-out spread on two of the 42 contracts. In both cases, another admissible calibration removed that exclusivity.
 
 | Contract expiring December 16, 2026 | Bid | Ask | Price A | Price B | Net margin | Target margin | Same outcome after omitting one validation fold |
 |---|---:|---:|---:|---:|---:|---:|---:|
